@@ -1,0 +1,3765 @@
+{
+  "death_knight_frost": {
+    "heroes": [
+      {
+        "id": 32,
+        "name": "rider_of_the_apocalypse"
+      },
+      {
+        "id": 33,
+        "name": "deathbringer"
+      }
+    ],
+    "traits": [
+      {
+        "id": 96165,
+        "name": "howling_blades",
+        "tree": "spec"
+      },
+      {
+        "id": 96220,
+        "name": "obliteration",
+        "tree": "spec"
+      },
+      {
+        "id": 96222,
+        "name": "breath_of_sindragosa",
+        "tree": "spec"
+      },
+      {
+        "id": 96239,
+        "name": "northwinds",
+        "tree": "spec"
+      },
+      {
+        "id": 96240,
+        "name": "gathering_storm",
+        "tree": "spec"
+      },
+      {
+        "id": 96253,
+        "name": "bonegrinder",
+        "tree": "spec"
+      },
+      {
+        "id": 96254,
+        "name": "killing_streak",
+        "tree": "spec"
+      },
+      {
+        "id": 117629,
+        "name": "swift_and_painful",
+        "tree": "hero"
+      },
+      {
+        "id": 117631,
+        "name": "grim_reaper",
+        "tree": "hero"
+      },
+      {
+        "id": 117633,
+        "name": "wave_of_souls",
+        "tree": "hero"
+      },
+      {
+        "id": 117638,
+        "name": "apocalypse_now",
+        "tree": "hero"
+      },
+      {
+        "id": 117639,
+        "name": "fury_of_the_horsemen",
+        "tree": "hero"
+      },
+      {
+        "id": 117640,
+        "name": "bind_in_darkness",
+        "tree": "hero"
+      },
+      {
+        "id": 117641,
+        "name": "hungering_thirst",
+        "tree": "hero"
+      },
+      {
+        "id": 117644,
+        "name": "whitemanes_famine",
+        "tree": "hero"
+      },
+      {
+        "id": 117651,
+        "name": "mawsworn_menace",
+        "tree": "hero"
+      },
+      {
+        "id": 117654,
+        "name": "dark_talons",
+        "tree": "hero"
+      },
+      {
+        "id": 117655,
+        "name": "wither_away",
+        "tree": "hero"
+      },
+      {
+        "id": 117656,
+        "name": "nazgrims_conquest",
+        "tree": "hero"
+      },
+      {
+        "id": 117658,
+        "name": "soul_rupture",
+        "tree": "hero"
+      },
+      {
+        "id": 117660,
+        "name": "trollbanes_icy_fury",
+        "tree": "hero"
+      },
+      {
+        "id": 117664,
+        "name": "mograines_might",
+        "tree": "hero"
+      },
+      {
+        "id": 117665,
+        "name": "exterminate",
+        "tree": "hero"
+      },
+      {
+        "id": 125874,
+        "name": "pillar_of_frost",
+        "tree": "spec"
+      },
+      {
+        "id": 133362,
+        "name": "frostbound_will",
+        "tree": "spec"
+      },
+      {
+        "id": 135991,
+        "name": "echoing_fury",
+        "tree": "hero"
+      },
+      {
+        "id": 135992,
+        "name": "deathly_blows",
+        "tree": "hero"
+      },
+      {
+        "id": 135997,
+        "name": "unholy_armaments",
+        "tree": "hero"
+      },
+      {
+        "id": 135998,
+        "name": "let_terror_reign",
+        "tree": "hero"
+      },
+      {
+        "id": 135999,
+        "name": "ride_or_die",
+        "tree": "hero"
+      }
+    ]
+  },
+  "death_knight_unholy": {
+    "heroes": [
+      {
+        "id": 31,
+        "name": "sanlayn"
+      },
+      {
+        "id": 32,
+        "name": "rider_of_the_apocalypse"
+      }
+    ],
+    "traits": [
+      {
+        "id": 96283,
+        "name": "commander_of_the_dead",
+        "tree": "spec"
+      },
+      {
+        "id": 96294,
+        "name": "morbidity",
+        "tree": "spec"
+      },
+      {
+        "id": 96318,
+        "name": "outnumber",
+        "tree": "spec"
+      },
+      {
+        "id": 96324,
+        "name": "infected_claws",
+        "tree": "spec"
+      },
+      {
+        "id": 96331,
+        "name": "ghoulish_frenzy",
+        "tree": "spec"
+      },
+      {
+        "id": 117630,
+        "name": "infliction_of_sorrow",
+        "tree": "hero"
+      },
+      {
+        "id": 117637,
+        "name": "incite_terror",
+        "tree": "hero"
+      },
+      {
+        "id": 117638,
+        "name": "apocalypse_now",
+        "tree": "hero"
+      },
+      {
+        "id": 117639,
+        "name": "fury_of_the_horsemen",
+        "tree": "hero"
+      },
+      {
+        "id": 117641,
+        "name": "hungering_thirst",
+        "tree": "hero"
+      },
+      {
+        "id": 117642,
+        "name": "inevitable",
+        "tree": "hero"
+      },
+      {
+        "id": 117643,
+        "name": "the_blood_is_life",
+        "tree": "hero"
+      },
+      {
+        "id": 117644,
+        "name": "whitemanes_famine",
+        "tree": "hero"
+      },
+      {
+        "id": 117645,
+        "name": "blood_soaked_ground",
+        "tree": "hero"
+      },
+      {
+        "id": 117650,
+        "name": "gift_of_the_sanlayn",
+        "tree": "hero"
+      },
+      {
+        "id": 117651,
+        "name": "mawsworn_menace",
+        "tree": "hero"
+      },
+      {
+        "id": 117652,
+        "name": "pact_of_the_sanlayn",
+        "tree": "hero"
+      },
+      {
+        "id": 117656,
+        "name": "nazgrims_conquest",
+        "tree": "hero"
+      },
+      {
+        "id": 117660,
+        "name": "trollbanes_icy_fury",
+        "tree": "hero"
+      },
+      {
+        "id": 117662,
+        "name": "frenzied_bloodthirst",
+        "tree": "hero"
+      },
+      {
+        "id": 117664,
+        "name": "mograines_might",
+        "tree": "hero"
+      },
+      {
+        "id": 117891,
+        "name": "bloody_fortitude",
+        "tree": "hero"
+      },
+      {
+        "id": 117892,
+        "name": "vampiric_speed",
+        "tree": "hero"
+      },
+      {
+        "id": 123410,
+        "name": "pact_of_the_apocalypse",
+        "tree": "hero"
+      },
+      {
+        "id": 123412,
+        "name": "death_charge",
+        "tree": "hero"
+      },
+      {
+        "id": 133513,
+        "name": "blightfall",
+        "tree": "spec"
+      },
+      {
+        "id": 133516,
+        "name": "scourging",
+        "tree": "spec"
+      },
+      {
+        "id": 135994,
+        "name": "transfusion",
+        "tree": "hero"
+      },
+      {
+        "id": 135995,
+        "name": "thrill_of_blood",
+        "tree": "hero"
+      },
+      {
+        "id": 135996,
+        "name": "visceral_strength",
+        "tree": "hero"
+      }
+    ]
+  },
+  "demon_hunter_devourer": {
+    "heroes": [
+      {
+        "id": 124,
+        "name": "annihilator"
+      },
+      {
+        "id": 126,
+        "name": "void_scarred"
+      }
+    ],
+    "traits": [
+      {
+        "id": 133512,
+        "name": "emptiness",
+        "tree": "spec"
+      },
+      {
+        "id": 133531,
+        "name": "hungering_slash",
+        "tree": "spec"
+      },
+      {
+        "id": 134280,
+        "name": "tempered_soul",
+        "tree": "spec"
+      },
+      {
+        "id": 134331,
+        "name": "soul_glutton",
+        "tree": "spec"
+      },
+      {
+        "id": 135659,
+        "name": "state_of_matter",
+        "tree": "hero"
+      },
+      {
+        "id": 135660,
+        "name": "world_killer",
+        "tree": "hero"
+      },
+      {
+        "id": 135661,
+        "name": "otherworldly_focus",
+        "tree": "hero"
+      },
+      {
+        "id": 135662,
+        "name": "dark_matter",
+        "tree": "hero"
+      },
+      {
+        "id": 135663,
+        "name": "final_hour",
+        "tree": "hero"
+      },
+      {
+        "id": 135664,
+        "name": "meteoric_fall",
+        "tree": "hero"
+      },
+      {
+        "id": 135665,
+        "name": "mass_acceleration",
+        "tree": "hero"
+      },
+      {
+        "id": 135669,
+        "name": "celestial_echoes",
+        "tree": "hero"
+      },
+      {
+        "id": 135670,
+        "name": "phase_shift",
+        "tree": "hero"
+      },
+      {
+        "id": 135671,
+        "name": "catastrophe",
+        "tree": "hero"
+      },
+      {
+        "id": 135672,
+        "name": "swift_erasure",
+        "tree": "hero"
+      },
+      {
+        "id": 135673,
+        "name": "meteoric_rise",
+        "tree": "hero"
+      },
+      {
+        "id": 135730,
+        "name": "spontaneous_immolation",
+        "tree": "spec"
+      },
+      {
+        "id": 135736,
+        "name": "the_hunt",
+        "tree": "spec"
+      },
+      {
+        "id": 136499,
+        "name": "second_helping",
+        "tree": "spec"
+      },
+      {
+        "id": 136606,
+        "name": "untethered_fury",
+        "tree": "hero"
+      },
+      {
+        "id": 136607,
+        "name": "blind_focus",
+        "tree": "hero"
+      },
+      {
+        "id": 136608,
+        "name": "monster_rising",
+        "tree": "hero"
+      },
+      {
+        "id": 136609,
+        "name": "undying_embers",
+        "tree": "hero"
+      },
+      {
+        "id": 136610,
+        "name": "burning_blades",
+        "tree": "hero"
+      },
+      {
+        "id": 136611,
+        "name": "volatile_instinct",
+        "tree": "hero"
+      },
+      {
+        "id": 136695,
+        "name": "singular_strikes",
+        "tree": "spec"
+      },
+      {
+        "id": 136696,
+        "name": "soulforged_blades",
+        "tree": "spec"
+      },
+      {
+        "id": 136697,
+        "name": "star_fragments",
+        "tree": "spec"
+      },
+      {
+        "id": 136698,
+        "name": "voidrush",
+        "tree": "spec"
+      },
+      {
+        "id": 136699,
+        "name": "voidpurge",
+        "tree": "spec"
+      }
+    ]
+  },
+  "demon_hunter_havoc": {
+    "heroes": [
+      {
+        "id": 34,
+        "name": "fel_scarred"
+      },
+      {
+        "id": 35,
+        "name": "aldrachi_reaver"
+      }
+    ],
+    "traits": [
+      {
+        "id": 112828,
+        "name": "screaming_brutality",
+        "tree": "spec"
+      },
+      {
+        "id": 112932,
+        "name": "accelerated_blade",
+        "tree": "spec"
+      },
+      {
+        "id": 112933,
+        "name": "relentless_onslaught",
+        "tree": "spec"
+      },
+      {
+        "id": 112949,
+        "name": "blind_fury",
+        "tree": "spec"
+      },
+      {
+        "id": 112953,
+        "name": "improved_chaos_strike",
+        "tree": "spec"
+      },
+      {
+        "id": 112958,
+        "name": "chaos_theory",
+        "tree": "spec"
+      },
+      {
+        "id": 112959,
+        "name": "isolated_prey",
+        "tree": "spec"
+      },
+      {
+        "id": 115244,
+        "name": "furious_throws",
+        "tree": "spec"
+      },
+      {
+        "id": 115246,
+        "name": "deflecting_dance",
+        "tree": "spec"
+      },
+      {
+        "id": 117492,
+        "name": "incisive_blade",
+        "tree": "hero"
+      },
+      {
+        "id": 117494,
+        "name": "wounded_quarry",
+        "tree": "hero"
+      },
+      {
+        "id": 117495,
+        "name": "fury_of_the_aldrachi",
+        "tree": "hero"
+      },
+      {
+        "id": 117496,
+        "name": "set_fire_to_the_pain",
+        "tree": "hero"
+      },
+      {
+        "id": 117498,
+        "name": "demonic_intensity",
+        "tree": "hero"
+      },
+      {
+        "id": 117499,
+        "name": "student_of_suffering",
+        "tree": "hero"
+      },
+      {
+        "id": 117500,
+        "name": "reavers_mark",
+        "tree": "hero"
+      },
+      {
+        "id": 117501,
+        "name": "untethered_fury",
+        "tree": "hero"
+      },
+      {
+        "id": 117502,
+        "name": "burning_blades",
+        "tree": "hero"
+      },
+      {
+        "id": 117503,
+        "name": "bladecraft",
+        "tree": "hero"
+      },
+      {
+        "id": 117506,
+        "name": "monster_rising",
+        "tree": "hero"
+      },
+      {
+        "id": 117507,
+        "name": "keen_engagement",
+        "tree": "hero"
+      },
+      {
+        "id": 117509,
+        "name": "violent_transformation",
+        "tree": "hero"
+      },
+      {
+        "id": 117511,
+        "name": "aldrachi_tactics",
+        "tree": "hero"
+      },
+      {
+        "id": 117513,
+        "name": "enduring_torment",
+        "tree": "hero"
+      },
+      {
+        "id": 117515,
+        "name": "focused_hatred",
+        "tree": "hero"
+      },
+      {
+        "id": 117516,
+        "name": "thrill_of_the_fight",
+        "tree": "hero"
+      },
+      {
+        "id": 117764,
+        "name": "soulscar",
+        "tree": "spec"
+      },
+      {
+        "id": 123046,
+        "name": "incorruptible_spirit",
+        "tree": "hero"
+      },
+      {
+        "id": 123047,
+        "name": "unhindered_assault",
+        "tree": "hero"
+      },
+      {
+        "id": 124011,
+        "name": "pursuit_of_angriness",
+        "tree": "hero"
+      }
+    ]
+  },
+  "druid_feral": {
+    "heroes": [
+      {
+        "id": 22,
+        "name": "wildstalker"
+      }
+    ],
+    "traits": [
+      {
+        "id": 103144,
+        "name": "coiled_to_spring",
+        "tree": "spec"
+      },
+      {
+        "id": 103155,
+        "name": "saber_jaws",
+        "tree": "spec"
+      },
+      {
+        "id": 103159,
+        "name": "rampant_ferocity",
+        "tree": "spec"
+      },
+      {
+        "id": 103161,
+        "name": "berserk_heart_of_the_lion",
+        "tree": "spec"
+      },
+      {
+        "id": 103164,
+        "name": "merciless_claws",
+        "tree": "spec"
+      },
+      {
+        "id": 103170,
+        "name": "lunar_inspiration",
+        "tree": "spec"
+      },
+      {
+        "id": 103176,
+        "name": "ashamanes_guidance",
+        "tree": "spec"
+      },
+      {
+        "id": 103177,
+        "name": "convoke_the_spirits",
+        "tree": "spec"
+      },
+      {
+        "id": 103181,
+        "name": "panthers_guile",
+        "tree": "spec"
+      },
+      {
+        "id": 103287,
+        "name": "typhoon",
+        "tree": "class"
+      },
+      {
+        "id": 103308,
+        "name": "improved_stampeding_roar",
+        "tree": "class"
+      },
+      {
+        "id": 103315,
+        "name": "mighty_bash",
+        "tree": "class"
+      },
+      {
+        "id": 103323,
+        "name": "forestwalk",
+        "tree": "class"
+      },
+      {
+        "id": 103324,
+        "name": "innervate",
+        "tree": "class"
+      },
+      {
+        "id": 103326,
+        "name": "fluid_form",
+        "tree": "class"
+      },
+      {
+        "id": 114300,
+        "name": "lycaras_inspiration",
+        "tree": "class"
+      },
+      {
+        "id": 117207,
+        "name": "wildshape_mastery",
+        "tree": "hero"
+      },
+      {
+        "id": 117208,
+        "name": "bestial_strength",
+        "tree": "hero"
+      },
+      {
+        "id": 117210,
+        "name": "empowered_shapeshifting",
+        "tree": "hero"
+      },
+      {
+        "id": 117211,
+        "name": "claw_rampage",
+        "tree": "hero"
+      },
+      {
+        "id": 117213,
+        "name": "tear_down_the_mighty",
+        "tree": "hero"
+      },
+      {
+        "id": 117215,
+        "name": "packs_endurance",
+        "tree": "hero"
+      },
+      {
+        "id": 117216,
+        "name": "aggravate_wounds",
+        "tree": "hero"
+      },
+      {
+        "id": 117218,
+        "name": "fount_of_strength",
+        "tree": "hero"
+      },
+      {
+        "id": 117219,
+        "name": "exacerbating_wounds",
+        "tree": "hero"
+      },
+      {
+        "id": 117220,
+        "name": "dreadful_wound",
+        "tree": "hero"
+      },
+      {
+        "id": 117229,
+        "name": "implant",
+        "tree": "hero"
+      },
+      {
+        "id": 117230,
+        "name": "twin_sprouts",
+        "tree": "hero"
+      },
+      {
+        "id": 135979,
+        "name": "twin_claw",
+        "tree": "hero"
+      },
+      {
+        "id": 135980,
+        "name": "limb_from_limb",
+        "tree": "hero"
+      },
+      {
+        "id": 136624,
+        "name": "killing_strikes",
+        "tree": "hero"
+      }
+    ]
+  },
+  "hunter_beast_mastery": {
+    "heroes": [
+      {
+        "id": 43,
+        "name": "pack_leader"
+      }
+    ],
+    "traits": [
+      {
+        "id": 117559,
+        "name": "better_together",
+        "tree": "hero"
+      },
+      {
+        "id": 117563,
+        "name": "stampede",
+        "tree": "hero"
+      },
+      {
+        "id": 126397,
+        "name": "frenzy",
+        "tree": "spec"
+      },
+      {
+        "id": 126400,
+        "name": "bloody_frenzy",
+        "tree": "spec"
+      },
+      {
+        "id": 126402,
+        "name": "bestial_wrath",
+        "tree": "spec"
+      },
+      {
+        "id": 126404,
+        "name": "scent_of_blood",
+        "tree": "spec"
+      },
+      {
+        "id": 126405,
+        "name": "war_orders",
+        "tree": "spec"
+      },
+      {
+        "id": 126406,
+        "name": "snakeskin_quiver",
+        "tree": "spec"
+      },
+      {
+        "id": 126407,
+        "name": "thrill_of_the_hunt",
+        "tree": "spec"
+      },
+      {
+        "id": 126408,
+        "name": "kill_command",
+        "tree": "spec"
+      },
+      {
+        "id": 126409,
+        "name": "stomp",
+        "tree": "spec"
+      },
+      {
+        "id": 126415,
+        "name": "barbed_scales",
+        "tree": "spec"
+      },
+      {
+        "id": 126416,
+        "name": "cobra_shot",
+        "tree": "spec"
+      },
+      {
+        "id": 126418,
+        "name": "savagery",
+        "tree": "spec"
+      },
+      {
+        "id": 126419,
+        "name": "go_for_the_throat",
+        "tree": "spec"
+      },
+      {
+        "id": 126420,
+        "name": "jagged_wounds",
+        "tree": "spec"
+      },
+      {
+        "id": 126424,
+        "name": "bloodshed",
+        "tree": "spec"
+      },
+      {
+        "id": 126427,
+        "name": "dire_command",
+        "tree": "spec"
+      },
+      {
+        "id": 126430,
+        "name": "dire_frenzy",
+        "tree": "spec"
+      },
+      {
+        "id": 126431,
+        "name": "alpha_predator",
+        "tree": "spec"
+      },
+      {
+        "id": 126433,
+        "name": "thundering_hooves",
+        "tree": "spec"
+      },
+      {
+        "id": 126435,
+        "name": "serpentine_strikes",
+        "tree": "spec"
+      },
+      {
+        "id": 126436,
+        "name": "the_beast_within",
+        "tree": "spec"
+      },
+      {
+        "id": 126437,
+        "name": "pack_tactics",
+        "tree": "spec"
+      },
+      {
+        "id": 126439,
+        "name": "dire_beast",
+        "tree": "spec"
+      },
+      {
+        "id": 126440,
+        "name": "barbed_shot",
+        "tree": "spec"
+      },
+      {
+        "id": 128265,
+        "name": "cobra_senses",
+        "tree": "spec"
+      },
+      {
+        "id": 132188,
+        "name": "wildspeaker",
+        "tree": "spec"
+      },
+      {
+        "id": 132189,
+        "name": "huntmasters_call",
+        "tree": "spec"
+      },
+      {
+        "id": 136446,
+        "name": "black_arrow",
+        "tree": "hero"
+      },
+      {
+        "id": 136679,
+        "name": "animal_companion",
+        "tree": "spec"
+      }
+    ]
+  },
+  "hunter_marksmanship": {
+    "heroes": [
+      {
+        "id": 42,
+        "name": "sentinel"
+      }
+    ],
+    "traits": [
+      {
+        "id": 117584,
+        "name": "black_arrow",
+        "tree": "hero"
+      },
+      {
+        "id": 128367,
+        "name": "trueshot",
+        "tree": "spec"
+      },
+      {
+        "id": 128376,
+        "name": "volley",
+        "tree": "spec"
+      },
+      {
+        "id": 128379,
+        "name": "calling_the_shots",
+        "tree": "spec"
+      },
+      {
+        "id": 128380,
+        "name": "obsidian_arrowhead",
+        "tree": "spec"
+      },
+      {
+        "id": 128381,
+        "name": "salvo",
+        "tree": "spec"
+      },
+      {
+        "id": 128383,
+        "name": "rapid_fire",
+        "tree": "spec"
+      },
+      {
+        "id": 128384,
+        "name": "bulletstorm",
+        "tree": "spec"
+      },
+      {
+        "id": 128386,
+        "name": "penetrating_shots",
+        "tree": "spec"
+      },
+      {
+        "id": 128388,
+        "name": "tensile_bowstring",
+        "tree": "spec"
+      },
+      {
+        "id": 128396,
+        "name": "master_marksman",
+        "tree": "spec"
+      },
+      {
+        "id": 128397,
+        "name": "quick_draw",
+        "tree": "spec"
+      },
+      {
+        "id": 128399,
+        "name": "precise_shots",
+        "tree": "spec"
+      },
+      {
+        "id": 128400,
+        "name": "small_game_hunter",
+        "tree": "spec"
+      },
+      {
+        "id": 128401,
+        "name": "focus_fire",
+        "tree": "spec"
+      },
+      {
+        "id": 128404,
+        "name": "aimed_shot",
+        "tree": "spec"
+      },
+      {
+        "id": 128406,
+        "name": "feathered_frenzy",
+        "tree": "spec"
+      },
+      {
+        "id": 128407,
+        "name": "bullseye",
+        "tree": "spec"
+      },
+      {
+        "id": 128408,
+        "name": "tenacious",
+        "tree": "spec"
+      },
+      {
+        "id": 128609,
+        "name": "blood_fletching",
+        "tree": "spec"
+      },
+      {
+        "id": 128710,
+        "name": "avian_specialization",
+        "tree": "spec"
+      },
+      {
+        "id": 128717,
+        "name": "surging_shots",
+        "tree": "spec"
+      },
+      {
+        "id": 132193,
+        "name": "lock_and_load",
+        "tree": "spec"
+      },
+      {
+        "id": 132194,
+        "name": "unerring_vision",
+        "tree": "spec"
+      },
+      {
+        "id": 132195,
+        "name": "accuracy_by_volume",
+        "tree": "spec"
+      },
+      {
+        "id": 135713,
+        "name": "kill_shot",
+        "tree": "spec"
+      },
+      {
+        "id": 136065,
+        "name": "moonlight_chakram",
+        "tree": "hero"
+      },
+      {
+        "id": 137375,
+        "name": "no_scope",
+        "tree": "spec"
+      },
+      {
+        "id": 137377,
+        "name": "precision_detonation",
+        "tree": "spec"
+      },
+      {
+        "id": 137378,
+        "name": "explosive_shot",
+        "tree": "spec"
+      },
+      {
+        "id": 137506,
+        "name": "eagles_accuracy",
+        "tree": "spec"
+      }
+    ]
+  },
+  "hunter_survival": {
+    "heroes": [
+      {
+        "id": 42,
+        "name": "sentinel"
+      }
+    ],
+    "traits": [
+      {
+        "id": 100543,
+        "name": "muzzle",
+        "tree": "class"
+      },
+      {
+        "id": 117555,
+        "name": "stargazer",
+        "tree": "hero"
+      },
+      {
+        "id": 117588,
+        "name": "howl_of_the_pack_leader",
+        "tree": "hero"
+      },
+      {
+        "id": 126311,
+        "name": "bombardier",
+        "tree": "spec"
+      },
+      {
+        "id": 126314,
+        "name": "kill_command",
+        "tree": "spec"
+      },
+      {
+        "id": 126322,
+        "name": "raptor_strike",
+        "tree": "spec"
+      },
+      {
+        "id": 126323,
+        "name": "tip_of_the_spear",
+        "tree": "spec"
+      },
+      {
+        "id": 126324,
+        "name": "wildfire_bomb",
+        "tree": "spec"
+      },
+      {
+        "id": 126328,
+        "name": "wildfire_infusion",
+        "tree": "spec"
+      },
+      {
+        "id": 126332,
+        "name": "lunge",
+        "tree": "spec"
+      },
+      {
+        "id": 126341,
+        "name": "explosives_expert",
+        "tree": "spec"
+      },
+      {
+        "id": 126342,
+        "name": "vulnerability",
+        "tree": "spec"
+      },
+      {
+        "id": 126345,
+        "name": "guerrilla_tactics",
+        "tree": "spec"
+      },
+      {
+        "id": 135495,
+        "name": "razor_edge",
+        "tree": "spec"
+      },
+      {
+        "id": 135496,
+        "name": "sic_em",
+        "tree": "spec"
+      },
+      {
+        "id": 135497,
+        "name": "outland_venom",
+        "tree": "spec"
+      },
+      {
+        "id": 135498,
+        "name": "bloody_claws",
+        "tree": "spec"
+      },
+      {
+        "id": 135500,
+        "name": "shrapnel_bomb",
+        "tree": "spec"
+      },
+      {
+        "id": 135501,
+        "name": "mongoose_fury",
+        "tree": "spec"
+      },
+      {
+        "id": 135502,
+        "name": "bonding",
+        "tree": "spec"
+      },
+      {
+        "id": 135503,
+        "name": "killer_companion",
+        "tree": "spec"
+      },
+      {
+        "id": 135504,
+        "name": "sweeping_spear",
+        "tree": "spec"
+      },
+      {
+        "id": 135507,
+        "name": "mongoose_rounds",
+        "tree": "spec"
+      },
+      {
+        "id": 135512,
+        "name": "strike_as_one",
+        "tree": "spec"
+      },
+      {
+        "id": 135514,
+        "name": "takedown",
+        "tree": "spec"
+      },
+      {
+        "id": 135515,
+        "name": "boomstick",
+        "tree": "spec"
+      },
+      {
+        "id": 135689,
+        "name": "twin_fangs",
+        "tree": "spec"
+      },
+      {
+        "id": 136065,
+        "name": "moonlight_chakram",
+        "tree": "hero"
+      },
+      {
+        "id": 136144,
+        "name": "wallop",
+        "tree": "spec"
+      },
+      {
+        "id": 136680,
+        "name": "primal_surge",
+        "tree": "spec"
+      },
+      {
+        "id": 136683,
+        "name": "quick_reload",
+        "tree": "spec"
+      }
+    ]
+  },
+  "mage_arcane": {
+    "heroes": [
+      {
+        "id": 39,
+        "name": "sunfury"
+      },
+      {
+        "id": 40,
+        "name": "spellslinger"
+      }
+    ],
+    "traits": [
+      {
+        "id": 117246,
+        "name": "ashes_of_inspiration",
+        "tree": "hero"
+      },
+      {
+        "id": 117247,
+        "name": "burden_of_power",
+        "tree": "hero"
+      },
+      {
+        "id": 117248,
+        "name": "codex_of_the_sunstriders",
+        "tree": "hero"
+      },
+      {
+        "id": 117249,
+        "name": "memory_of_alar",
+        "tree": "hero"
+      },
+      {
+        "id": 117250,
+        "name": "spellfire_spheres",
+        "tree": "hero"
+      },
+      {
+        "id": 117251,
+        "name": "rondurmancy",
+        "tree": "hero"
+      },
+      {
+        "id": 117252,
+        "name": "merely_a_setback",
+        "tree": "hero"
+      },
+      {
+        "id": 117253,
+        "name": "savor_the_moment",
+        "tree": "hero"
+      },
+      {
+        "id": 117254,
+        "name": "lessons_in_debilitation",
+        "tree": "hero"
+      },
+      {
+        "id": 117255,
+        "name": "invocation_arcane_phoenix",
+        "tree": "hero"
+      },
+      {
+        "id": 117256,
+        "name": "mana_cascade",
+        "tree": "hero"
+      },
+      {
+        "id": 117257,
+        "name": "splinterstorm",
+        "tree": "hero"
+      },
+      {
+        "id": 117258,
+        "name": "spellfrost_teachings",
+        "tree": "hero"
+      },
+      {
+        "id": 117259,
+        "name": "controlled_instincts",
+        "tree": "hero"
+      },
+      {
+        "id": 117261,
+        "name": "archmages_wrath",
+        "tree": "hero"
+      },
+      {
+        "id": 117262,
+        "name": "slippery_slinging",
+        "tree": "hero"
+      },
+      {
+        "id": 117263,
+        "name": "reactive_barrier",
+        "tree": "hero"
+      },
+      {
+        "id": 117264,
+        "name": "splintering_orbs",
+        "tree": "hero"
+      },
+      {
+        "id": 117265,
+        "name": "augury_abounds",
+        "tree": "hero"
+      },
+      {
+        "id": 117266,
+        "name": "force_of_will",
+        "tree": "hero"
+      },
+      {
+        "id": 126542,
+        "name": "high_voltage",
+        "tree": "spec"
+      },
+      {
+        "id": 126544,
+        "name": "orb_barrage",
+        "tree": "spec"
+      },
+      {
+        "id": 126545,
+        "name": "charged_orb",
+        "tree": "spec"
+      },
+      {
+        "id": 128267,
+        "name": "signature_spell",
+        "tree": "hero"
+      },
+      {
+        "id": 135918,
+        "name": "polished_focus",
+        "tree": "hero"
+      },
+      {
+        "id": 135919,
+        "name": "infused_splinters",
+        "tree": "hero"
+      },
+      {
+        "id": 135920,
+        "name": "attuned_familiar",
+        "tree": "hero"
+      },
+      {
+        "id": 135924,
+        "name": "spellfire_salvo",
+        "tree": "hero"
+      },
+      {
+        "id": 135925,
+        "name": "pyrocosm",
+        "tree": "hero"
+      },
+      {
+        "id": 135926,
+        "name": "glorious_incandescence",
+        "tree": "hero"
+      }
+    ]
+  },
+  "mage_fire": {
+    "heroes": [
+      {
+        "id": 39,
+        "name": "sunfury"
+      },
+      {
+        "id": 41,
+        "name": "frostfire"
+      }
+    ],
+    "traits": [
+      {
+        "id": 117235,
+        "name": "flash_freezeburn",
+        "tree": "hero"
+      },
+      {
+        "id": 117236,
+        "name": "elemental_affinity",
+        "tree": "hero"
+      },
+      {
+        "id": 117237,
+        "name": "dualcasting_adept",
+        "tree": "hero"
+      },
+      {
+        "id": 117238,
+        "name": "isothermic_core",
+        "tree": "hero"
+      },
+      {
+        "id": 117240,
+        "name": "blast_radius",
+        "tree": "hero"
+      },
+      {
+        "id": 117241,
+        "name": "heat_sink",
+        "tree": "hero"
+      },
+      {
+        "id": 117242,
+        "name": "frostfire_infusion",
+        "tree": "hero"
+      },
+      {
+        "id": 117243,
+        "name": "thermal_conditioning",
+        "tree": "hero"
+      },
+      {
+        "id": 117244,
+        "name": "frostfire_empowerment",
+        "tree": "hero"
+      },
+      {
+        "id": 117245,
+        "name": "imbued_warding",
+        "tree": "hero"
+      },
+      {
+        "id": 117246,
+        "name": "ashes_of_inspiration",
+        "tree": "hero"
+      },
+      {
+        "id": 117247,
+        "name": "burden_of_power",
+        "tree": "hero"
+      },
+      {
+        "id": 117248,
+        "name": "codex_of_the_sunstriders",
+        "tree": "hero"
+      },
+      {
+        "id": 117249,
+        "name": "memory_of_alar",
+        "tree": "hero"
+      },
+      {
+        "id": 117251,
+        "name": "rondurmancy",
+        "tree": "hero"
+      },
+      {
+        "id": 117252,
+        "name": "merely_a_setback",
+        "tree": "hero"
+      },
+      {
+        "id": 117254,
+        "name": "lessons_in_debilitation",
+        "tree": "hero"
+      },
+      {
+        "id": 117255,
+        "name": "invocation_arcane_phoenix",
+        "tree": "hero"
+      },
+      {
+        "id": 117256,
+        "name": "mana_cascade",
+        "tree": "hero"
+      },
+      {
+        "id": 123867,
+        "name": "sunfury_execution",
+        "tree": "hero"
+      },
+      {
+        "id": 124760,
+        "name": "feel_the_burn",
+        "tree": "spec"
+      },
+      {
+        "id": 135603,
+        "name": "master_of_flame",
+        "tree": "spec"
+      },
+      {
+        "id": 135604,
+        "name": "fiery_rush",
+        "tree": "spec"
+      },
+      {
+        "id": 135613,
+        "name": "wildfire",
+        "tree": "spec"
+      },
+      {
+        "id": 135621,
+        "name": "heat_shimmer",
+        "tree": "spec"
+      },
+      {
+        "id": 135921,
+        "name": "elemental_conduit",
+        "tree": "hero"
+      },
+      {
+        "id": 135922,
+        "name": "molten_chill",
+        "tree": "hero"
+      },
+      {
+        "id": 135923,
+        "name": "duality",
+        "tree": "hero"
+      },
+      {
+        "id": 136589,
+        "name": "burnout",
+        "tree": "spec"
+      },
+      {
+        "id": 136879,
+        "name": "scorch",
+        "tree": "spec"
+      }
+    ]
+  },
+  "mage_frost": {
+    "heroes": [
+      {
+        "id": 40,
+        "name": "spellslinger"
+      },
+      {
+        "id": 41,
+        "name": "frostfire"
+      }
+    ],
+    "traits": [
+      {
+        "id": 80250,
+        "name": "glaciate",
+        "tree": "spec"
+      },
+      {
+        "id": 80251,
+        "name": "comet_storm",
+        "tree": "spec"
+      },
+      {
+        "id": 117235,
+        "name": "flash_freezeburn",
+        "tree": "hero"
+      },
+      {
+        "id": 117236,
+        "name": "elemental_affinity",
+        "tree": "hero"
+      },
+      {
+        "id": 117237,
+        "name": "dualcasting_adept",
+        "tree": "hero"
+      },
+      {
+        "id": 117238,
+        "name": "isothermic_core",
+        "tree": "hero"
+      },
+      {
+        "id": 117240,
+        "name": "blast_radius",
+        "tree": "hero"
+      },
+      {
+        "id": 117241,
+        "name": "heat_sink",
+        "tree": "hero"
+      },
+      {
+        "id": 117242,
+        "name": "frostfire_infusion",
+        "tree": "hero"
+      },
+      {
+        "id": 117243,
+        "name": "thermal_conditioning",
+        "tree": "hero"
+      },
+      {
+        "id": 117244,
+        "name": "frostfire_empowerment",
+        "tree": "hero"
+      },
+      {
+        "id": 117245,
+        "name": "imbued_warding",
+        "tree": "hero"
+      },
+      {
+        "id": 117257,
+        "name": "splinterstorm",
+        "tree": "hero"
+      },
+      {
+        "id": 117258,
+        "name": "spellfrost_teachings",
+        "tree": "hero"
+      },
+      {
+        "id": 117259,
+        "name": "controlled_instincts",
+        "tree": "hero"
+      },
+      {
+        "id": 117261,
+        "name": "archmages_wrath",
+        "tree": "hero"
+      },
+      {
+        "id": 117262,
+        "name": "slippery_slinging",
+        "tree": "hero"
+      },
+      {
+        "id": 117263,
+        "name": "reactive_barrier",
+        "tree": "hero"
+      },
+      {
+        "id": 117264,
+        "name": "splintering_orbs",
+        "tree": "hero"
+      },
+      {
+        "id": 117265,
+        "name": "augury_abounds",
+        "tree": "hero"
+      },
+      {
+        "id": 117266,
+        "name": "force_of_will",
+        "tree": "hero"
+      },
+      {
+        "id": 128267,
+        "name": "signature_spell",
+        "tree": "hero"
+      },
+      {
+        "id": 134413,
+        "name": "hailstones",
+        "tree": "spec"
+      },
+      {
+        "id": 135918,
+        "name": "polished_focus",
+        "tree": "hero"
+      },
+      {
+        "id": 135919,
+        "name": "infused_splinters",
+        "tree": "hero"
+      },
+      {
+        "id": 135921,
+        "name": "elemental_conduit",
+        "tree": "hero"
+      },
+      {
+        "id": 135922,
+        "name": "molten_chill",
+        "tree": "hero"
+      },
+      {
+        "id": 135923,
+        "name": "duality",
+        "tree": "hero"
+      },
+      {
+        "id": 135946,
+        "name": "shifting_shards",
+        "tree": "hero"
+      },
+      {
+        "id": 136838,
+        "name": "glacial_shatter",
+        "tree": "spec"
+      }
+    ]
+  },
+  "monk_windwalker": {
+    "heroes": [
+      {
+        "id": 64,
+        "name": "conduit_of_the_celestials"
+      },
+      {
+        "id": 65,
+        "name": "shado_pan"
+      }
+    ],
+    "traits": [
+      {
+        "id": 124812,
+        "name": "communion_with_wind",
+        "tree": "spec"
+      },
+      {
+        "id": 124818,
+        "name": "universal_energy",
+        "tree": "spec"
+      },
+      {
+        "id": 124821,
+        "name": "touch_of_the_tiger",
+        "tree": "spec"
+      },
+      {
+        "id": 124829,
+        "name": "energy_burst",
+        "tree": "spec"
+      },
+      {
+        "id": 125018,
+        "name": "crane_vortex",
+        "tree": "spec"
+      },
+      {
+        "id": 125021,
+        "name": "inner_peace",
+        "tree": "spec"
+      },
+      {
+        "id": 125050,
+        "name": "path_of_the_falling_star",
+        "tree": "hero"
+      },
+      {
+        "id": 125052,
+        "name": "inner_compass",
+        "tree": "hero"
+      },
+      {
+        "id": 125054,
+        "name": "temple_training",
+        "tree": "hero"
+      },
+      {
+        "id": 125055,
+        "name": "chi_jis_swiftness",
+        "tree": "hero"
+      },
+      {
+        "id": 125056,
+        "name": "jade_sanctuary",
+        "tree": "hero"
+      },
+      {
+        "id": 125058,
+        "name": "unity_within",
+        "tree": "hero"
+      },
+      {
+        "id": 125061,
+        "name": "courage_of_the_white_tiger",
+        "tree": "hero"
+      },
+      {
+        "id": 125063,
+        "name": "vigilant_watch",
+        "tree": "hero"
+      },
+      {
+        "id": 125065,
+        "name": "whirling_steel",
+        "tree": "hero"
+      },
+      {
+        "id": 125066,
+        "name": "martial_precision",
+        "tree": "hero"
+      },
+      {
+        "id": 125068,
+        "name": "pride_of_pandaria",
+        "tree": "hero"
+      },
+      {
+        "id": 125070,
+        "name": "veterans_eye",
+        "tree": "hero"
+      },
+      {
+        "id": 125071,
+        "name": "one_versus_many",
+        "tree": "hero"
+      },
+      {
+        "id": 125072,
+        "name": "efficient_training",
+        "tree": "hero"
+      },
+      {
+        "id": 125073,
+        "name": "wisdom_of_the_wall",
+        "tree": "hero"
+      },
+      {
+        "id": 125074,
+        "name": "against_all_odds",
+        "tree": "hero"
+      },
+      {
+        "id": 125076,
+        "name": "combat_stance",
+        "tree": "hero"
+      },
+      {
+        "id": 128712,
+        "name": "harmonic_combo",
+        "tree": "spec"
+      },
+      {
+        "id": 135955,
+        "name": "shado_over_the_battlefield",
+        "tree": "hero"
+      },
+      {
+        "id": 135956,
+        "name": "stand_ready",
+        "tree": "hero"
+      },
+      {
+        "id": 135957,
+        "name": "weapons_of_the_wall",
+        "tree": "hero"
+      },
+      {
+        "id": 135958,
+        "name": "flowing_wisdom",
+        "tree": "hero"
+      },
+      {
+        "id": 135959,
+        "name": "heart_of_the_jade_serpent",
+        "tree": "hero"
+      },
+      {
+        "id": 136745,
+        "name": "celestial_conduit",
+        "tree": "hero"
+      }
+    ]
+  },
+  "paladin_retribution": {
+    "heroes": [
+      {
+        "id": 48,
+        "name": "templar"
+      },
+      {
+        "id": 50,
+        "name": "herald_of_the_sun"
+      }
+    ],
+    "traits": [
+      {
+        "id": 102584,
+        "name": "blinding_light",
+        "tree": "class"
+      },
+      {
+        "id": 115435,
+        "name": "execution_sentence",
+        "tree": "spec"
+      },
+      {
+        "id": 115438,
+        "name": "holy_flames",
+        "tree": "spec"
+      },
+      {
+        "id": 115673,
+        "name": "blessing_of_dawn",
+        "tree": "class"
+      },
+      {
+        "id": 117666,
+        "name": "aurora",
+        "tree": "hero"
+      },
+      {
+        "id": 117668,
+        "name": "blessing_of_anshe",
+        "tree": "hero"
+      },
+      {
+        "id": 117669,
+        "name": "sun_sear",
+        "tree": "hero"
+      },
+      {
+        "id": 117677,
+        "name": "luminosity",
+        "tree": "hero"
+      },
+      {
+        "id": 117683,
+        "name": "second_sunrise",
+        "tree": "hero"
+      },
+      {
+        "id": 117691,
+        "name": "walk_into_light",
+        "tree": "hero"
+      },
+      {
+        "id": 117692,
+        "name": "eternal_flame",
+        "tree": "hero"
+      },
+      {
+        "id": 117702,
+        "name": "suns_avatar",
+        "tree": "hero"
+      },
+      {
+        "id": 117777,
+        "name": "will_of_the_dawn",
+        "tree": "hero"
+      },
+      {
+        "id": 117778,
+        "name": "gleaming_rays",
+        "tree": "hero"
+      },
+      {
+        "id": 117810,
+        "name": "wrathful_descent",
+        "tree": "hero"
+      },
+      {
+        "id": 117811,
+        "name": "higher_calling",
+        "tree": "hero"
+      },
+      {
+        "id": 117812,
+        "name": "sacrosanct_crusade",
+        "tree": "hero"
+      },
+      {
+        "id": 117815,
+        "name": "lights_deliverance",
+        "tree": "hero"
+      },
+      {
+        "id": 117816,
+        "name": "zealous_vindication",
+        "tree": "hero"
+      },
+      {
+        "id": 117818,
+        "name": "hammerfall",
+        "tree": "hero"
+      },
+      {
+        "id": 117819,
+        "name": "sanctification",
+        "tree": "hero"
+      },
+      {
+        "id": 117822,
+        "name": "undisputed_ruling",
+        "tree": "hero"
+      },
+      {
+        "id": 117823,
+        "name": "shake_the_heavens",
+        "tree": "hero"
+      },
+      {
+        "id": 117858,
+        "name": "unrelenting_charger",
+        "tree": "hero"
+      },
+      {
+        "id": 136004,
+        "name": "lights_judicator",
+        "tree": "hero"
+      },
+      {
+        "id": 136005,
+        "name": "divine_hammer",
+        "tree": "hero"
+      },
+      {
+        "id": 136006,
+        "name": "endless_gleam",
+        "tree": "hero"
+      },
+      {
+        "id": 136007,
+        "name": "born_in_sunlight",
+        "tree": "hero"
+      },
+      {
+        "id": 136008,
+        "name": "solar_grace",
+        "tree": "hero"
+      },
+      {
+        "id": 136184,
+        "name": "seal_of_the_templar",
+        "tree": "hero"
+      }
+    ]
+  },
+  "priest_shadow": {
+    "heroes": [
+      {
+        "id": 18,
+        "name": "voidweaver"
+      },
+      {
+        "id": 19,
+        "name": "archon"
+      }
+    ],
+    "traits": [
+      {
+        "id": 103682,
+        "name": "subservient_shadows",
+        "tree": "spec"
+      },
+      {
+        "id": 103686,
+        "name": "spectral_horrors",
+        "tree": "spec"
+      },
+      {
+        "id": 103784,
+        "name": "mastermind",
+        "tree": "spec"
+      },
+      {
+        "id": 103805,
+        "name": "maddening_touch",
+        "tree": "spec"
+      },
+      {
+        "id": 103813,
+        "name": "shadowy_insight",
+        "tree": "spec"
+      },
+      {
+        "id": 117271,
+        "name": "devour_matter",
+        "tree": "hero"
+      },
+      {
+        "id": 117272,
+        "name": "void_infusion",
+        "tree": "hero"
+      },
+      {
+        "id": 117273,
+        "name": "inner_quietus",
+        "tree": "hero"
+      },
+      {
+        "id": 117279,
+        "name": "resonant_energy",
+        "tree": "hero"
+      },
+      {
+        "id": 117280,
+        "name": "perfected_form",
+        "tree": "hero"
+      },
+      {
+        "id": 117283,
+        "name": "energy_conservation",
+        "tree": "hero"
+      },
+      {
+        "id": 117284,
+        "name": "power_surge",
+        "tree": "hero"
+      },
+      {
+        "id": 117288,
+        "name": "energy_cycle",
+        "tree": "hero"
+      },
+      {
+        "id": 117291,
+        "name": "empowered_surges",
+        "tree": "hero"
+      },
+      {
+        "id": 117295,
+        "name": "quickened_pulse",
+        "tree": "hero"
+      },
+      {
+        "id": 117297,
+        "name": "collapsing_void",
+        "tree": "hero"
+      },
+      {
+        "id": 117299,
+        "name": "void_leech",
+        "tree": "hero"
+      },
+      {
+        "id": 117302,
+        "name": "manifested_power",
+        "tree": "hero"
+      },
+      {
+        "id": 117305,
+        "name": "divine_halo",
+        "tree": "hero"
+      },
+      {
+        "id": 117306,
+        "name": "void_blast",
+        "tree": "hero"
+      },
+      {
+        "id": 123841,
+        "name": "voidwraith",
+        "tree": "hero"
+      },
+      {
+        "id": 123845,
+        "name": "dark_energy",
+        "tree": "hero"
+      },
+      {
+        "id": 125083,
+        "name": "incessant_screams",
+        "tree": "hero"
+      },
+      {
+        "id": 125085,
+        "name": "sustained_potency",
+        "tree": "hero"
+      },
+      {
+        "id": 125982,
+        "name": "darkening_horizon",
+        "tree": "hero"
+      },
+      {
+        "id": 133378,
+        "name": "mental_decay",
+        "tree": "spec"
+      },
+      {
+        "id": 133400,
+        "name": "shattered_psyche",
+        "tree": "spec"
+      },
+      {
+        "id": 133549,
+        "name": "instilled_doubt",
+        "tree": "spec"
+      },
+      {
+        "id": 134051,
+        "name": "dark_evangelism",
+        "tree": "spec"
+      },
+      {
+        "id": 134851,
+        "name": "shadowfiend",
+        "tree": "spec"
+      }
+    ]
+  },
+  "rogue_assassination": {
+    "heroes": [
+      {
+        "id": 52,
+        "name": "fatebound"
+      },
+      {
+        "id": 53,
+        "name": "deathstalker"
+      }
+    ],
+    "traits": [
+      {
+        "id": 112510,
+        "name": "improved_garrote",
+        "tree": "spec"
+      },
+      {
+        "id": 112669,
+        "name": "shrouded_suffocation",
+        "tree": "spec"
+      },
+      {
+        "id": 112673,
+        "name": "razor_wire",
+        "tree": "spec"
+      },
+      {
+        "id": 117704,
+        "name": "deal_fate",
+        "tree": "hero"
+      },
+      {
+        "id": 117705,
+        "name": "corrupt_the_blood",
+        "tree": "hero"
+      },
+      {
+        "id": 117706,
+        "name": "lingering_darkness",
+        "tree": "hero"
+      },
+      {
+        "id": 117707,
+        "name": "clear_the_witnesses",
+        "tree": "hero"
+      },
+      {
+        "id": 117711,
+        "name": "overflowing_purse",
+        "tree": "hero"
+      },
+      {
+        "id": 117714,
+        "name": "singular_focus",
+        "tree": "hero"
+      },
+      {
+        "id": 117716,
+        "name": "delivered_doom",
+        "tree": "hero"
+      },
+      {
+        "id": 117717,
+        "name": "edge_case",
+        "tree": "hero"
+      },
+      {
+        "id": 117719,
+        "name": "mean_streak",
+        "tree": "hero"
+      },
+      {
+        "id": 117720,
+        "name": "shadewalker",
+        "tree": "hero"
+      },
+      {
+        "id": 117724,
+        "name": "lucky_coin",
+        "tree": "hero"
+      },
+      {
+        "id": 117726,
+        "name": "rush_to_the_inevitable",
+        "tree": "hero"
+      },
+      {
+        "id": 117728,
+        "name": "momentum_of_despair",
+        "tree": "hero"
+      },
+      {
+        "id": 117729,
+        "name": "hunt_them_down",
+        "tree": "hero"
+      },
+      {
+        "id": 117732,
+        "name": "unshakeable_drive",
+        "tree": "hero"
+      },
+      {
+        "id": 117736,
+        "name": "fate_intertwined",
+        "tree": "hero"
+      },
+      {
+        "id": 117739,
+        "name": "darkest_night",
+        "tree": "hero"
+      },
+      {
+        "id": 125132,
+        "name": "tempted_fate",
+        "tree": "hero"
+      },
+      {
+        "id": 125140,
+        "name": "deaths_arrival",
+        "tree": "hero"
+      },
+      {
+        "id": 126029,
+        "name": "bait_and_switch",
+        "tree": "hero"
+      },
+      {
+        "id": 136018,
+        "name": "mass_casualty",
+        "tree": "hero"
+      },
+      {
+        "id": 136019,
+        "name": "quietus_celeris",
+        "tree": "hero"
+      },
+      {
+        "id": 136020,
+        "name": "precise_killer",
+        "tree": "hero"
+      },
+      {
+        "id": 136024,
+        "name": "ravenholdt_mint",
+        "tree": "hero"
+      },
+      {
+        "id": 136025,
+        "name": "sometimes_lucky",
+        "tree": "hero"
+      },
+      {
+        "id": 136026,
+        "name": "controlled_chaos",
+        "tree": "hero"
+      },
+      {
+        "id": 136883,
+        "name": "toxic_stiletto",
+        "tree": "class"
+      }
+    ]
+  },
+  "rogue_outlaw": {
+    "heroes": [
+      {
+        "id": 51,
+        "name": "trickster"
+      },
+      {
+        "id": 52,
+        "name": "fatebound"
+      }
+    ],
+    "traits": [
+      {
+        "id": 112529,
+        "name": "deadly_pursuit",
+        "tree": "spec"
+      },
+      {
+        "id": 112530,
+        "name": "fast_action",
+        "tree": "spec"
+      },
+      {
+        "id": 112533,
+        "name": "deft_maneuvers",
+        "tree": "spec"
+      },
+      {
+        "id": 112535,
+        "name": "blade_rush",
+        "tree": "spec"
+      },
+      {
+        "id": 112563,
+        "name": "summarily_dispatched",
+        "tree": "spec"
+      },
+      {
+        "id": 112566,
+        "name": "heavy_hitter",
+        "tree": "spec"
+      },
+      {
+        "id": 112569,
+        "name": "hit_and_run",
+        "tree": "spec"
+      },
+      {
+        "id": 117148,
+        "name": "killing_spree",
+        "tree": "spec"
+      },
+      {
+        "id": 117704,
+        "name": "deal_fate",
+        "tree": "hero"
+      },
+      {
+        "id": 117708,
+        "name": "flawless_form",
+        "tree": "hero"
+      },
+      {
+        "id": 117712,
+        "name": "coup_de_grace",
+        "tree": "hero"
+      },
+      {
+        "id": 117713,
+        "name": "cloud_cover",
+        "tree": "hero"
+      },
+      {
+        "id": 117715,
+        "name": "disorienting_strikes",
+        "tree": "hero"
+      },
+      {
+        "id": 117716,
+        "name": "delivered_doom",
+        "tree": "hero"
+      },
+      {
+        "id": 117717,
+        "name": "edge_case",
+        "tree": "hero"
+      },
+      {
+        "id": 117718,
+        "name": "surprising_strikes",
+        "tree": "hero"
+      },
+      {
+        "id": 117719,
+        "name": "mean_streak",
+        "tree": "hero"
+      },
+      {
+        "id": 117724,
+        "name": "lucky_coin",
+        "tree": "hero"
+      },
+      {
+        "id": 117725,
+        "name": "nimble_flurry",
+        "tree": "hero"
+      },
+      {
+        "id": 117726,
+        "name": "rush_to_the_inevitable",
+        "tree": "hero"
+      },
+      {
+        "id": 117730,
+        "name": "devious_distractions",
+        "tree": "hero"
+      },
+      {
+        "id": 117731,
+        "name": "so_tricky",
+        "tree": "hero"
+      },
+      {
+        "id": 117734,
+        "name": "thousand_cuts",
+        "tree": "hero"
+      },
+      {
+        "id": 117736,
+        "name": "fate_intertwined",
+        "tree": "hero"
+      },
+      {
+        "id": 117738,
+        "name": "smoke",
+        "tree": "hero"
+      },
+      {
+        "id": 125132,
+        "name": "tempted_fate",
+        "tree": "hero"
+      },
+      {
+        "id": 125139,
+        "name": "destiny_defined",
+        "tree": "hero"
+      },
+      {
+        "id": 125140,
+        "name": "deaths_arrival",
+        "tree": "hero"
+      },
+      {
+        "id": 135734,
+        "name": "combat_stamina",
+        "tree": "spec"
+      },
+      {
+        "id": 136021,
+        "name": "clever_combatant",
+        "tree": "hero"
+      }
+    ]
+  },
+  "rogue_subtlety": {
+    "heroes": [
+      {
+        "id": 51,
+        "name": "trickster"
+      },
+      {
+        "id": 53,
+        "name": "deathstalker"
+      }
+    ],
+    "traits": [
+      {
+        "id": 112603,
+        "name": "improved_secret_technique",
+        "tree": "spec"
+      },
+      {
+        "id": 112607,
+        "name": "dark_brew",
+        "tree": "spec"
+      },
+      {
+        "id": 112618,
+        "name": "danse_macabre",
+        "tree": "spec"
+      },
+      {
+        "id": 112619,
+        "name": "lingering_shadow",
+        "tree": "spec"
+      },
+      {
+        "id": 112620,
+        "name": "dark_shadow",
+        "tree": "spec"
+      },
+      {
+        "id": 112625,
+        "name": "deepening_shadows",
+        "tree": "spec"
+      },
+      {
+        "id": 117703,
+        "name": "ethereal_cloak",
+        "tree": "hero"
+      },
+      {
+        "id": 117705,
+        "name": "corrupt_the_blood",
+        "tree": "hero"
+      },
+      {
+        "id": 117706,
+        "name": "lingering_darkness",
+        "tree": "hero"
+      },
+      {
+        "id": 117707,
+        "name": "clear_the_witnesses",
+        "tree": "hero"
+      },
+      {
+        "id": 117708,
+        "name": "flawless_form",
+        "tree": "hero"
+      },
+      {
+        "id": 117712,
+        "name": "coup_de_grace",
+        "tree": "hero"
+      },
+      {
+        "id": 117714,
+        "name": "singular_focus",
+        "tree": "hero"
+      },
+      {
+        "id": 117715,
+        "name": "disorienting_strikes",
+        "tree": "hero"
+      },
+      {
+        "id": 117728,
+        "name": "momentum_of_despair",
+        "tree": "hero"
+      },
+      {
+        "id": 117732,
+        "name": "unshakeable_drive",
+        "tree": "hero"
+      },
+      {
+        "id": 117739,
+        "name": "darkest_night",
+        "tree": "hero"
+      }
+    ]
+  },
+  "shaman_elemental": {
+    "heroes": [
+      {
+        "id": 55,
+        "name": "stormbringer"
+      },
+      {
+        "id": 56,
+        "name": "farseer"
+      }
+    ],
+    "traits": [
+      {
+        "id": 101879,
+        "name": "flametongue_weapon",
+        "tree": "spec"
+      },
+      {
+        "id": 101887,
+        "name": "earthen_rage",
+        "tree": "spec"
+      },
+      {
+        "id": 101889,
+        "name": "lightning_rod",
+        "tree": "spec"
+      },
+      {
+        "id": 101893,
+        "name": "swelling_maelstrom",
+        "tree": "spec"
+      },
+      {
+        "id": 117455,
+        "name": "natural_harmony",
+        "tree": "hero"
+      },
+      {
+        "id": 117457,
+        "name": "primordial_capacity",
+        "tree": "hero"
+      },
+      {
+        "id": 117458,
+        "name": "spiritwalkers_momentum",
+        "tree": "hero"
+      },
+      {
+        "id": 117460,
+        "name": "lightning_conduit",
+        "tree": "hero"
+      },
+      {
+        "id": 117464,
+        "name": "awakening_storms",
+        "tree": "hero"
+      },
+      {
+        "id": 117465,
+        "name": "conductive_energy",
+        "tree": "hero"
+      },
+      {
+        "id": 117466,
+        "name": "elemental_reverb",
+        "tree": "hero"
+      },
+      {
+        "id": 117467,
+        "name": "voltaic_surge",
+        "tree": "hero"
+      },
+      {
+        "id": 117472,
+        "name": "final_calling",
+        "tree": "hero"
+      },
+      {
+        "id": 117477,
+        "name": "natures_protection",
+        "tree": "hero"
+      },
+      {
+        "id": 117480,
+        "name": "maelstrom_supremacy",
+        "tree": "hero"
+      },
+      {
+        "id": 117482,
+        "name": "arc_discharge",
+        "tree": "hero"
+      },
+      {
+        "id": 117483,
+        "name": "unlimited_power",
+        "tree": "hero"
+      },
+      {
+        "id": 117484,
+        "name": "offering_from_beyond",
+        "tree": "hero"
+      },
+      {
+        "id": 117486,
+        "name": "rolling_thunder",
+        "tree": "hero"
+      },
+      {
+        "id": 117490,
+        "name": "stormcaller",
+        "tree": "hero"
+      },
+      {
+        "id": 117491,
+        "name": "ancestral_swiftness",
+        "tree": "hero"
+      },
+      {
+        "id": 123630,
+        "name": "routine_communication",
+        "tree": "hero"
+      },
+      {
+        "id": 123632,
+        "name": "ancient_fellowship",
+        "tree": "hero"
+      },
+      {
+        "id": 127918,
+        "name": "storm_infusion",
+        "tree": "spec"
+      },
+      {
+        "id": 127922,
+        "name": "flames_of_the_firelord",
+        "tree": "spec"
+      },
+      {
+        "id": 128225,
+        "name": "supercharge",
+        "tree": "hero"
+      },
+      {
+        "id": 135985,
+        "name": "descending_skies",
+        "tree": "hero"
+      },
+      {
+        "id": 135986,
+        "name": "natural_gift",
+        "tree": "hero"
+      },
+      {
+        "id": 135987,
+        "name": "stormwell",
+        "tree": "hero"
+      },
+      {
+        "id": 135988,
+        "name": "mystic_knowledge",
+        "tree": "hero"
+      }
+    ]
+  },
+  "shaman_enhancement": {
+    "heroes": [
+      {
+        "id": 54,
+        "name": "totemic"
+      },
+      {
+        "id": 55,
+        "name": "stormbringer"
+      }
+    ],
+    "traits": [
+      {
+        "id": 101799,
+        "name": "flurry",
+        "tree": "spec"
+      },
+      {
+        "id": 101809,
+        "name": "hot_hand",
+        "tree": "spec"
+      },
+      {
+        "id": 101811,
+        "name": "ashen_catalyst",
+        "tree": "spec"
+      },
+      {
+        "id": 101812,
+        "name": "lashing_flames",
+        "tree": "spec"
+      },
+      {
+        "id": 101828,
+        "name": "primordial_storm",
+        "tree": "spec"
+      },
+      {
+        "id": 101829,
+        "name": "surging_elements",
+        "tree": "spec"
+      },
+      {
+        "id": 101839,
+        "name": "converging_storms",
+        "tree": "spec"
+      },
+      {
+        "id": 101841,
+        "name": "sundering",
+        "tree": "spec"
+      },
+      {
+        "id": 114291,
+        "name": "ascendance",
+        "tree": "spec"
+      },
+      {
+        "id": 117456,
+        "name": "oversized_totems",
+        "tree": "hero"
+      },
+      {
+        "id": 117464,
+        "name": "awakening_storms",
+        "tree": "hero"
+      },
+      {
+        "id": 117465,
+        "name": "conductive_energy",
+        "tree": "hero"
+      },
+      {
+        "id": 117467,
+        "name": "voltaic_surge",
+        "tree": "hero"
+      },
+      {
+        "id": 117468,
+        "name": "imbuement_mastery",
+        "tree": "hero"
+      },
+      {
+        "id": 117469,
+        "name": "splitstream",
+        "tree": "hero"
+      },
+      {
+        "id": 117470,
+        "name": "storm_swell",
+        "tree": "hero"
+      },
+      {
+        "id": 117471,
+        "name": "amplification_core",
+        "tree": "hero"
+      },
+      {
+        "id": 117476,
+        "name": "whirling_elements",
+        "tree": "hero"
+      },
+      {
+        "id": 117477,
+        "name": "natures_protection",
+        "tree": "hero"
+      },
+      {
+        "id": 117479,
+        "name": "lively_totems",
+        "tree": "hero"
+      },
+      {
+        "id": 117482,
+        "name": "arc_discharge",
+        "tree": "hero"
+      },
+      {
+        "id": 117483,
+        "name": "unlimited_power",
+        "tree": "hero"
+      },
+      {
+        "id": 117486,
+        "name": "rolling_thunder",
+        "tree": "hero"
+      },
+      {
+        "id": 117487,
+        "name": "totemic_rebound",
+        "tree": "hero"
+      },
+      {
+        "id": 117488,
+        "name": "wind_barrier",
+        "tree": "hero"
+      },
+      {
+        "id": 117490,
+        "name": "stormcaller",
+        "tree": "hero"
+      },
+      {
+        "id": 135252,
+        "name": "thunder_capacitor",
+        "tree": "spec"
+      },
+      {
+        "id": 135254,
+        "name": "chaining_storms",
+        "tree": "spec"
+      },
+      {
+        "id": 135255,
+        "name": "lightning_strikes",
+        "tree": "spec"
+      },
+      {
+        "id": 136176,
+        "name": "fire_nova",
+        "tree": "spec"
+      }
+    ]
+  },
+  "warlock_affliction": {
+    "heroes": [
+      {
+        "id": 58,
+        "name": "hellcaller"
+      }
+    ],
+    "traits": [
+      {
+        "id": 91552,
+        "name": "haunt",
+        "tree": "spec"
+      },
+      {
+        "id": 91553,
+        "name": "deaths_embrace",
+        "tree": "spec"
+      },
+      {
+        "id": 91554,
+        "name": "summon_darkglare",
+        "tree": "spec"
+      },
+      {
+        "id": 91558,
+        "name": "summoners_embrace",
+        "tree": "spec"
+      },
+      {
+        "id": 91562,
+        "name": "contagion",
+        "tree": "spec"
+      },
+      {
+        "id": 91566,
+        "name": "improved_shadow_bolt",
+        "tree": "spec"
+      },
+      {
+        "id": 91567,
+        "name": "malediction",
+        "tree": "spec"
+      },
+      {
+        "id": 91568,
+        "name": "nightfall",
+        "tree": "spec"
+      },
+      {
+        "id": 91570,
+        "name": "agony",
+        "tree": "spec"
+      },
+      {
+        "id": 91571,
+        "name": "seed_of_corruption",
+        "tree": "spec"
+      },
+      {
+        "id": 91572,
+        "name": "absolute_corruption",
+        "tree": "spec"
+      },
+      {
+        "id": 91576,
+        "name": "cunning_cruelty",
+        "tree": "spec"
+      },
+      {
+        "id": 91577,
+        "name": "withering_bolt",
+        "tree": "spec"
+      },
+      {
+        "id": 91580,
+        "name": "creeping_death",
+        "tree": "spec"
+      },
+      {
+        "id": 117437,
+        "name": "wither",
+        "tree": "hero"
+      },
+      {
+        "id": 117439,
+        "name": "malevolence",
+        "tree": "hero"
+      },
+      {
+        "id": 126064,
+        "name": "improved_haunt",
+        "tree": "spec"
+      },
+      {
+        "id": 126303,
+        "name": "ravenous_afflictions",
+        "tree": "spec"
+      },
+      {
+        "id": 136109,
+        "name": "sudden_onset",
+        "tree": "spec"
+      },
+      {
+        "id": 136111,
+        "name": "impetuous_wrath",
+        "tree": "spec"
+      },
+      {
+        "id": 136112,
+        "name": "fatal_echoes",
+        "tree": "spec"
+      },
+      {
+        "id": 136115,
+        "name": "cascading_calamity",
+        "tree": "spec"
+      },
+      {
+        "id": 136117,
+        "name": "shard_instability",
+        "tree": "spec"
+      },
+      {
+        "id": 136118,
+        "name": "malefic_grasp",
+        "tree": "spec"
+      },
+      {
+        "id": 136120,
+        "name": "dark_harvest",
+        "tree": "spec"
+      },
+      {
+        "id": 136121,
+        "name": "shared_agony",
+        "tree": "spec"
+      },
+      {
+        "id": 136122,
+        "name": "unstable_affliction",
+        "tree": "spec"
+      },
+      {
+        "id": 136123,
+        "name": "niskaran_methods",
+        "tree": "spec"
+      },
+      {
+        "id": 136125,
+        "name": "xavius_gambit",
+        "tree": "spec"
+      },
+      {
+        "id": 136812,
+        "name": "practiced_pestilence",
+        "tree": "spec"
+      },
+      {
+        "id": 136813,
+        "name": "eye_contract",
+        "tree": "spec"
+      }
+    ]
+  },
+  "warlock_demonology": {
+    "heroes": [
+      {
+        "id": 57,
+        "name": "soul_harvester"
+      },
+      {
+        "id": 59,
+        "name": "diabolist"
+      }
+    ],
+    "traits": [
+      {
+        "id": 117418,
+        "name": "wicked_reaping",
+        "tree": "hero"
+      },
+      {
+        "id": 117421,
+        "name": "eternal_servitude",
+        "tree": "hero"
+      },
+      {
+        "id": 117422,
+        "name": "necrolyte_teachings",
+        "tree": "hero"
+      },
+      {
+        "id": 117423,
+        "name": "secrets_of_the_coven",
+        "tree": "hero"
+      },
+      {
+        "id": 117427,
+        "name": "ruination",
+        "tree": "hero"
+      },
+      {
+        "id": 117428,
+        "name": "abyssal_dominion",
+        "tree": "hero"
+      },
+      {
+        "id": 117429,
+        "name": "demoniacs_fervor",
+        "tree": "hero"
+      },
+      {
+        "id": 117430,
+        "name": "flames_of_xoroth",
+        "tree": "hero"
+      },
+      {
+        "id": 117433,
+        "name": "soul_etched_circles",
+        "tree": "hero"
+      },
+      {
+        "id": 117435,
+        "name": "sataiels_volition",
+        "tree": "hero"
+      },
+      {
+        "id": 117440,
+        "name": "gloom_of_nathreza",
+        "tree": "hero"
+      },
+      {
+        "id": 117443,
+        "name": "quietus",
+        "tree": "hero"
+      },
+      {
+        "id": 117444,
+        "name": "soul_anathema",
+        "tree": "hero"
+      },
+      {
+        "id": 117446,
+        "name": "cloven_souls",
+        "tree": "hero"
+      },
+      {
+        "id": 117449,
+        "name": "infernal_vitality",
+        "tree": "hero"
+      },
+      {
+        "id": 117453,
+        "name": "touch_of_rancora",
+        "tree": "hero"
+      },
+      {
+        "id": 117454,
+        "name": "shadow_of_death",
+        "tree": "hero"
+      },
+      {
+        "id": 118838,
+        "name": "infernal_machine",
+        "tree": "hero"
+      },
+      {
+        "id": 125828,
+        "name": "sacrificed_souls",
+        "tree": "spec"
+      },
+      {
+        "id": 125829,
+        "name": "carnivorous_stalkers",
+        "tree": "spec"
+      },
+      {
+        "id": 125835,
+        "name": "improved_demonic_tactics",
+        "tree": "spec"
+      },
+      {
+        "id": 125836,
+        "name": "implosion",
+        "tree": "spec"
+      },
+      {
+        "id": 135303,
+        "name": "antoran_armaments",
+        "tree": "spec"
+      },
+      {
+        "id": 135310,
+        "name": "blighted_maw",
+        "tree": "spec"
+      },
+      {
+        "id": 135311,
+        "name": "demonic_knowledge",
+        "tree": "spec"
+      },
+      {
+        "id": 136229,
+        "name": "fel_armaments",
+        "tree": "spec"
+      },
+      {
+        "id": 136721,
+        "name": "spiteful_reconstitution",
+        "tree": "spec"
+      },
+      {
+        "id": 136728,
+        "name": "to_hell_and_back",
+        "tree": "spec"
+      },
+      {
+        "id": 136730,
+        "name": "reign_of_tyranny",
+        "tree": "spec"
+      },
+      {
+        "id": 136731,
+        "name": "power_siphon",
+        "tree": "spec"
+      }
+    ]
+  },
+  "warlock_destruction": {
+    "heroes": [
+      {
+        "id": 58,
+        "name": "hellcaller"
+      },
+      {
+        "id": 59,
+        "name": "diabolist"
+      }
+    ],
+    "traits": [
+      {
+        "id": 91502,
+        "name": "summon_infernal",
+        "tree": "spec"
+      },
+      {
+        "id": 91590,
+        "name": "backdraft",
+        "tree": "spec"
+      },
+      {
+        "id": 117423,
+        "name": "secrets_of_the_coven",
+        "tree": "hero"
+      },
+      {
+        "id": 117426,
+        "name": "seeds_of_their_demise",
+        "tree": "hero"
+      },
+      {
+        "id": 117427,
+        "name": "ruination",
+        "tree": "hero"
+      },
+      {
+        "id": 117428,
+        "name": "abyssal_dominion",
+        "tree": "hero"
+      },
+      {
+        "id": 117430,
+        "name": "flames_of_xoroth",
+        "tree": "hero"
+      },
+      {
+        "id": 117431,
+        "name": "mark_of_xavius",
+        "tree": "hero"
+      },
+      {
+        "id": 117432,
+        "name": "zevrims_resilience",
+        "tree": "hero"
+      },
+      {
+        "id": 117433,
+        "name": "soul_etched_circles",
+        "tree": "hero"
+      },
+      {
+        "id": 117434,
+        "name": "blackened_soul",
+        "tree": "hero"
+      },
+      {
+        "id": 117437,
+        "name": "wither",
+        "tree": "hero"
+      },
+      {
+        "id": 117439,
+        "name": "malevolence",
+        "tree": "hero"
+      },
+      {
+        "id": 117440,
+        "name": "gloom_of_nathreza",
+        "tree": "hero"
+      },
+      {
+        "id": 117441,
+        "name": "mark_of_perotharn",
+        "tree": "hero"
+      },
+      {
+        "id": 117442,
+        "name": "xalans_cruelty",
+        "tree": "hero"
+      },
+      {
+        "id": 117446,
+        "name": "cloven_souls",
+        "tree": "hero"
+      },
+      {
+        "id": 117449,
+        "name": "infernal_vitality",
+        "tree": "hero"
+      },
+      {
+        "id": 117450,
+        "name": "xalans_ferocity",
+        "tree": "hero"
+      },
+      {
+        "id": 117453,
+        "name": "touch_of_rancora",
+        "tree": "hero"
+      },
+      {
+        "id": 118838,
+        "name": "infernal_machine",
+        "tree": "hero"
+      },
+      {
+        "id": 123309,
+        "name": "aura_of_enfeeblement",
+        "tree": "hero"
+      },
+      {
+        "id": 123310,
+        "name": "bleakheart_tactics",
+        "tree": "hero"
+      },
+      {
+        "id": 134221,
+        "name": "soul_fire",
+        "tree": "spec"
+      },
+      {
+        "id": 136090,
+        "name": "minds_eyes",
+        "tree": "hero"
+      },
+      {
+        "id": 136091,
+        "name": "looks_that_kill",
+        "tree": "hero"
+      },
+      {
+        "id": 136092,
+        "name": "diabolic_oculi",
+        "tree": "hero"
+      },
+      {
+        "id": 136093,
+        "name": "alzzins_iniquity",
+        "tree": "hero"
+      },
+      {
+        "id": 136094,
+        "name": "devil_fruit",
+        "tree": "hero"
+      },
+      {
+        "id": 136095,
+        "name": "through_the_felvine",
+        "tree": "hero"
+      }
+    ]
+  },
+  "warrior_arms": {
+    "heroes": [
+      {
+        "id": 60,
+        "name": "slayer"
+      }
+    ],
+    "traits": [
+      {
+        "id": 112145,
+        "name": "massacre",
+        "tree": "spec"
+      },
+      {
+        "id": 112147,
+        "name": "cleave",
+        "tree": "spec"
+      },
+      {
+        "id": 112310,
+        "name": "bloodletting",
+        "tree": "spec"
+      },
+      {
+        "id": 117415,
+        "name": "demolish",
+        "tree": "hero"
+      },
+      {
+        "id": 135597,
+        "name": "rend",
+        "tree": "class"
+      },
+      {
+        "id": 135938,
+        "name": "crushing_combo",
+        "tree": "spec"
+      },
+      {
+        "id": 135939,
+        "name": "tactical_edge",
+        "tree": "spec"
+      },
+      {
+        "id": 136703,
+        "name": "avatar",
+        "tree": "spec"
+      }
+    ]
+  },
+  "warrior_fury": {
+    "heroes": [
+      {
+        "id": 60,
+        "name": "slayer"
+      }
+    ],
+    "traits": [
+      {
+        "id": 112198,
+        "name": "storm_bolt",
+        "tree": "class"
+      },
+      {
+        "id": 112208,
+        "name": "heroic_leap",
+        "tree": "class"
+      },
+      {
+        "id": 112255,
+        "name": "wrath_and_fury",
+        "tree": "spec"
+      },
+      {
+        "id": 112259,
+        "name": "improved_raging_blow",
+        "tree": "spec"
+      },
+      {
+        "id": 112261,
+        "name": "bloodthirst",
+        "tree": "spec"
+      },
+      {
+        "id": 112263,
+        "name": "warpaint",
+        "tree": "spec"
+      },
+      {
+        "id": 112264,
+        "name": "enraged_regeneration",
+        "tree": "spec"
+      },
+      {
+        "id": 112265,
+        "name": "raging_blow",
+        "tree": "spec"
+      },
+      {
+        "id": 112266,
+        "name": "spite",
+        "tree": "spec"
+      },
+      {
+        "id": 112267,
+        "name": "frenzied_enrage",
+        "tree": "spec"
+      },
+      {
+        "id": 112268,
+        "name": "fresh_meat",
+        "tree": "spec"
+      },
+      {
+        "id": 112270,
+        "name": "bloodborne",
+        "tree": "spec"
+      },
+      {
+        "id": 112271,
+        "name": "cold_steel_hot_blood",
+        "tree": "spec"
+      },
+      {
+        "id": 112272,
+        "name": "focus_in_chaos",
+        "tree": "spec"
+      },
+      {
+        "id": 112275,
+        "name": "frenzy",
+        "tree": "spec"
+      },
+      {
+        "id": 112276,
+        "name": "hack_and_slash",
+        "tree": "spec"
+      },
+      {
+        "id": 112277,
+        "name": "rampage",
+        "tree": "spec"
+      },
+      {
+        "id": 112279,
+        "name": "massacre",
+        "tree": "spec"
+      },
+      {
+        "id": 112281,
+        "name": "recklessness",
+        "tree": "spec"
+      },
+      {
+        "id": 112284,
+        "name": "bladestorm",
+        "tree": "spec"
+      },
+      {
+        "id": 112296,
+        "name": "critical_thinking",
+        "tree": "spec"
+      },
+      {
+        "id": 112299,
+        "name": "cruelty",
+        "tree": "spec"
+      },
+      {
+        "id": 112300,
+        "name": "improved_execute",
+        "tree": "spec"
+      },
+      {
+        "id": 112301,
+        "name": "sudden_death",
+        "tree": "spec"
+      },
+      {
+        "id": 117400,
+        "name": "lightning_strikes",
+        "tree": "hero"
+      },
+      {
+        "id": 117411,
+        "name": "slayers_dominance",
+        "tree": "hero"
+      },
+      {
+        "id": 119112,
+        "name": "powerful_enrage",
+        "tree": "spec"
+      },
+      {
+        "id": 119139,
+        "name": "reckless_abandon",
+        "tree": "spec"
+      },
+      {
+        "id": 136449,
+        "name": "surge_of_adrenaline",
+        "tree": "spec"
+      },
+      {
+        "id": 136451,
+        "name": "deep_wounds",
+        "tree": "spec"
+      },
+      {
+        "id": 136735,
+        "name": "odyns_fury",
+        "tree": "spec"
+      }
+    ]
+  }
+}

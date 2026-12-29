@@ -1,0 +1,514 @@
+[
+  {
+    "name": "target_1_current",
+    "scale": 1
+  },
+  {
+    "name": "target_1_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_1_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_1_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_1_deadly_poison_dot_s",
+    "scale": 20
+  },
+  {
+    "name": "target_1_amplifying_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_1_amplifying_poison_s",
+    "scale": 20
+  },
+  {
+    "name": "target_1_garrote_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_1_rupture_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_1_garrote_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_2_current",
+    "scale": 1
+  },
+  {
+    "name": "target_2_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_2_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_2_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_2_deadly_poison_dot_s",
+    "scale": 20
+  },
+  {
+    "name": "target_2_amplifying_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_2_amplifying_poison_s",
+    "scale": 20
+  },
+  {
+    "name": "target_2_garrote_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_2_rupture_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_2_garrote_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_3_current",
+    "scale": 1
+  },
+  {
+    "name": "target_3_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_3_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_3_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_3_deadly_poison_dot_s",
+    "scale": 20
+  },
+  {
+    "name": "target_3_amplifying_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_3_amplifying_poison_s",
+    "scale": 20
+  },
+  {
+    "name": "target_3_garrote_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_3_rupture_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_3_garrote_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_4_current",
+    "scale": 1
+  },
+  {
+    "name": "target_4_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_4_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_4_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_4_deadly_poison_dot_s",
+    "scale": 20
+  },
+  {
+    "name": "target_4_amplifying_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_4_amplifying_poison_s",
+    "scale": 20
+  },
+  {
+    "name": "target_4_garrote_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_4_rupture_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_4_garrote_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_5_current",
+    "scale": 1
+  },
+  {
+    "name": "target_5_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_5_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_5_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_5_deadly_poison_dot_s",
+    "scale": 20
+  },
+  {
+    "name": "target_5_amplifying_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_5_amplifying_poison_s",
+    "scale": 20
+  },
+  {
+    "name": "target_5_garrote_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_5_rupture_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_5_garrote_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_6_current",
+    "scale": 1
+  },
+  {
+    "name": "target_6_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_6_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_6_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_6_deadly_poison_dot_s",
+    "scale": 20
+  },
+  {
+    "name": "target_6_amplifying_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_6_amplifying_poison_s",
+    "scale": 20
+  },
+  {
+    "name": "target_6_garrote_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_6_rupture_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_6_garrote_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_7_current",
+    "scale": 1
+  },
+  {
+    "name": "target_7_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_7_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_7_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_7_deadly_poison_dot_s",
+    "scale": 20
+  },
+  {
+    "name": "target_7_amplifying_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_7_amplifying_poison_s",
+    "scale": 20
+  },
+  {
+    "name": "target_7_garrote_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_7_rupture_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_7_garrote_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_8_current",
+    "scale": 1
+  },
+  {
+    "name": "target_8_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_8_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_8_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_8_deadly_poison_dot_s",
+    "scale": 20
+  },
+  {
+    "name": "target_8_amplifying_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_8_amplifying_poison_s",
+    "scale": 20
+  },
+  {
+    "name": "target_8_garrote_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_8_rupture_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_8_garrote_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "targets",
+    "scale": 8
+  },
+  {
+    "name": "adds",
+    "scale": 8
+  },
+  {
+    "name": "gcd_s",
+    "scale": 2
+  },
+  {
+    "name": "moving",
+    "scale": 1
+  },
+  {
+    "name": "cast_s",
+    "scale": 6
+  },
+  {
+    "name": "channel_s",
+    "scale": 8
+  },
+  {
+    "name": "channel_next_tick_s",
+    "scale": 4
+  },
+  {
+    "name": "channel_ticks",
+    "scale": 16
+  },
+  {
+    "name": "target_1_deadly_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_2_deadly_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_3_deadly_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_4_deadly_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_5_deadly_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_6_deadly_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_7_deadly_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_8_deadly_poison_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_1_rupture_combo_points",
+    "scale": 10
+  },
+  {
+    "name": "target_2_rupture_combo_points",
+    "scale": 10
+  },
+  {
+    "name": "target_3_rupture_combo_points",
+    "scale": 10
+  },
+  {
+    "name": "target_4_rupture_combo_points",
+    "scale": 10
+  },
+  {
+    "name": "target_5_rupture_combo_points",
+    "scale": 10
+  },
+  {
+    "name": "target_6_rupture_combo_points",
+    "scale": 10
+  },
+  {
+    "name": "target_7_rupture_combo_points",
+    "scale": 10
+  },
+  {
+    "name": "target_8_rupture_combo_points",
+    "scale": 10
+  },
+  {
+    "name": "target_1_rupture_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_2_rupture_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_3_rupture_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_4_rupture_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_5_rupture_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_6_rupture_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_7_rupture_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "target_8_rupture_snapshot",
+    "scale": 4
+  },
+  {
+    "name": "lethal_kind",
+    "scale": 7
+  },
+  {
+    "name": "second_lethal_kind",
+    "scale": 7
+  },
+  {
+    "name": "utility_kind",
+    "scale": 7
+  },
+  {
+    "name": "second_utility_kind",
+    "scale": 7
+  },
+  {
+    "name": "improved_garrote",
+    "scale": 1
+  },
+  {
+    "name": "effective_combo_points",
+    "scale": 10
+  },
+  {
+    "name": "garrote_coverage",
+    "scale": 1
+  },
+  {
+    "name": "rupture_coverage",
+    "scale": 1
+  },
+  {
+    "name": "envenom_s",
+    "scale": 12
+  },
+  {
+    "name": "kingsbane_fraction",
+    "scale": 1
+  },
+  {
+    "name": "improved_garrote_s",
+    "scale": 6
+  },
+  {
+    "name": "delta_deadly_hits",
+    "scale": 10
+  },
+  {
+    "name": "delta_amplifying_hits",
+    "scale": 10
+  },
+  {
+    "name": "delta_amplifying_spent",
+    "scale": 20
+  },
+  {
+    "name": "delta_amplifying_overflow",
+    "scale": 10
+  },
+  {
+    "name": "amplifying_consume_threshold",
+    "scale": 30
+  }
+]

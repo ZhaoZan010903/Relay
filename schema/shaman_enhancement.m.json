@@ -1,0 +1,514 @@
+[
+  {
+    "name": "target_1_current",
+    "scale": 1
+  },
+  {
+    "name": "target_1_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_1_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_1_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_1_flame_shock_s",
+    "scale": 30
+  },
+  {
+    "name": "target_1_flame_shock_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_1_lashing_flames_s",
+    "scale": 30
+  },
+  {
+    "name": "target_1_lightning_rod_s",
+    "scale": 20
+  },
+  {
+    "name": "target_1_flametongue_attack_s",
+    "scale": 20
+  },
+  {
+    "name": "target_1_burning_core_s",
+    "scale": 20
+  },
+  {
+    "name": "target_2_current",
+    "scale": 1
+  },
+  {
+    "name": "target_2_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_2_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_2_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_2_flame_shock_s",
+    "scale": 30
+  },
+  {
+    "name": "target_2_flame_shock_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_2_lashing_flames_s",
+    "scale": 30
+  },
+  {
+    "name": "target_2_lightning_rod_s",
+    "scale": 20
+  },
+  {
+    "name": "target_2_flametongue_attack_s",
+    "scale": 20
+  },
+  {
+    "name": "target_2_burning_core_s",
+    "scale": 20
+  },
+  {
+    "name": "target_3_current",
+    "scale": 1
+  },
+  {
+    "name": "target_3_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_3_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_3_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_3_flame_shock_s",
+    "scale": 30
+  },
+  {
+    "name": "target_3_flame_shock_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_3_lashing_flames_s",
+    "scale": 30
+  },
+  {
+    "name": "target_3_lightning_rod_s",
+    "scale": 20
+  },
+  {
+    "name": "target_3_flametongue_attack_s",
+    "scale": 20
+  },
+  {
+    "name": "target_3_burning_core_s",
+    "scale": 20
+  },
+  {
+    "name": "target_4_current",
+    "scale": 1
+  },
+  {
+    "name": "target_4_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_4_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_4_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_4_flame_shock_s",
+    "scale": 30
+  },
+  {
+    "name": "target_4_flame_shock_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_4_lashing_flames_s",
+    "scale": 30
+  },
+  {
+    "name": "target_4_lightning_rod_s",
+    "scale": 20
+  },
+  {
+    "name": "target_4_flametongue_attack_s",
+    "scale": 20
+  },
+  {
+    "name": "target_4_burning_core_s",
+    "scale": 20
+  },
+  {
+    "name": "target_5_current",
+    "scale": 1
+  },
+  {
+    "name": "target_5_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_5_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_5_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_5_flame_shock_s",
+    "scale": 30
+  },
+  {
+    "name": "target_5_flame_shock_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_5_lashing_flames_s",
+    "scale": 30
+  },
+  {
+    "name": "target_5_lightning_rod_s",
+    "scale": 20
+  },
+  {
+    "name": "target_5_flametongue_attack_s",
+    "scale": 20
+  },
+  {
+    "name": "target_5_burning_core_s",
+    "scale": 20
+  },
+  {
+    "name": "target_6_current",
+    "scale": 1
+  },
+  {
+    "name": "target_6_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_6_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_6_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_6_flame_shock_s",
+    "scale": 30
+  },
+  {
+    "name": "target_6_flame_shock_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_6_lashing_flames_s",
+    "scale": 30
+  },
+  {
+    "name": "target_6_lightning_rod_s",
+    "scale": 20
+  },
+  {
+    "name": "target_6_flametongue_attack_s",
+    "scale": 20
+  },
+  {
+    "name": "target_6_burning_core_s",
+    "scale": 20
+  },
+  {
+    "name": "target_7_current",
+    "scale": 1
+  },
+  {
+    "name": "target_7_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_7_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_7_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_7_flame_shock_s",
+    "scale": 30
+  },
+  {
+    "name": "target_7_flame_shock_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_7_lashing_flames_s",
+    "scale": 30
+  },
+  {
+    "name": "target_7_lightning_rod_s",
+    "scale": 20
+  },
+  {
+    "name": "target_7_flametongue_attack_s",
+    "scale": 20
+  },
+  {
+    "name": "target_7_burning_core_s",
+    "scale": 20
+  },
+  {
+    "name": "target_8_current",
+    "scale": 1
+  },
+  {
+    "name": "target_8_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_8_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_8_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_8_flame_shock_s",
+    "scale": 30
+  },
+  {
+    "name": "target_8_flame_shock_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_8_lashing_flames_s",
+    "scale": 30
+  },
+  {
+    "name": "target_8_lightning_rod_s",
+    "scale": 20
+  },
+  {
+    "name": "target_8_flametongue_attack_s",
+    "scale": 20
+  },
+  {
+    "name": "target_8_burning_core_s",
+    "scale": 20
+  },
+  {
+    "name": "targets",
+    "scale": 8
+  },
+  {
+    "name": "adds",
+    "scale": 8
+  },
+  {
+    "name": "gcd_s",
+    "scale": 2
+  },
+  {
+    "name": "moving",
+    "scale": 1
+  },
+  {
+    "name": "cast_s",
+    "scale": 6
+  },
+  {
+    "name": "channel_s",
+    "scale": 8
+  },
+  {
+    "name": "channel_next_tick_s",
+    "scale": 4
+  },
+  {
+    "name": "channel_ticks",
+    "scale": 16
+  },
+  {
+    "name": "mw_fraction",
+    "scale": 1
+  },
+  {
+    "name": "mw_max",
+    "scale": 15
+  },
+  {
+    "name": "mw_s",
+    "scale": 45
+  },
+  {
+    "name": "delta_mw_gained",
+    "scale": 10
+  },
+  {
+    "name": "delta_mw_spent",
+    "scale": 10
+  },
+  {
+    "name": "delta_mw_overflow",
+    "scale": 10
+  },
+  {
+    "name": "stormsurge_fraction",
+    "scale": 1
+  },
+  {
+    "name": "stormsurge_s",
+    "scale": 20
+  },
+  {
+    "name": "stormblast_fraction",
+    "scale": 1
+  },
+  {
+    "name": "stormblast_s",
+    "scale": 20
+  },
+  {
+    "name": "tempest_fraction",
+    "scale": 1
+  },
+  {
+    "name": "tempest_s",
+    "scale": 40
+  },
+  {
+    "name": "hot_hand_s",
+    "scale": 15
+  },
+  {
+    "name": "doom_winds_s",
+    "scale": 20
+  },
+  {
+    "name": "ascendance_s",
+    "scale": 30
+  },
+  {
+    "name": "crash_lightning_s",
+    "scale": 20
+  },
+  {
+    "name": "primordial_storm_s",
+    "scale": 20
+  },
+  {
+    "name": "whirling_fire_fraction",
+    "scale": 1
+  },
+  {
+    "name": "lightning_strikes_fraction",
+    "scale": 1
+  },
+  {
+    "name": "arc_discharge_fraction",
+    "scale": 1
+  },
+  {
+    "name": "strike_cd_s",
+    "scale": 10
+  },
+  {
+    "name": "lava_lash_cd_s",
+    "scale": 15
+  },
+  {
+    "name": "crash_lightning_cd_s",
+    "scale": 15
+  },
+  {
+    "name": "elemental_tempo_at_current_stacks_ms",
+    "scale": 5000
+  },
+  {
+    "name": "delta_strike_resets",
+    "scale": 3
+  },
+  {
+    "name": "delta_strike_cdr_s",
+    "scale": 5
+  },
+  {
+    "name": "delta_lash_cdr_s",
+    "scale": 5
+  },
+  {
+    "name": "delta_hot_hand_extension_s",
+    "scale": 5
+  },
+  {
+    "name": "delta_surge_procs",
+    "scale": 3
+  },
+  {
+    "name": "delta_surge_spent",
+    "scale": 3
+  },
+  {
+    "name": "delta_surge_overflow",
+    "scale": 3
+  },
+  {
+    "name": "delta_blast_procs",
+    "scale": 3
+  },
+  {
+    "name": "delta_blast_spent",
+    "scale": 3
+  },
+  {
+    "name": "delta_blast_overflow",
+    "scale": 3
+  },
+  {
+    "name": "delta_tempest_procs",
+    "scale": 3
+  },
+  {
+    "name": "delta_tempest_spent",
+    "scale": 3
+  },
+  {
+    "name": "delta_tempest_overflow",
+    "scale": 3
+  },
+  {
+    "name": "delta_hot_hand_procs",
+    "scale": 3
+  },
+  {
+    "name": "converging_storms_fraction",
+    "scale": 1
+  },
+  {
+    "name": "flame_shock_coverage",
+    "scale": 1
+  }
+]

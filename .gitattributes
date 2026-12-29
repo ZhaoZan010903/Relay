@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.frame binary
+*.relay binary
+*.npz binary

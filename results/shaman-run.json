@@ -1,0 +1,12 @@
+{
+  "engine_sha256": "ff78a34001c4e05011d61569793bc3a93cb9b7b5bff5204edc42722757bda8d6",
+  "profile_sha256": "c35d2c92c6214bf83e6ae918687bff49b58b93cf20a5b10de3c9103ec7fe7e68",
+  "static_sha256": "049965c703e8791df866af96c31263db23a8690d5023a7b384c6686bd50b1bd3",
+  "specialization": "shaman_enhancement",
+  "profile": "train_000",
+  "ilvl": 339.0,
+  "hero": "Stormbringer",
+  "game": "12.1.7.71586",
+  "diagnostic": true,
+  "blind": false
+}

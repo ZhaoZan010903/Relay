@@ -1,0 +1,514 @@
+[
+  {
+    "name": "target_1_current",
+    "scale": 1
+  },
+  {
+    "name": "target_1_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_1_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_1_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_1_virulent_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_1_virulent_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_1_dread_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_1_dread_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_1_undeath_s",
+    "scale": 20
+  },
+  {
+    "name": "target_1_soul_reaper_s",
+    "scale": 20
+  },
+  {
+    "name": "target_2_current",
+    "scale": 1
+  },
+  {
+    "name": "target_2_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_2_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_2_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_2_virulent_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_2_virulent_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_2_dread_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_2_dread_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_2_undeath_s",
+    "scale": 20
+  },
+  {
+    "name": "target_2_soul_reaper_s",
+    "scale": 20
+  },
+  {
+    "name": "target_3_current",
+    "scale": 1
+  },
+  {
+    "name": "target_3_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_3_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_3_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_3_virulent_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_3_virulent_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_3_dread_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_3_dread_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_3_undeath_s",
+    "scale": 20
+  },
+  {
+    "name": "target_3_soul_reaper_s",
+    "scale": 20
+  },
+  {
+    "name": "target_4_current",
+    "scale": 1
+  },
+  {
+    "name": "target_4_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_4_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_4_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_4_virulent_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_4_virulent_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_4_dread_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_4_dread_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_4_undeath_s",
+    "scale": 20
+  },
+  {
+    "name": "target_4_soul_reaper_s",
+    "scale": 20
+  },
+  {
+    "name": "target_5_current",
+    "scale": 1
+  },
+  {
+    "name": "target_5_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_5_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_5_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_5_virulent_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_5_virulent_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_5_dread_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_5_dread_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_5_undeath_s",
+    "scale": 20
+  },
+  {
+    "name": "target_5_soul_reaper_s",
+    "scale": 20
+  },
+  {
+    "name": "target_6_current",
+    "scale": 1
+  },
+  {
+    "name": "target_6_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_6_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_6_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_6_virulent_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_6_virulent_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_6_dread_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_6_dread_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_6_undeath_s",
+    "scale": 20
+  },
+  {
+    "name": "target_6_soul_reaper_s",
+    "scale": 20
+  },
+  {
+    "name": "target_7_current",
+    "scale": 1
+  },
+  {
+    "name": "target_7_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_7_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_7_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_7_virulent_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_7_virulent_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_7_dread_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_7_dread_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_7_undeath_s",
+    "scale": 20
+  },
+  {
+    "name": "target_7_soul_reaper_s",
+    "scale": 20
+  },
+  {
+    "name": "target_8_current",
+    "scale": 1
+  },
+  {
+    "name": "target_8_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_8_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_8_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_8_virulent_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_8_virulent_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_8_dread_plague_s",
+    "scale": 36
+  },
+  {
+    "name": "target_8_dread_plague_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_8_undeath_s",
+    "scale": 20
+  },
+  {
+    "name": "target_8_soul_reaper_s",
+    "scale": 20
+  },
+  {
+    "name": "targets",
+    "scale": 8
+  },
+  {
+    "name": "adds",
+    "scale": 8
+  },
+  {
+    "name": "gcd_s",
+    "scale": 2
+  },
+  {
+    "name": "moving",
+    "scale": 1
+  },
+  {
+    "name": "cast_s",
+    "scale": 6
+  },
+  {
+    "name": "channel_s",
+    "scale": 8
+  },
+  {
+    "name": "channel_next_tick_s",
+    "scale": 4
+  },
+  {
+    "name": "channel_ticks",
+    "scale": 16
+  },
+  {
+    "name": "rune_time_to_1_s",
+    "scale": 20
+  },
+  {
+    "name": "rune_time_to_2_s",
+    "scale": 20
+  },
+  {
+    "name": "rune_time_to_3_s",
+    "scale": 20
+  },
+  {
+    "name": "rune_time_to_4_s",
+    "scale": 20
+  },
+  {
+    "name": "rune_time_to_5_s",
+    "scale": 20
+  },
+  {
+    "name": "rune_time_to_6_s",
+    "scale": 20
+  },
+  {
+    "name": "runes_regenerating",
+    "scale": 3
+  },
+  {
+    "name": "runes_depleted",
+    "scale": 3
+  },
+  {
+    "name": "runes_per_second",
+    "scale": 0.5
+  },
+  {
+    "name": "runes_ready",
+    "scale": 6
+  },
+  {
+    "name": "rune_idle_s",
+    "scale": 10
+  },
+  {
+    "name": "delta_runes_filled",
+    "scale": 6
+  },
+  {
+    "name": "delta_runes_granted",
+    "scale": 6
+  },
+  {
+    "name": "delta_runes_overflow",
+    "scale": 6
+  },
+  {
+    "name": "delta_runes_spent",
+    "scale": 6
+  },
+  {
+    "name": "runic_power_fraction",
+    "scale": 1
+  },
+  {
+    "name": "delta_runic_power_overflow",
+    "scale": 50
+  },
+  {
+    "name": "delta_runic_power_spent",
+    "scale": 100
+  },
+  {
+    "name": "sudden_doom_fraction",
+    "scale": 1
+  },
+  {
+    "name": "sudden_doom_s",
+    "scale": 20
+  },
+  {
+    "name": "dark_transformation_s",
+    "scale": 30
+  },
+  {
+    "name": "runic_corruption_s",
+    "scale": 10
+  },
+  {
+    "name": "army_of_the_dead_cd_s",
+    "scale": 120
+  },
+  {
+    "name": "putrefy_cd_s",
+    "scale": 20
+  },
+  {
+    "name": "soul_reaper_cd_s",
+    "scale": 20
+  },
+  {
+    "name": "reserved_113",
+    "scale": 1
+  },
+  {
+    "name": "reserved_114",
+    "scale": 1
+  },
+  {
+    "name": "reserved_115",
+    "scale": 1
+  },
+  {
+    "name": "reserved_116",
+    "scale": 1
+  },
+  {
+    "name": "reserved_117",
+    "scale": 1
+  },
+  {
+    "name": "reserved_118",
+    "scale": 1
+  },
+  {
+    "name": "reserved_119",
+    "scale": 1
+  },
+  {
+    "name": "reserved_120",
+    "scale": 1
+  },
+  {
+    "name": "reserved_121",
+    "scale": 1
+  },
+  {
+    "name": "reserved_122",
+    "scale": 1
+  },
+  {
+    "name": "reserved_123",
+    "scale": 1
+  },
+  {
+    "name": "reserved_124",
+    "scale": 1
+  },
+  {
+    "name": "reserved_125",
+    "scale": 1
+  },
+  {
+    "name": "reserved_126",
+    "scale": 1
+  },
+  {
+    "name": "reserved_127",
+    "scale": 1
+  }
+]

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Relay · 自适应 APL 评估</title>
+<style>/*RELAY_CSS*/</style>
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <div class="wrap row nav">
+    <a class="brand row" href="#overview" aria-label="Relay 返回概览">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="currentColor" rx="10"/><path d="M6 24 16 9h5L11 24z" fill="#95E5BF"/><path d="M14 24 24 9h5L19 24z" fill="#fff"/></svg>
+      Relay <span>APL &nbsp;03</span>
+    </a>
+    <nav class="row" aria-label="章节">
+      <a href="#overview">概览</a><a href="#rank">专精榜</a><a href="#inspect">场景复盘</a><a href="#training">训练记录</a>
+    </nav>
+    <span id="version" class="small muted"></span>
+  </div>
+</header>
+<main class="wrap">
+  <section id="overview">
+    <div class="row section-title"><div><div class="kicker" id="edition"></div><h1>自适应 APL 评估</h1></div><span class="pill" id="scope"></span></div>
+    <div id="summary"></div>
+    <div id="spotlight">
+      <div class="section-title row">
+        <div><div class="kicker">重点验证</div><h2>三个专精的同场对照</h2></div>
+        <label class="controls">比较场景 
+          <select id="focus-conditions">
+            <option value="all">全场景</option><option value="single">固定单目标</option>
+            <option value="multi">固定多目标</option><option value="waves">动态增援</option>
+            <option value="takeover">中途接管</option>
+          </select>
+        </label>
+      </div>
+      <p class="small muted" id="focus-note"></p>
+      <div id="focus-grid" aria-live="polite"></div>
+      <p class="small muted note">收益按场景等权。事件按实际场次汇总，含接管前缀。覆盖按决策时可见的目标槽计算。横线表示无对应观测。</p>
+    </div>
+  </section>
+  <section id="rank">
+    <div class="section-title row">
+      <div><div class="kicker">01&nbsp; / &nbsp;独立对照</div><h2>各专精相对原版的表现</h2></div>
+      <div class="controls row">
+        <label>查看
+          <select id="subgroup">
+            <option value="all">全部场景</option><option value="in_domain">排除低装等</option>
+            <option value="talent">未见天赋</option><option value="gear">未见装备</option>
+            <option value="joint">两者均未见</option><option value="low">低装等</option>
+            <option value="ordinary">正常起手</option><option value="takeover">中途接管</option>
+            <option value="waves">动态增援</option><option value="one">纯单目标</option>
+          </select>
+        </label>
+        <label>排序
+          <select id="sort">
+            <option value="gain">提交模型收益</option><option value="p10">P10</option><option value="worst">最差收益</option>
+            <option value="drop_rate">退化率从低到高</option><option value="games">训练场数</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="small muted" id="rank-note"></p>
+    <div id="ranking" class="panel tablebox"></div>
+    <div class="small muted note" id="compare-note"></div>
+  </section>
+  <section id="inspect">
+    <div class="section-title row">
+      <div><div class="kicker">02&nbsp; / &nbsp;单个模型</div><h2>场景复盘</h2></div>
+      <label class="controls">选择专精&nbsp; <select id="picker" aria-label="选择专精"></select></label>
+    </div>
+    <div id="selection" aria-live="polite"></div>
+    <div id="case-list" class="panel tablebox"></div>
+    <div id="case-info" aria-live="polite"></div>
+    <div id="trace"></div>
+  </section>
+  <section id="training">
+    <div class="section-title"><div class="kicker">03&nbsp; / &nbsp;实验记录</div><h2>训练、算力与验收</h2></div>
+    <div id="measure"></div>
+    <div id="method"></div>
+  </section>
+</main>
+<footer class="wrap" id="footer"></footer>
+</div>
+<div id="paper"></div>
+<noscript>离线明细需要启用 JavaScript。也可使用同目录的 PDF 和工作簿。</noscript>
+<script id="record" type="application/json">/*RELAY_DATA*/</script>
+<script>/*RELAY_SCRIPT*/</script>
+</body>
+</html>

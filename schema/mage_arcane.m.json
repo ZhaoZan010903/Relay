@@ -1,0 +1,514 @@
+[
+  {
+    "name": "target_1_current",
+    "scale": 1
+  },
+  {
+    "name": "target_1_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_1_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_1_age_s",
+    "scale": 60
+  },
+  {
+    "name": "reserved_4",
+    "scale": 1
+  },
+  {
+    "name": "reserved_5",
+    "scale": 1
+  },
+  {
+    "name": "reserved_6",
+    "scale": 1
+  },
+  {
+    "name": "reserved_7",
+    "scale": 1
+  },
+  {
+    "name": "target_1_touch_of_the_magi_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_1_touch_of_the_magi_s",
+    "scale": 30
+  },
+  {
+    "name": "target_2_current",
+    "scale": 1
+  },
+  {
+    "name": "target_2_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_2_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_2_age_s",
+    "scale": 60
+  },
+  {
+    "name": "reserved_14",
+    "scale": 1
+  },
+  {
+    "name": "reserved_15",
+    "scale": 1
+  },
+  {
+    "name": "reserved_16",
+    "scale": 1
+  },
+  {
+    "name": "reserved_17",
+    "scale": 1
+  },
+  {
+    "name": "target_2_touch_of_the_magi_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_2_touch_of_the_magi_s",
+    "scale": 30
+  },
+  {
+    "name": "target_3_current",
+    "scale": 1
+  },
+  {
+    "name": "target_3_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_3_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_3_age_s",
+    "scale": 60
+  },
+  {
+    "name": "reserved_24",
+    "scale": 1
+  },
+  {
+    "name": "reserved_25",
+    "scale": 1
+  },
+  {
+    "name": "reserved_26",
+    "scale": 1
+  },
+  {
+    "name": "reserved_27",
+    "scale": 1
+  },
+  {
+    "name": "target_3_touch_of_the_magi_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_3_touch_of_the_magi_s",
+    "scale": 30
+  },
+  {
+    "name": "target_4_current",
+    "scale": 1
+  },
+  {
+    "name": "target_4_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_4_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_4_age_s",
+    "scale": 60
+  },
+  {
+    "name": "reserved_34",
+    "scale": 1
+  },
+  {
+    "name": "reserved_35",
+    "scale": 1
+  },
+  {
+    "name": "reserved_36",
+    "scale": 1
+  },
+  {
+    "name": "reserved_37",
+    "scale": 1
+  },
+  {
+    "name": "target_4_touch_of_the_magi_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_4_touch_of_the_magi_s",
+    "scale": 30
+  },
+  {
+    "name": "target_5_current",
+    "scale": 1
+  },
+  {
+    "name": "target_5_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_5_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_5_age_s",
+    "scale": 60
+  },
+  {
+    "name": "reserved_44",
+    "scale": 1
+  },
+  {
+    "name": "reserved_45",
+    "scale": 1
+  },
+  {
+    "name": "reserved_46",
+    "scale": 1
+  },
+  {
+    "name": "reserved_47",
+    "scale": 1
+  },
+  {
+    "name": "target_5_touch_of_the_magi_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_5_touch_of_the_magi_s",
+    "scale": 30
+  },
+  {
+    "name": "target_6_current",
+    "scale": 1
+  },
+  {
+    "name": "target_6_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_6_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_6_age_s",
+    "scale": 60
+  },
+  {
+    "name": "reserved_54",
+    "scale": 1
+  },
+  {
+    "name": "reserved_55",
+    "scale": 1
+  },
+  {
+    "name": "reserved_56",
+    "scale": 1
+  },
+  {
+    "name": "reserved_57",
+    "scale": 1
+  },
+  {
+    "name": "target_6_touch_of_the_magi_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_6_touch_of_the_magi_s",
+    "scale": 30
+  },
+  {
+    "name": "target_7_current",
+    "scale": 1
+  },
+  {
+    "name": "target_7_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_7_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_7_age_s",
+    "scale": 60
+  },
+  {
+    "name": "reserved_64",
+    "scale": 1
+  },
+  {
+    "name": "reserved_65",
+    "scale": 1
+  },
+  {
+    "name": "reserved_66",
+    "scale": 1
+  },
+  {
+    "name": "reserved_67",
+    "scale": 1
+  },
+  {
+    "name": "target_7_touch_of_the_magi_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_7_touch_of_the_magi_s",
+    "scale": 30
+  },
+  {
+    "name": "target_8_current",
+    "scale": 1
+  },
+  {
+    "name": "target_8_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_8_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_8_age_s",
+    "scale": 60
+  },
+  {
+    "name": "reserved_74",
+    "scale": 1
+  },
+  {
+    "name": "reserved_75",
+    "scale": 1
+  },
+  {
+    "name": "reserved_76",
+    "scale": 1
+  },
+  {
+    "name": "reserved_77",
+    "scale": 1
+  },
+  {
+    "name": "target_8_touch_of_the_magi_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_8_touch_of_the_magi_s",
+    "scale": 30
+  },
+  {
+    "name": "targets",
+    "scale": 8
+  },
+  {
+    "name": "adds",
+    "scale": 8
+  },
+  {
+    "name": "gcd_s",
+    "scale": 2
+  },
+  {
+    "name": "moving",
+    "scale": 1
+  },
+  {
+    "name": "cast_s",
+    "scale": 6
+  },
+  {
+    "name": "channel_s",
+    "scale": 8
+  },
+  {
+    "name": "channel_next_tick_s",
+    "scale": 4
+  },
+  {
+    "name": "channel_ticks",
+    "scale": 16
+  },
+  {
+    "name": "target_1_dot_coverage",
+    "scale": 1
+  },
+  {
+    "name": "target_2_dot_coverage",
+    "scale": 1
+  },
+  {
+    "name": "target_3_dot_coverage",
+    "scale": 1
+  },
+  {
+    "name": "target_4_dot_coverage",
+    "scale": 1
+  },
+  {
+    "name": "target_5_dot_coverage",
+    "scale": 1
+  },
+  {
+    "name": "target_6_dot_coverage",
+    "scale": 1
+  },
+  {
+    "name": "target_7_dot_coverage",
+    "scale": 1
+  },
+  {
+    "name": "target_8_dot_coverage",
+    "scale": 1
+  },
+  {
+    "name": "target_1_refreshable_share",
+    "scale": 1
+  },
+  {
+    "name": "target_2_refreshable_share",
+    "scale": 1
+  },
+  {
+    "name": "target_3_refreshable_share",
+    "scale": 1
+  },
+  {
+    "name": "target_4_refreshable_share",
+    "scale": 1
+  },
+  {
+    "name": "target_5_refreshable_share",
+    "scale": 1
+  },
+  {
+    "name": "target_6_refreshable_share",
+    "scale": 1
+  },
+  {
+    "name": "target_7_refreshable_share",
+    "scale": 1
+  },
+  {
+    "name": "target_8_refreshable_share",
+    "scale": 1
+  },
+  {
+    "name": "reserved_104",
+    "scale": 1
+  },
+  {
+    "name": "reserved_105",
+    "scale": 1
+  },
+  {
+    "name": "reserved_106",
+    "scale": 1
+  },
+  {
+    "name": "reserved_107",
+    "scale": 1
+  },
+  {
+    "name": "reserved_108",
+    "scale": 1
+  },
+  {
+    "name": "reserved_109",
+    "scale": 1
+  },
+  {
+    "name": "reserved_110",
+    "scale": 1
+  },
+  {
+    "name": "reserved_111",
+    "scale": 1
+  },
+  {
+    "name": "reserved_112",
+    "scale": 1
+  },
+  {
+    "name": "reserved_113",
+    "scale": 1
+  },
+  {
+    "name": "reserved_114",
+    "scale": 1
+  },
+  {
+    "name": "reserved_115",
+    "scale": 1
+  },
+  {
+    "name": "reserved_116",
+    "scale": 1
+  },
+  {
+    "name": "reserved_117",
+    "scale": 1
+  },
+  {
+    "name": "reserved_118",
+    "scale": 1
+  },
+  {
+    "name": "reserved_119",
+    "scale": 1
+  },
+  {
+    "name": "buff_share",
+    "scale": 1
+  },
+  {
+    "name": "buff_capped_share",
+    "scale": 1
+  },
+  {
+    "name": "buff_expiring_share",
+    "scale": 1
+  },
+  {
+    "name": "skill_recovering_share",
+    "scale": 1
+  },
+  {
+    "name": "next_ready_s",
+    "scale": 10
+  },
+  {
+    "name": "queued",
+    "scale": 1
+  },
+  {
+    "name": "active_pets",
+    "scale": 10
+  },
+  {
+    "name": "bloodlust_s",
+    "scale": 40
+  }
+]

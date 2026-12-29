@@ -1,0 +1,4 @@
+# Python 3.12 environment for the training example and offline tests
+numpy==1.26.4
+scipy==1.15.3
+torch==2.7.1

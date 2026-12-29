@@ -1,0 +1,514 @@
+[
+  {
+    "name": "target_1_current",
+    "scale": 1
+  },
+  {
+    "name": "target_1_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_1_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_1_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_1_frost_fever_s",
+    "scale": 36
+  },
+  {
+    "name": "target_1_frost_fever_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_1_razorice_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_1_razorice_s",
+    "scale": 20
+  },
+  {
+    "name": "target_1_reapers_mark_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_1_reapers_mark_s",
+    "scale": 20
+  },
+  {
+    "name": "target_2_current",
+    "scale": 1
+  },
+  {
+    "name": "target_2_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_2_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_2_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_2_frost_fever_s",
+    "scale": 36
+  },
+  {
+    "name": "target_2_frost_fever_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_2_razorice_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_2_razorice_s",
+    "scale": 20
+  },
+  {
+    "name": "target_2_reapers_mark_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_2_reapers_mark_s",
+    "scale": 20
+  },
+  {
+    "name": "target_3_current",
+    "scale": 1
+  },
+  {
+    "name": "target_3_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_3_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_3_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_3_frost_fever_s",
+    "scale": 36
+  },
+  {
+    "name": "target_3_frost_fever_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_3_razorice_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_3_razorice_s",
+    "scale": 20
+  },
+  {
+    "name": "target_3_reapers_mark_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_3_reapers_mark_s",
+    "scale": 20
+  },
+  {
+    "name": "target_4_current",
+    "scale": 1
+  },
+  {
+    "name": "target_4_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_4_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_4_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_4_frost_fever_s",
+    "scale": 36
+  },
+  {
+    "name": "target_4_frost_fever_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_4_razorice_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_4_razorice_s",
+    "scale": 20
+  },
+  {
+    "name": "target_4_reapers_mark_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_4_reapers_mark_s",
+    "scale": 20
+  },
+  {
+    "name": "target_5_current",
+    "scale": 1
+  },
+  {
+    "name": "target_5_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_5_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_5_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_5_frost_fever_s",
+    "scale": 36
+  },
+  {
+    "name": "target_5_frost_fever_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_5_razorice_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_5_razorice_s",
+    "scale": 20
+  },
+  {
+    "name": "target_5_reapers_mark_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_5_reapers_mark_s",
+    "scale": 20
+  },
+  {
+    "name": "target_6_current",
+    "scale": 1
+  },
+  {
+    "name": "target_6_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_6_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_6_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_6_frost_fever_s",
+    "scale": 36
+  },
+  {
+    "name": "target_6_frost_fever_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_6_razorice_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_6_razorice_s",
+    "scale": 20
+  },
+  {
+    "name": "target_6_reapers_mark_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_6_reapers_mark_s",
+    "scale": 20
+  },
+  {
+    "name": "target_7_current",
+    "scale": 1
+  },
+  {
+    "name": "target_7_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_7_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_7_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_7_frost_fever_s",
+    "scale": 36
+  },
+  {
+    "name": "target_7_frost_fever_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_7_razorice_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_7_razorice_s",
+    "scale": 20
+  },
+  {
+    "name": "target_7_reapers_mark_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_7_reapers_mark_s",
+    "scale": 20
+  },
+  {
+    "name": "target_8_current",
+    "scale": 1
+  },
+  {
+    "name": "target_8_health_bucket_pct",
+    "scale": 100
+  },
+  {
+    "name": "target_8_is_add",
+    "scale": 1
+  },
+  {
+    "name": "target_8_age_s",
+    "scale": 60
+  },
+  {
+    "name": "target_8_frost_fever_s",
+    "scale": 36
+  },
+  {
+    "name": "target_8_frost_fever_refreshable",
+    "scale": 1
+  },
+  {
+    "name": "target_8_razorice_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_8_razorice_s",
+    "scale": 20
+  },
+  {
+    "name": "target_8_reapers_mark_fraction",
+    "scale": 1
+  },
+  {
+    "name": "target_8_reapers_mark_s",
+    "scale": 20
+  },
+  {
+    "name": "targets",
+    "scale": 8
+  },
+  {
+    "name": "adds",
+    "scale": 8
+  },
+  {
+    "name": "gcd_s",
+    "scale": 2
+  },
+  {
+    "name": "moving",
+    "scale": 1
+  },
+  {
+    "name": "cast_s",
+    "scale": 6
+  },
+  {
+    "name": "channel_s",
+    "scale": 8
+  },
+  {
+    "name": "channel_next_tick_s",
+    "scale": 4
+  },
+  {
+    "name": "channel_ticks",
+    "scale": 16
+  },
+  {
+    "name": "rune_time_to_1_s",
+    "scale": 20
+  },
+  {
+    "name": "rune_time_to_2_s",
+    "scale": 20
+  },
+  {
+    "name": "rune_time_to_3_s",
+    "scale": 20
+  },
+  {
+    "name": "rune_time_to_4_s",
+    "scale": 20
+  },
+  {
+    "name": "rune_time_to_5_s",
+    "scale": 20
+  },
+  {
+    "name": "rune_time_to_6_s",
+    "scale": 20
+  },
+  {
+    "name": "runes_regenerating",
+    "scale": 3
+  },
+  {
+    "name": "runes_depleted",
+    "scale": 3
+  },
+  {
+    "name": "runes_per_second",
+    "scale": 0.5
+  },
+  {
+    "name": "runes_ready",
+    "scale": 6
+  },
+  {
+    "name": "rune_idle_s",
+    "scale": 10
+  },
+  {
+    "name": "delta_runes_filled",
+    "scale": 6
+  },
+  {
+    "name": "delta_runes_granted",
+    "scale": 6
+  },
+  {
+    "name": "delta_runes_overflow",
+    "scale": 6
+  },
+  {
+    "name": "delta_runes_spent",
+    "scale": 6
+  },
+  {
+    "name": "runic_power_fraction",
+    "scale": 1
+  },
+  {
+    "name": "delta_runic_power_overflow",
+    "scale": 50
+  },
+  {
+    "name": "delta_runic_power_spent",
+    "scale": 100
+  },
+  {
+    "name": "km_fraction",
+    "scale": 1
+  },
+  {
+    "name": "km_s",
+    "scale": 20
+  },
+  {
+    "name": "rime_fraction",
+    "scale": 1
+  },
+  {
+    "name": "rime_s",
+    "scale": 20
+  },
+  {
+    "name": "delta_km_procs",
+    "scale": 3
+  },
+  {
+    "name": "delta_km_spent",
+    "scale": 3
+  },
+  {
+    "name": "delta_km_overflow",
+    "scale": 3
+  },
+  {
+    "name": "delta_rime_procs",
+    "scale": 3
+  },
+  {
+    "name": "delta_rime_spent",
+    "scale": 3
+  },
+  {
+    "name": "delta_rime_overflow",
+    "scale": 3
+  },
+  {
+    "name": "pillar_s",
+    "scale": 20
+  },
+  {
+    "name": "pillar_cd_s",
+    "scale": 60
+  },
+  {
+    "name": "empower_rune_weapon_s",
+    "scale": 20
+  },
+  {
+    "name": "empower_rune_weapon_cd_s",
+    "scale": 120
+  },
+  {
+    "name": "remorseless_winter_s",
+    "scale": 20
+  },
+  {
+    "name": "breath_of_sindragosa_s",
+    "scale": 30
+  },
+  {
+    "name": "gathering_storm_fraction",
+    "scale": 1
+  },
+  {
+    "name": "killing_streak_fraction",
+    "scale": 1
+  },
+  {
+    "name": "bonegrinder_crit_fraction",
+    "scale": 1
+  },
+  {
+    "name": "bonegrinder_frost_s",
+    "scale": 20
+  },
+  {
+    "name": "frostwyrms_fury_cd_s",
+    "scale": 120
+  },
+  {
+    "name": "icy_onslaught_fraction",
+    "scale": 1
+  }
+]

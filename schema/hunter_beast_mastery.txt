@@ -1,0 +1,16 @@
+wait
+barbed_shot
+bestial_wrath
+black_arrow
+cobra_shot
+kill_command
+wailing_arrow
+wild_thrash
+target_1
+target_2
+target_3
+target_4
+target_5
+target_6
+target_7
+target_8

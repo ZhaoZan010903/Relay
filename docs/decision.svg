@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="346" viewBox="0 0 1000 346" role="img" aria-labelledby="title desc">
+  <title id="title">Relay 第三代 · 增强萨满的第 2 号回放样本</title>
+  <desc id="desc">单目标，10 层漩涡武器。四项合法动作中，闪电箭得分 3.582，超过熔岩猛击、等待和闪电链。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#0d1729"/><stop offset="1" stop-color="#142c43"/>
+    </linearGradient>
+    <linearGradient id="bolt"><stop stop-color="#77e1ff"/><stop offset="1" stop-color="#65ffd3"/></linearGradient>
+    <style>
+      text{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+      .sub{fill:#abc1da;font-size:15px;letter-spacing:1.3px}
+      .n{fill:#e6effb;font-size:21px}
+      .v{fill:#bed2eb;font-size:20px;text-anchor:end}
+    </style>
+  </defs>
+  <rect width="1000" height="346" rx="18" fill="url(#bg)"/>
+  <g fill="none" stroke="#577898" opacity=".36">
+    <path d="M335 28V318 M36 94H300 M36 221H301 M367 80H964"/>
+    <path d="M626 94V290 M716 94V290" stroke-dasharray="3 5"/>
+    <path d="M806 94V290" stroke="#9fbed9"/>
+  </g>
+  <path d="M36 34h22L39 57h21L32 81l9-18H24Z" fill="url(#bolt)" transform="translate(12 -2)"/>
+  <text x="87" y="70" fill="#f4f9ff" font-size="46" font-weight="bold" letter-spacing="-2">Relay</text>
+  <text x="299" y="66" text-anchor="end" fill="#77e9d7" font-size="19">GEN 03</text>
+  <text x="36" y="131" class="sub">ENHANCEMENT SHAMAN</text>
+  <text x="35" y="179" fill="#eff8ff" font-size="42" font-weight="bold" letter-spacing="-2">94.537<tspan fill="#76e8d4" font-size="26">s</tspan></text>
+  <text x="36" y="206" class="sub">1 TARGET · FRAME 02</text>
+  <text x="36" y="257" class="sub">MAELSTROM WEAPON</text>
+  <text x="299" y="257" text-anchor="end" fill="#7cf4ce" font-size="20" font-weight="bold">10</text>
+  <path d="M36 285H300" fill="none" stroke="url(#bolt)" stroke-width="15" stroke-dasharray="22 5"/>
+  <text x="368" y="56" class="sub">LEGAL ACTIONS  /  04</text>
+  <text x="961" y="56" text-anchor="end" class="sub">POLICY SCORE</text>
+  <rect x="359" y="96" width="616" height="43" rx="7" fill="#3fffc5" opacity=".075"/>
+  <g font-weight="bold" font-size="21" fill="#7df9d7">
+    <text x="369" y="125">lightning_bolt</text>
+    <text x="962" y="125" text-anchor="end">+3.582</text>
+  </g>
+  <g class="n">
+    <text x="369" y="173">lava_lash</text><text x="369" y="221">wait</text><text x="369" y="269">chain_lightning</text>
+  </g>
+  <g class="v">
+    <text x="962" y="173">−2.538</text><text x="962" y="221">−11.498</text><text x="962" y="269">−12.482</text>
+  </g>
+  <g fill="#7695b7">
+    <rect x="806" y="110" width="64.476" height="16" rx="3" fill="url(#bolt)"/>
+    <rect x="760.316" y="158" width="45.684" height="16" rx="3"/>
+    <rect x="599.036" y="206" width="206.964" height="16" rx="3"/>
+    <rect x="581.324" y="254" width="224.676" height="16" rx="3"/>
+  </g>
+  <g font-size="15" text-anchor="middle" fill="#9db7d3">
+    <text x="626" y="309">−10</text><text x="716" y="309">−5</text><text x="806" y="309">0</text>
+  </g>
+</svg>
