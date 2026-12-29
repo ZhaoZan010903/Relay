@@ -207,70 +207,132 @@ def decision():
     return g.render()
 
 
-def network():
-    """Read widths from the released actor and check the matching head and schema."""
-    key = "druid_feral"
-    path = "actors/" + key + ".relay"
+def network_shapes():
+    """Check all published binary pairs, then report the dimensions used by Figure 3."""
     root = OUT.parent
-    actor = (root / path).read_bytes()
-    meta = json.loads((root / "index.json").read_bytes())["models"][key]
-    assert sha256(actor).hexdigest() == meta["files"][path]
-    with ZipFile(BytesIO(actor)) as archive:
-        base, head = (archive.read(name) for name in ("v1.rly", "v2.head"))
-    assert base[:8] == b"RLYACT01" and head[:8] == b"RLYV3R01"
-    n, h1, h2, count, tag, mode = unpack_from("<6I", base, 8)
-    width, actions, config, schema, flags, crc = unpack_from("<6I", head, 8)
-    assert (n, count, tag) == (width, actions, schema)
-    assert (n, count, tag) == (meta["features"], meta["actions"], meta["schema_id"])
-    assert mode == 0 and flags == 23 and crc == unpack_from("<I", base, len(base)-4)[0]
-    assert "rip" in meta["direct_skills"]
-    g = SVG(662, "野性德鲁伊的冻结基础网络与残差网络",
-            "两层冻结感知机输出基础分数。五路特征拼接为 112 维，融合为 48 维状态。"
-            "策略使用动作修正、技能局部修正和条件目标评分，并输出辅助价值。")
+    models = json.loads((root / "index.json").read_bytes())["models"]
+    if len(models) != 27:
+        raise ValueError("Expected the 27 published specializations")
+    rows = []
+    for key, meta in sorted(models.items()):
+        path = "actors/" + key + ".relay"
+        actor = (root / path).read_bytes()
+        if sha256(actor).hexdigest() != meta["files"][path]:
+            raise ValueError(f"Actor digest differs: {key}")
+        with ZipFile(BytesIO(actor)) as archive:
+            base, head = (archive.read(name) for name in ("v1.rly", "v2.head"))
+        d, h1, h2, k, tag, mode = unpack_from("<6I", base, 8)
+        width, actions, cfg, schema, flags, crc = unpack_from("<6I", head, 8)
+        extended = head[:8] == b"RLYV3R01"
+        directed = bool(flags & 16)
+        if (base[:8] != b"RLYACT01" or head[:8] not in (b"RLYV3R01", b"RLYV2R02")
+                or head[:8].decode() != meta["head_format"] or mode or flags not in (7, 23)
+                or (width, actions, cfg, schema) != (d, k, 656, tag)
+                or (d, k, tag) != (meta["features"], meta["actions"], meta["schema_id"])
+                or crc != unpack_from("<I", base, len(base)-4)[0]):
+            raise ValueError(f"Unexpected architecture: {key}")
+
+        # Exclude file headers, CRCs, fixed normalization buffers, and per-action gates.
+        frozen = (d+1)*h1 + (h1+1)*h2 + (h2+1)*k
+        residual = (4*k + (d+1)*32 + (2*k+1)*16 + (cfg+1)*24 + 257*24 + 133*16
+                    + 113*64 + 65*48 + 49*4 + 49*(k+1))
+        buffers = 3*d + 256 + 7
+        if extended:
+            residual += 129*48 + 49*24 + k*24
+            buffers += k
+        if len(base) != 36+4*(2*d+frozen) or len(head) != 36+4*(residual+buffers):
+            raise ValueError(f"Parameter count differs: {key}")
+        gates = unpack_from(f"<{k}f", head, len(head)-4-4*k) if extended else ()
+        if (any(g not in (0., 1.) for g in gates) or directed != any(gates)
+                or sum(gates) != len(meta["direct_skills"])):
+            raise ValueError(f"Target gate count differs: {key}")
+        rows.append(dict(spec=key, d=d, h1=h1, h2=h2, k=k, extended=extended,
+                         directed=directed, base=frozen, residual=residual, total=frozen+residual))
+    return rows
+
+
+def network():
+    rows = network_shapes()
+    extended = sum(row["extended"] for row in rows)
+    directed = sum(row["directed"] for row in rows)
+
+    def extent(key):
+        values = [r[key] for r in rows]
+        return f"{min(values)}–{max(values)}"
+
+    g = SVG(1084, "Relay Gen 3 专精策略网络架构",
+            "冻结网络给出动作基础分。五路编码拼接为 112 维，投影并融合为 48 维状态。"
+            "全局和技能修正叠加至基础分。选择合法动作后，按技能确定目标槽。", width=520)
     arrows(g)
-    g.text(22, 33, "野性德鲁伊的网络结构", 22, INK, True)
-    g.text(898, 32, "单帧前向计算  ·  数字表示向量维度", 16, MUTED, False, "end")
-    g.line(22, 49, 898, 49)
-    g.text(22, 78, "A    冻结基础网络", 17, BLUE, True)
-    g.text(898, 78, "v1.rly", 16, MUTED, False, "end")
-    for i,(title, dim) in enumerate((("角色状态",f"x  ·  {n}"),("全连接 + ReLU",f"{n} → {h1}"),
-                                    ("全连接 + ReLU",f"{h1} → {h2}"),("动作基础分",f"{h2} → {count}"))):
-        x = 22 + i*231
-        node(g, x, 94, 183, title, dim, BLUE)
+    g.text(22, 36, "残差策略网络", 27, INK, True)
+    g.text(498, 35, "Relay Gen 3", 19, BLUE, True, "end")
+    g.line(22, 53, 498, 53)
+
+    def heading(y, letter, name, detail):
+        g.box(31, y-21, 27, 27, INK, "none", 5)
+        g.text(44.5, y, letter, 19, "#ffffff", True, "middle")
+        g.text(70, y, name, 22, INK, True)
+        g.text(498, y, detail, 18, MUTED, False, "end")
+
+    heading(88, "A", "冻结基础网络", "隐藏层激活函数为 ReLU")
+    for i, (title, key) in enumerate((("输入 d", "d"), ("隐层 h₁", "h1"),
+                                      ("隐层 h₂", "h2"), ("动作数 K", "k"))):
+        x = 31 + 123*i
+        panel(g, x, 109, 98, 76, title, extent(key), BLUE, size=19)
         if i:
-            g.arrow(f"M{x-48} 130H{x-4}")
-    g.text(22, 207, "B    残差特征编码与融合", 17, BLUE, True)
-    g.text(898, 207, "v2.head  ·  RLYV3R01", 16, MUTED, False, "end")
-    encoders = (("角色状态 x",f"{n} → 32"),("合法性与基础分差",f"{2*count} → 16"),
-                ("静态配置",f"{config} → 24"),("动态机制 z","256 → 24"),("历史编码","132 → 16"))
-    for i, (label, dimensions) in enumerate(encoders):
-        y = 225 + i*43
-        g.box(22, y, 274, 36, "#f2f6fa", "none", 4)
-        g.text(34, y+24, label)
-        g.text(281, y+24, dimensions, 16, BLUE, True, "end")
-        g.line(296, y+18, 320, y+18, MUTED, 1.5)
-    g.line(320, 243, 320, 415, MUTED, 1.5)
-    g.arrow("M320 329H342")
-    node(g, 346, 293, 146, "拼接 + ReLU", "112 维", BLUE)
-    g.arrow("M492 329H521")
-    node(g, 525, 293, 155, "全连接 + ReLU", "112 → 64", BLUE)
-    g.arrow("M680 329H710")
-    node(g, 714, 293, 184, "线性投影", "64 → 48", BLUE)
-    node(g, 346, 391, 220, "专精与目标扩展 m", "128 → 48", INK)
-    g.arrow("M566 427H710")
-    g.arrow("M806 365V387")
-    node(g, 714, 391, 184, "相加 + ReLU", "48 维状态", TEAL)
-    g.text(22, 503, "C    输出分支", 17, TEAL, True)
-    g.line(806, 463, 806, 508, MUTED, 1.7)
-    g.line(158, 508, 806, 508, MUTED, 1.7)
-    for x in (158, 460, 762):
-        g.arrow(f"M{x} 508V528")
-    node(g, 22, 532, 272, "动作修正与价值", f"48 → {count} 个修正值 + 1 个价值", TEAL)
-    node(g, 324, 532, 272, "技能局部修正", "48 → 4，与技能特征做内积", TEAL)
-    node(g, 626, 532, 272, "条件目标评分", "48 → 24，与候选目标特征匹配", TEAL)
-    g.text(22, 640, "最终动作分", 16, BLUE, True)
-    g.text(134, 640, "=  基础分  +  4 ×（动作修正 + 技能局部修正）", 17)
-    g.text(898, 640, "价值只用于训练", 16, MUTED, False, "end")
+            g.arrow(f"M{x-25} 147H{x-4}")
+    # The base logits enter the choice encoder and also bypass the entire residual network.
+    g.arrow("M449 185V203H14V849H27")
+    g.text(259, 228, "基础分数 b 同时参与动作编码与最终评分", 18, BLUE, False, "middle")
+    heading(272, "B", "残差状态编码", "五路独立投影")
+    inputs = (("角色观测 x", "d → 32"), ("合法性与分差", "2K → 16"),
+              ("角色配置", "656 → 24"), ("动态机制 z", "256 → 24"),
+              ("历史编码", "132 → 16"))
+    for i, (label, dim) in enumerate(inputs):
+        y = 294+i*46
+        g.box(31, y, 252, 39, "#f0f4f9", "none", 5)
+        g.text(43, y+26, label, 19)
+        g.text(272, y+26, dim, 19, BLUE, True, "end")
+        g.line(283, y+19.5, 302, y+19.5, MUTED, 1.7)
+    g.arrow("M14 359.5H28")
+    g.line(302, 313.5, 302, 497.5, MUTED, 1.7)
+    g.arrow("M302 405.5H323")
+    g.box(327, 294, 171, 223, "#edf4fc", "#7298c0", 7)
+    for i, (label, dim) in enumerate((("拼接 + ReLU", "112 维"), ("全连接 + ReLU", "64 维"),
+                                      ("线性投影", "48 维"))):
+        y = 323+74*i
+        if i:
+            g.line(339, y-29, 486, y-29, "#bfcee0")
+        g.text(412.5, y, label, 19, BLUE, True, "middle")
+        g.text(412.5, y+27, dim, 20, INK, False, "middle")
+    g.arrow("M412.5 517V540")
+    panel(g, 31, 544, 252, 74, "扩展特征 m", f"128 → 48  ·  {extended} 份权重", INK, size=21)
+    g.arrow("M283 581H323")
+    panel(g, 327, 544, 171, 74, "相加 + ReLU", "状态 s · 48 维", BLUE, size=20)
+    heading(661, "C", "输出分支", "")
+    g.line(412.5, 618, 412.5, 680, MUTED, 1.7)
+    g.line(105, 680, 424, 680, MUTED, 1.7)
+    heads = (("全局修正", "48 → K + 1", "含辅助价值"),
+             ("局部修正", "48 → 4", "技能特征内积"),
+             ("目标评分", "48 → 24", "按技能启用"))
+    for i, (title, dim, detail) in enumerate(heads):
+        x = 31 + i*159.5
+        mid = x + 74
+        g.arrow(f"M{mid} 680V700")
+        g.box(x, 704, 148, 99, "#e3f5ef", TEAL, 7)
+        g.text(mid, 732, title, 21, TEAL, True, "middle")
+        g.text(mid, 762, dim, 19, INK, False, "middle")
+        g.text(mid, 789, detail, 18, MUTED, False, "middle")
+    for x in (105, 264.5):
+        g.arrow(f"M{x} 803V829")
+    panel(g, 31, 833, 307.5, 78, "动作评分与选择", "基础分 + 4 ×（全局 + 局部）", TEAL, size=21)
+    g.arrow("M184.75 911V937")
+    g.line(424, 803, 424, 832, MUTED, 1.7)
+    g.arrow("M424 911V937")
+    g.text(424, 858, f"{directed} 个专精", 19, TEAL, True, "middle")
+    g.text(424, 892, "部分技能", 18, MUTED, False, "middle")
+    panel(g, 31, 941, 467, 77, "按所选动作确定目标槽", "启用评分时比较各槽位，否则优先合法主目标", INK, size=21)
+    g.text(264.5, 1061, "输出   动作编号 action  ·  目标槽 cast", 21, TEAL, True, "middle")
     return g.render()
 
 

@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+% 1. Residual state. F and P denote affine maps.
+\begin{equation}
+\begin{aligned}
+y_t &= \sigma\bigl(F_{64}(c_t)\bigr),\\
+s_t &= \sigma\bigl(F_{48}(y_t)+\delta P(m_t)\bigr).
+\end{aligned}
+\tag{1}
+\end{equation}
+
+% 2. The maximum is restricted to legal action indices.
+\begin{equation}
+\begin{aligned}
+q_t(a) &= b_t(a)+4\bigl(u_{t,a}+p_t^\top k_{t,a}\bigr),\\
+a_t^\star &\in \underset{a\in\mathcal{A}_t}{\arg\max}\; q_t(a).
+\end{aligned}
+\tag{2}
+\end{equation}
+
+% 3. Only for skills with enabled scoring and multiple eligible targets.
+\begin{equation}
+\begin{aligned}
+\ell_t(j\mid a) &= 2\,\mathbb{I}\{j=j_t^0\}+(w_t+8e_a)^\top f_{t,j},\\
+j_t^\star &\in \underset{j\in\mathcal{T}_t(a_t^\star)}{\arg\max}\;
+                 \ell_t(j\mid a_t^\star).
+\end{aligned}
+\tag{3}
+\end{equation}
+
+% 4. One supervised source, before source weights. The second sum is zero if J is empty.
+\begin{equation}
+\begin{aligned}
+L_{\mathrm{act}} &=-\frac{1}{B}\sum_{i=1}^{B}\log \pi_i(a_i),\\[3pt]
+L_{\mathrm{tgt}} &=-\frac{\sum_{i\in J}\log \rho_i(j_i\mid a_i)}
+                            {\max(1,|J|)},\\[3pt]
+L_{\mathrm{sup}} &= L_{\mathrm{act}}+L_{\mathrm{tgt}}.
+\end{aligned}
+\tag{4}
+\end{equation}
+
+% 5. Paired episode reward for the sampled policy and its greedy control.
+\begin{equation}
+\begin{aligned}
+r &= \frac{D_{\mathrm{e}}-D_{\mathrm{g}}}{\max(D_{\mathrm{g}},1)},\\[4pt]
+R &= \min\!\left(5,\max\!\left(-5,\frac{r}{0.05}\right)\right).
+\end{aligned}
+\tag{5}
+\end{equation}
+
+% 6. Ratio of scenario means, followed by an equal-weight average. Units: percent.
+\begin{equation}
+\begin{aligned}
+g_c &= 100\left(\frac{\overline{D}_{\mathrm{R},c}}
+                      {\overline{D}_{\mathrm{APL},c}} - 1\right),\\[4pt]
+\bar g &= \frac{1}{N}\sum_{c=1}^{N} g_c.
+\end{aligned}
+\tag{6}
+\end{equation}
+
+\end{document}
