@@ -54,16 +54,20 @@ Relay Gen 3 是一组**按专精独立训练的前馈残差策略网络**。调�
 
 ```python
 from pathlib import Path
-from inspect_relay import replay
+import inspect_relay as relay
 
-spec = "druid_feral"
-frames = replay(Path("build"), spec, 1)
-_, a, slot, scores, schema, _, _, mask = (
-    next(frames)
+frames = relay.replay(
+    Path("build"),
+    "druid_feral",
+    1,
 )
+row = next(frames)
+_, a, slot, scores = row[:4]
+schema, _, _, mask = row[4:]
 name = schema["actions"][a]
 score = round(scores[a], 3)
-print(mask.bit_count(), a, name, score, slot)
+n = mask.bit_count()
+print(n, a, name, score, slot)
 # 10 11 rip 29.84 2
 ```
 
@@ -107,18 +111,29 @@ print(mask.bit_count(), a, name, score, slot)
 
 ```python
 from zipfile import ZipFile
-from evolution.second.learner import model
+from evolution.second import (
+    learner,
+)
 
-path = "actors/druid_feral.relay"
+model = learner.model
+spec = "druid_feral"
+path = f"actors/{spec}.relay"
 with ZipFile(path) as z:
     raw = z.read("v1.rly")
-    base, _ = model.base_actor(raw, "cpu")
-    head_bytes = z.read("v2.head")
-    head = model.Residual.load(head_bytes)
+    data = z.read("v2.head")
+
+base, _ = model.base_actor(
+    raw, "cpu"
+)
+head = model.Residual.load(
+    data
+)
 
 def size(net):
+    params = net.parameters()
     return sum(
-        p.numel() for p in net.parameters()
+        p.numel()
+        for p in params
     )
 
 print(
@@ -165,17 +180,20 @@ print(size(head))  # 60533
 
 ```python
 def episode_return(e, g):
-    gain = (e - g) / max(g, 1.0)
-    return min(5, max(-5, gain / 0.05))
+    gain = (e - g) / max(g, 1)
+    r = gain / 0.05
+    return min(5, max(-5, r))
 
 scores = (
     102_000, 100_000, 98_000,
     140_000, 60_000,
 )
-for score in scores:
-    r = episode_return(score, 100_000)
+for e in scores:
+    r = episode_return(
+        e, 100_000
+    )
     print(f"{r:.1f}")
-# 依次输出 0.4、0.0、-0.4、5.0、-5.0
+# 0.4, 0.0, -0.4, 5.0, -5.0
 ```
 
 训练按每场决策步数的倒数为各步加权。PPO 使用动作概率与条件目标概率的乘积，概率比裁剪区间为 0.86 至 1.14。联合 KL 散度与价值损失的系数分别为 1.1 和 0.18。训练对照为同一模型的贪心策略，盲测基准为原版 APL。
