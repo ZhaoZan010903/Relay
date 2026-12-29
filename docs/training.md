@@ -1,6 +1,6 @@
-# 从一次推理到一次训练
+# Relay Gen 3 训练方法与复现条件
 
-[回到首页](../README.md) · [模型层与损失函数](../evolution/second/learner/README.md) · [完整实验记录](../evolution/second/README.md)
+[论文首页](../README.md) · [编译与接入](running.md) · [模型层与损失函数](../evolution/second/learner/README.md) · [完整实验记录](../evolution/second/README.md)
 
 | 目标 | 需要什么 | 可直接运行的入口 |
 |---|---|---|
@@ -12,7 +12,7 @@
 
 ## 监督更新
 
-在根目录按首页说明安装依赖，执行 `python train_example.py`。示例读取增强萨 `train_000` 的 48 条教师记录，提取合法动作、技能、目标和历史状态，冻结基础网络，运行 4 步 AdamW。运行时不访问网络，不写回正式参数。
+按[运行手册](running.md)第 5 节安装 Python 依赖，在仓库根目录执行 `python train_example.py`。示例读取增强萨 `train_000` 的 48 条教师记录，提取合法动作、技能、目标和历史状态，冻结基础网络，运行 4 步 AdamW。运行时不访问网络，不写回正式参数。
 
 ```text
 shaman_enhancement  teacher_frames=48  updates=4  loss=0.0648  weights_changed=yes
@@ -20,7 +20,7 @@ shaman_enhancement  teacher_frames=48  updates=4  loss=0.0648  weights_changed=y
 
 这是 CPU 参考输出。不同平台的末位可能变化。示例验证数据能进入训练器、梯度能够更新权重。只在同一批示范上拟合，不能由训练损失推导出实战收益。
 
-**两种样本不要混用。** `examples/*.frame` 只含推理输入。`examples/shaman_bc.npz` 另含教师动作 `a` 和目标 `cast`。训练时重新计算基础策略分数。完整 PPO 还需要由同一版策略和同一组种子采集探索轨迹与贪心整场对照，不能只拿教师数据代替。
+**样本格式**　 `examples/*.frame` 只含推理输入。`examples/shaman_bc.npz` 另含教师动作 `a` 和目标 `cast`。训练时重新计算基础策略分数。完整 PPO 还需要由同一版策略和同一组种子采集探索轨迹与贪心整场对照，不能只拿教师数据代替。
 
 ## 模型内部
 
@@ -53,7 +53,7 @@ CTest 为每个专精分别验证权重、输入长度、非有限值、合法�
 
 ## 完整实验前置条件
 
-本仓库发布 Relay 的训练、推理、采样和验证代码，未分发 SimulationCraft 源码树、原生执行文件、角色配置文件、DBC 数据库、云实例或原始大型实验目录。**单独克隆本仓库可以离线推理和运行监督训练示例。要重新生成整场对局，需要另行搭建仿真环境。**
+本仓库发布 Relay 的训练、推理、采样和验证代码，未分发 SimulationCraft 源码树、原生执行文件、角色配置文件、DBC 数据库、云实例或原始大型实验目录。独立仓库支持离线推理与监督训练示例。生成新的整场对局依赖外部仿真环境。
 
 - 外部引擎基于 [SimulationCraft 的固定提交](https://github.com/simulationcraft/simc/tree/852a46667bbc4603f6206cc5b7653189cd84f039)，数据版本 `12.1.7.71586`。本仓库的 [engine_bridge](../engine_bridge/) 和 [bridge](../evolution/second/bridge/) 是 Relay 适配层。原版 SimC 可执行文件没有这套批处理协议。
 - [构建脚本](../evolution/second/bridge/build.py)依赖本地固定版本的源码副本、编译对象、历史桥接构建和基准校验值。主要目录包括 `build/relay-simc-src`、`build/rotation-repro`、`build/relay-aligned-v43a`、`build/engine-speed28` 和 `out/benchmark`。输入场景、原始模型和父轮归档还需按[采样说明](../evolution/second/sampling/README.md)及[实验记录](../evolution/second/README.md)准备。下载上游源码本身不能恢复所有历史构建。

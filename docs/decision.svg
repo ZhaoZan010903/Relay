@@ -1,53 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="346" viewBox="0 0 1000 346" role="img" aria-labelledby="title desc">
-  <title id="title">Relay 第三代 · 增强萨满的第 2 号回放样本</title>
-  <desc id="desc">单目标，10 层漩涡武器。四项合法动作中，闪电箭得分 3.582，超过熔岩猛击、等待和闪电链。</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#0d1729"/><stop offset="1" stop-color="#142c43"/>
-    </linearGradient>
-    <linearGradient id="bolt"><stop stop-color="#77e1ff"/><stop offset="1" stop-color="#65ffd3"/></linearGradient>
-    <style>
-      text{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
-      .sub{fill:#abc1da;font-size:15px;letter-spacing:1.3px}
-      .n{fill:#e6effb;font-size:21px}
-      .v{fill:#bed2eb;font-size:20px;text-anchor:end}
-    </style>
-  </defs>
-  <rect width="1000" height="346" rx="18" fill="url(#bg)"/>
-  <g fill="none" stroke="#577898" opacity=".36">
-    <path d="M335 28V318 M36 94H300 M36 221H301 M367 80H964"/>
-    <path d="M626 94V290 M716 94V290" stroke-dasharray="3 5"/>
-    <path d="M806 94V290" stroke="#9fbed9"/>
-  </g>
-  <path d="M36 34h22L39 57h21L32 81l9-18H24Z" fill="url(#bolt)" transform="translate(12 -2)"/>
-  <text x="87" y="70" fill="#f4f9ff" font-size="46" font-weight="bold" letter-spacing="-2">Relay</text>
-  <text x="299" y="66" text-anchor="end" fill="#77e9d7" font-size="19">GEN 03</text>
-  <text x="36" y="131" class="sub">ENHANCEMENT SHAMAN</text>
-  <text x="35" y="179" fill="#eff8ff" font-size="42" font-weight="bold" letter-spacing="-2">94.537<tspan fill="#76e8d4" font-size="26">s</tspan></text>
-  <text x="36" y="206" class="sub">1 TARGET · FRAME 02</text>
-  <text x="36" y="257" class="sub">MAELSTROM WEAPON</text>
-  <text x="299" y="257" text-anchor="end" fill="#7cf4ce" font-size="20" font-weight="bold">10</text>
-  <path d="M36 285H300" fill="none" stroke="url(#bolt)" stroke-width="15" stroke-dasharray="22 5"/>
-  <text x="368" y="56" class="sub">LEGAL ACTIONS  /  04</text>
-  <text x="961" y="56" text-anchor="end" class="sub">POLICY SCORE</text>
-  <rect x="359" y="96" width="616" height="43" rx="7" fill="#3fffc5" opacity=".075"/>
-  <g font-weight="bold" font-size="21" fill="#7df9d7">
-    <text x="369" y="125">lightning_bolt</text>
-    <text x="962" y="125" text-anchor="end">+3.582</text>
-  </g>
-  <g class="n">
-    <text x="369" y="173">lava_lash</text><text x="369" y="221">wait</text><text x="369" y="269">chain_lightning</text>
-  </g>
-  <g class="v">
-    <text x="962" y="173">−2.538</text><text x="962" y="221">−11.498</text><text x="962" y="269">−12.482</text>
-  </g>
-  <g fill="#7695b7">
-    <rect x="806" y="110" width="64.476" height="16" rx="3" fill="url(#bolt)"/>
-    <rect x="760.316" y="158" width="45.684" height="16" rx="3"/>
-    <rect x="599.036" y="206" width="206.964" height="16" rx="3"/>
-    <rect x="581.324" y="254" width="224.676" height="16" rx="3"/>
-  </g>
-  <g font-size="15" text-anchor="middle" fill="#9db7d3">
-    <text x="626" y="309">−10</text><text x="716" y="309">−5</text><text x="806" y="309">0</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 322" width="920" height="322" role="img" aria-labelledby="title desc">
+<title id="title">单步决策与环境反馈</title>
+<desc id="desc">模拟器提供观测和合法性约束。基础网络与残差网络计算动作分数，策略先选动作，再确定目标，模拟器执行并更新状态。</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#425970"/></marker></defs>
+<text x="24.00" y="34.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">01</text>
+<text x="54.00" y="34.00" text-anchor="start" font-size="18" font-weight="700" fill="#172e44">环境观测</text>
+<text x="246.00" y="34.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">02</text>
+<text x="276.00" y="34.00" text-anchor="start" font-size="18" font-weight="700" fill="#172e44">专精策略</text>
+<text x="504.00" y="34.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">03</text>
+<text x="534.00" y="34.00" text-anchor="start" font-size="18" font-weight="700" fill="#172e44">动作选择</text>
+<text x="724.00" y="34.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">04</text>
+<text x="754.00" y="34.00" text-anchor="start" font-size="18" font-weight="700" fill="#172e44">目标选择</text>
+<line x1="24.00" y1="49.00" x2="896.00" y2="49.00" stroke="#dce4ec" stroke-width="1"/>
+<rect x="24" y="72" width="175" height="170" fill="#f3f6fa" stroke="#c5d0db" rx="5"/>
+<text x="111.00" y="107.00" text-anchor="middle" font-size="17" font-weight="400" fill="#172e44">角色与技能状态</text>
+<text x="111.00" y="144.00" text-anchor="middle" font-size="17" font-weight="400" fill="#172e44">天赋与装备配置</text>
+<text x="111.00" y="181.00" text-anchor="middle" font-size="17" font-weight="400" fill="#172e44">近期动作与机制</text>
+<text x="111.00" y="218.00" text-anchor="middle" font-size="17" font-weight="400" fill="#172e44">合法动作和目标</text>
+<rect x="246" y="64" width="204" height="74" fill="#eef5fc" stroke="#b8d0e7" rx="5"/>
+<text x="348.00" y="93.00" text-anchor="middle" font-size="18" font-weight="700" fill="#215b95">冻结基础网络</text>
+<text x="348.00" y="119.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">计算各动作基础分</text>
+<rect x="246" y="177" width="204" height="74" fill="#eef5fc" stroke="#b8d0e7" rx="5"/>
+<text x="348.00" y="206.00" text-anchor="middle" font-size="18" font-weight="700" fill="#215b95">残差网络</text>
+<text x="348.00" y="232.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">估计各动作修正量</text>
+<path d="M199 101H242" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M199 214H242" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M348 138V173" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M450 101H476V132H500" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M450 214H476V185H500" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="504" y="96" width="172" height="123" fill="#edf7f4" stroke="#a9cec2" rx="5"/>
+<text x="590.00" y="129.00" text-anchor="middle" font-size="18" font-weight="700" fill="#006b60">合并分数</text>
+<text x="590.00" y="161.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">排除不可用动作</text>
+<text x="590.00" y="193.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">取最高分动作</text>
+<rect x="724" y="96" width="172" height="123" fill="#edf7f4" stroke="#a9cec2" rx="5"/>
+<text x="810.00" y="129.00" text-anchor="middle" font-size="18" font-weight="700" fill="#006b60">确定目标</text>
+<text x="810.00" y="161.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">仅比较合法目标</text>
+<text x="810.00" y="193.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">返回动作与槽号</text>
+<path d="M676 158H720" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M810 219V287H111V246" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="278" y="267" width="364" height="40" fill="#ffffff" stroke="none" rx="0"/>
+<text x="460.00" y="293.00" text-anchor="middle" font-size="17" font-weight="400" fill="#425970">模拟器执行动作，更新状态并推进战斗时间</text>
+</g>
 </svg>

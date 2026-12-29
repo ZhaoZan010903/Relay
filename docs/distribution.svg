@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 396" width="920" height="396" role="img" aria-labelledby="title desc">
+<title id="title">个人计分场景中相对变化的分布</title>
+<desc id="desc">四组各 156 个场景。线段表示第 10 至 90 百分位数，圆点表示中位数。</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="22.00" y="34.00" text-anchor="start" font-size="22" font-weight="700" fill="#172e44">不同配置下的场景分布</text>
+<text x="898.00" y="33.00" text-anchor="end" font-size="16" font-weight="400" fill="#425970">相对原版 APL 的个人 DPS 变化</text>
+<line x1="22.00" y1="49.00" x2="898.00" y2="49.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="693.00" y="82.00" text-anchor="end" font-size="16" font-weight="700" fill="#425970">P10</text>
+<text x="791.00" y="82.00" text-anchor="end" font-size="16" font-weight="700" fill="#425970">中位数</text>
+<text x="892.00" y="82.00" text-anchor="end" font-size="16" font-weight="700" fill="#425970">P90</text>
+<text x="22.00" y="82.00" text-anchor="start" font-size="16" font-weight="700" fill="#425970">配置</text>
+<line x1="164.00" y1="98.00" x2="164.00" y2="328.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="164.00" y="82.00" text-anchor="middle" font-size="15" font-weight="400" fill="#425970">−5%</text>
+<line x1="218.00" y1="98.00" x2="218.00" y2="328.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="218.00" y="82.00" text-anchor="middle" font-size="15" font-weight="400" fill="#425970">−4%</text>
+<line x1="272.00" y1="98.00" x2="272.00" y2="328.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="272.00" y="82.00" text-anchor="middle" font-size="15" font-weight="400" fill="#425970">−3%</text>
+<line x1="326.00" y1="98.00" x2="326.00" y2="328.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="326.00" y="82.00" text-anchor="middle" font-size="15" font-weight="400" fill="#425970">−2%</text>
+<line x1="380.00" y1="98.00" x2="380.00" y2="328.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="380.00" y="82.00" text-anchor="middle" font-size="15" font-weight="400" fill="#425970">−1%</text>
+<line x1="434.00" y1="98.00" x2="434.00" y2="328.00" stroke="#425970" stroke-width="1.6"/>
+<text x="434.00" y="82.00" text-anchor="middle" font-size="15" font-weight="700" fill="#172e44">0%</text>
+<line x1="488.00" y1="98.00" x2="488.00" y2="328.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="488.00" y="82.00" text-anchor="middle" font-size="15" font-weight="400" fill="#425970">+1%</text>
+<line x1="542.00" y1="98.00" x2="542.00" y2="328.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="542.00" y="82.00" text-anchor="middle" font-size="15" font-weight="400" fill="#425970">+2%</text>
+<line x1="596.00" y1="98.00" x2="596.00" y2="328.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="596.00" y="82.00" text-anchor="middle" font-size="15" font-weight="400" fill="#425970">+3%</text>
+<text x="22.00" y="126.00" text-anchor="start" font-size="16.5" font-weight="400" fill="#172e44">未见天赋</text>
+<line x1="187.47" y1="120.00" x2="555.47" y2="120.00" stroke="#215b95" stroke-width="2.6"/>
+<line x1="187.47" y1="114.00" x2="187.47" y2="126.00" stroke="#215b95" stroke-width="2"/>
+<line x1="555.47" y1="114.00" x2="555.47" y2="126.00" stroke="#215b95" stroke-width="2"/>
+<circle cx="410.74" cy="120.00" r="6" fill="#215b95"/>
+<text x="693.00" y="126.00" text-anchor="end" font-size="16" font-weight="400" fill="#215b95">−4.57%</text>
+<text x="791.00" y="126.00" text-anchor="end" font-size="16" font-weight="700" fill="#215b95">−0.43%</text>
+<text x="892.00" y="126.00" text-anchor="end" font-size="16" font-weight="400" fill="#215b95">+2.25%</text>
+<text x="22.00" y="171.00" text-anchor="start" font-size="16.5" font-weight="400" fill="#172e44">未见装备</text>
+<line x1="276.88" y1="165.00" x2="508.97" y2="165.00" stroke="#215b95" stroke-width="2.6"/>
+<line x1="276.88" y1="159.00" x2="276.88" y2="171.00" stroke="#215b95" stroke-width="2"/>
+<line x1="508.97" y1="159.00" x2="508.97" y2="171.00" stroke="#215b95" stroke-width="2"/>
+<circle cx="425.47" cy="165.00" r="6" fill="#215b95"/>
+<text x="693.00" y="171.00" text-anchor="end" font-size="16" font-weight="400" fill="#215b95">−2.91%</text>
+<text x="791.00" y="171.00" text-anchor="end" font-size="16" font-weight="700" fill="#215b95">−0.16%</text>
+<text x="892.00" y="171.00" text-anchor="end" font-size="16" font-weight="400" fill="#215b95">+1.39%</text>
+<text x="22.00" y="216.00" text-anchor="start" font-size="16.5" font-weight="400" fill="#172e44">天赋与装备均新</text>
+<line x1="209.26" y1="210.00" x2="534.11" y2="210.00" stroke="#215b95" stroke-width="2.6"/>
+<line x1="209.26" y1="204.00" x2="209.26" y2="216.00" stroke="#215b95" stroke-width="2"/>
+<line x1="534.11" y1="204.00" x2="534.11" y2="216.00" stroke="#215b95" stroke-width="2"/>
+<circle cx="405.44" cy="210.00" r="6" fill="#215b95"/>
+<text x="693.00" y="216.00" text-anchor="end" font-size="16" font-weight="400" fill="#215b95">−4.16%</text>
+<text x="791.00" y="216.00" text-anchor="end" font-size="16" font-weight="700" fill="#215b95">−0.53%</text>
+<text x="892.00" y="216.00" text-anchor="end" font-size="16" font-weight="400" fill="#215b95">+1.85%</text>
+<text x="22.00" y="261.00" text-anchor="start" font-size="16.5" font-weight="400" fill="#172e44">低装等外推</text>
+<line x1="224.89" y1="255.00" x2="494.86" y2="255.00" stroke="#215b95" stroke-width="2.6"/>
+<line x1="224.89" y1="249.00" x2="224.89" y2="261.00" stroke="#215b95" stroke-width="2"/>
+<line x1="494.86" y1="249.00" x2="494.86" y2="261.00" stroke="#215b95" stroke-width="2"/>
+<circle cx="413.47" cy="255.00" r="6" fill="#215b95"/>
+<text x="693.00" y="261.00" text-anchor="end" font-size="16" font-weight="400" fill="#215b95">−3.87%</text>
+<text x="791.00" y="261.00" text-anchor="end" font-size="16" font-weight="700" fill="#215b95">−0.38%</text>
+<text x="892.00" y="261.00" text-anchor="end" font-size="16" font-weight="400" fill="#215b95">+1.13%</text>
+<line x1="22.00" y1="280.00" x2="898.00" y2="280.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="22.00" y="317.00" text-anchor="start" font-size="16.5" font-weight="700" fill="#172e44">个人场景合计</text>
+<line x1="217.01" y1="311.00" x2="527.74" y2="311.00" stroke="#172e44" stroke-width="2.6"/>
+<line x1="217.01" y1="305.00" x2="217.01" y2="317.00" stroke="#172e44" stroke-width="2"/>
+<line x1="527.74" y1="305.00" x2="527.74" y2="317.00" stroke="#172e44" stroke-width="2"/>
+<circle cx="413.55" cy="311.00" r="6" fill="#172e44"/>
+<text x="693.00" y="317.00" text-anchor="end" font-size="16" font-weight="700" fill="#172e44">−4.02%</text>
+<text x="791.00" y="317.00" text-anchor="end" font-size="16" font-weight="700" fill="#172e44">−0.38%</text>
+<text x="892.00" y="317.00" text-anchor="end" font-size="16" font-weight="700" fill="#172e44">+1.74%</text>
+<line x1="22.00" y1="342.00" x2="898.00" y2="342.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="22.00" y="375.00" text-anchor="start" font-size="16" font-weight="400" fill="#425970">每组 156 个场景。横线覆盖第 10 至第 90 百分位，圆点表示中位数。</text>
+</g>
+</svg>

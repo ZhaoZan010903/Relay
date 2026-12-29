@@ -15,9 +15,72 @@
 | 配置 | 每专精未见天赋、未见装备、二者均新、低装等各 6 组 |
 | 对照 | 相同人物、场景、随机种子，比较两组平均 DPS 的比值减 1 |
 
-正式检验要求每场景至少 3 批，每批至少 200 对，计划检验功效至少 90%。三批均值均需高于原版，整体相对提升至少 0.5%，且配对差的单侧下界经 648 场景多重校正后仍大于 0。样本不足的变化只作探索性描述。独立复测不并入主面板。
+正式检验要求每场景设置 3 批，每批至少 200 对，计划检验功效至少 90%。三批均值均需高于原版，整体相对提升至少 0.5%，且配对差的单侧下界经 648 场景多重校正后仍大于 0。样本不足的变化只作探索性描述。独立复测不并入主面板。
 
-## 仓库里的数据
+## 复算论文表 4
+
+在仓库根目录执行以下命令。只使用 Python 标准库，读取 `results/blind.csv` 的 648 行场景汇总，不启动仿真器。Windows 用户可将两行 `PY` 分隔符之间的 Python 代码另存为 `reproduce.py` 后执行 `py -3 reproduce.py`。
+
+```bash
+python3 - <<'PY'
+import csv
+from collections import Counter
+from statistics import fmean
+
+with open("results/blind.csv", encoding="utf-8-sig", newline="") as f:
+    rows = list(csv.DictReader(f))
+
+assert len(rows) == len({(r["spec"], r["case"]) for r in rows}) == 648
+assert set(Counter(r["spec"] for r in rows).values()) == {24}
+for r in rows:
+    r["gain"] = 100 * (float(r["relay_dps"]) / float(r["native_dps"]) - 1)
+    assert abs(r["gain"] - float(r["gain_pct"])) < 1e-6
+
+def summarize(label, group):
+    gains = [r["gain"] for r in group]
+    pairs = sum(int(r["pairs"]) for r in group)
+    below = sum(g < 0 for g in gains)
+    print(f"{label:<10} {len(group):>4} {pairs:>8} {fmean(gains):>+8.3f}% {below:>5}")
+
+individual = [r for r in rows if r["metric"] == "actor_dps"]
+team = [r for r in rows if r["metric"] == "raid_dps"]
+print("group      cases    pairs     mean   below")
+for kind in ("talent", "gear", "joint", "low"):
+    summarize(kind, [r for r in individual if r["kind"] == kind])
+summarize("individual", individual)
+summarize("team", team)
+status = Counter((r["formal"], r["passed"]) for r in rows)
+print("pass", status["1", "1"], "fail", status["1", "0"], "unrated", status["0", ""])
+PY
+```
+
+参考输出保留三位小数。`pairs` 为对照组与策略组的配对数量，`below` 为相对变化小于 0 的场景数。
+
+```text
+group      cases    pairs     mean   below
+talent      156    94857   -0.600%   101
+gear        156    80910   -0.600%    95
+joint       156   108003   -0.957%   107
+low         156   101784   -0.813%   106
+individual  624   385554   -0.742%   409
+team         24     7446   -0.305%    17
+pass 12 fail 31 unrated 605
+```
+
+- `talent`、`gear`、`joint`、`low` 依次代表未见天赋、未见装备、两者同时未见、低装等外推。前四行仅对个人 DPS 分组。
+- `individual` 汇总 26 个专精。`team` 只包含增辉唤魔师的固定五人队结果。每个场景以两组均值之比计算相对变化，各场景等权。
+- `pass`、`fail`、`unrated` 分别表示正式通过、正式未通过和未达到正式检验条件。结果表中的空值保留为未评定。
+- 公开数据允许重算上述均值、数量及已记录的检验结论分布。重算每场的配对方差、单侧下界和检验功效还需要逐种子数据及开发集方差，现有汇总表不含这些原始数据。
+
+## 图 2 与图 3 的复核
+
+`python3 docs/render_figures.py --check` 从场景的两列平均 DPS 重算相对变化，核对 26 个个人计分专精的均值，随后逐字节核对三张 SVG。去掉 `--check` 可在本地重新生成图表。
+
+- 图 2 在每个配置分组中分别计算第 10、50、90 百分位，使用线性插值。它显示的是不同场景的离散程度。
+- 图 3 逐专精汇总 24 个场景。区间上下限直接取自 [Relay-Gen3.csv](Relay-Gen3.csv)，只反映固定场景下的模拟抽样误差。脚本验证文件一致性，不从聚合表重新估计区间。
+- 场景内的方差使用配对均值之比的一阶近似。若场景内有 `n` 对模拟，令 `r = mean(Relay) / mean(APL)`，以 `Var(Relay − r × APL) / (n × mean(APL)²)` 估计该比值的方差。跨场景等权平均后，按各场景方差之和除以场景数的平方估计均值方差。计算细节见 [scores.py](../evolution/second/scores.py)。
+
+## 数据文件
 
 | 文件 | 一行代表什么 |
 |---|---|
@@ -33,9 +96,19 @@
 
 ## 增强萨满专项对照
 
-这是独立诊断。角色为训练人物 `train_000`，使用固定 150 秒战斗、50 ms 模拟延迟。四组场景各 256 对，种子从 181035000001 到 181035000256，在不同场景复用。动态场景保持主目标，第 30 秒增加 2 个目标，第 90 秒增加 4 个目标，两波均持续 30 秒。
+独立诊断使用训练人物 `train_000`，使用固定 150 秒战斗、50 ms 模拟延迟。四组场景各 256 对，种子从 181035000001 到 181035000256，在不同场景复用。动态场景保持主目标，第 30 秒增加 2 个目标，第 90 秒增加 4 个目标，两波均持续 30 秒。
 
 运行 `python3 compare_example.py`，按场景分别计算 `mean(relay_dps) / mean(apl_dps) - 1`。原版 APL 的部分逻辑可以引用预设增援信息，模型输入没有未来事件表。此处只报告该组对照，无法单独归因到某项技能，也不能据此判断某专精整体优劣。
+
+**表 S1　风暴使者增强萨满的固定时长对照**  
+平均装等 339，关闭嗜血和战斗药水。此训练人物的结果单独统计，不进入主盲测。
+
+| 目标数量 | 配对数 | 原版平均 DPS | Relay 平均 DPS | 相对变化 |
+|---|---:|---:|---:|---:|
+| 1 | 256 | 227,274 | 227,385 | +0.05% |
+| 3 | 256 | 464,901 | 450,831 | −3.03% |
+| 5 | 256 | 722,124 | 697,033 | −3.47% |
+| 1 → 3 → 1 → 5 → 1 | 256 | 345,273 | 335,273 | −2.90% |
 
 ## 封存后的导出
 
