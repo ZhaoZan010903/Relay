@@ -112,6 +112,50 @@ tail -1 build/latency-local.csv
 
 输出列为 `spec,calls,p50_us,p95_us,p99_us`。末行 `all` 合并 27,648 次调用后计算分位数，单位为微秒。比较不同机器时应保留处理器、编译器、优化级别、运行负载与预热方式。参考数据见 [latency.csv](../results/latency.csv)。
 
+### 3.3　读取每个目标的分数
+
+示例读取[野性德鲁伊样本](../examples/druid_feral.frame)的第一帧。`relay_replay` 以二进制输出每个动作的分数和 8 个目标槽的分数。代码仅打印所选动作允许的槽位。请先按第 2.2 节完成构建，随后在仓库根目录运行。
+
+```python
+from pathlib import Path
+import struct
+import subprocess
+
+models = Path("build/models/druid_feral")
+raw = Path("examples/druid_feral.frame").read_bytes()
+assert raw[:8] == b"RLYFRM03"
+configs, width, actions, config_size, schema_id, rows = struct.unpack_from("<6I", raw, 8)
+assert configs == 1 and rows > 0
+
+# 跳过文件头、角色配置、动作掩码及 x、z、history、m。
+first = 32 + 4 * config_size
+offset = first + 8 + 4 * (width + 256 + 96 + 128)
+*targets, current = struct.unpack_from("<64Bi", raw, offset)
+
+output = subprocess.check_output(
+    ["build/relay_replay", models / "v1.rly", models / "v2.head"], input=raw
+)
+layout = struct.Struct(f"<If{actions}fqi{8 * actions}f")
+assert len(output) == rows * layout.size
+action, value, *fields = layout.unpack_from(output)
+cast = fields[actions + 1]  # 动作分数之后依次是耗时、目标槽、目标分数
+target_logits = fields[actions + 2:]
+
+print(f"action={action} current={current} cast={cast}")
+for slot in range(8):
+    if targets[action] & (1 << slot):
+        print(slot, f"{target_logits[8 * action + slot]:.3f}")
+```
+
+```text
+action=11 current=0 cast=2
+0 -3.631
+1 -0.302
+2 -0.143
+```
+
+槽 2 的分数最高。`current` 表示施法前的主目标，`cast` 表示此次施法指向的敌人。动作 11 是割裂，不执行切换主目标。C++ 调用方可直接读取 `Decision::target_logits`，无需解析二进制流。
+
 ## 4　接入 C++20 应用
 
 `relay_apl` 是 [CMake 接口库](../CMakeLists.txt)。调用方链接该目标即可继承头文件路径、C++20 与浮点编译选项。已有工程可将本仓库放入 `third_party/Relay`，在创建应用目标 `my_app` 后添加

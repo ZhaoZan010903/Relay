@@ -47,7 +47,6 @@ def text(d):
         table(*(["---"] + ["---:"] * (len(columns) - 1)))
 
     stamp = datetime.fromtimestamp(d["reported"], UTC).strftime("%Y-%m-%d %H:%M UTC")
-    release = d["host"].get("status") == "released"
     put("# Relay 第三代 APL · " + ("仅训练集演练" if dry else "全输出专精实测"))
     put()
     put(
@@ -65,8 +64,6 @@ def text(d):
             put(
                 f"**主盲测共 {pooled['cells']} 个场景，{pooled['formal']} 个具备正式检验条件，{pooled['passed']} 个通过。**"
             )
-        if release:
-            put("\n已收回权重和原始证据，已确认释放本轮 Colab 实例。")
         if not d["closed"]:
             put("\n**盲测面板未完成。表格只列已测场景，未完成的配置不得计为通过。**")
     if a:
@@ -377,15 +374,6 @@ def text(d):
         put(
             f"- 控制进程及后代独立抽样覆盖 {cpu['measured_seconds'] / 60:.1f} 分钟，约占可用 CPU 的 {cpu['tree_share']:.1%}。"
         )
-    host = d.get("host", {})
-    if host.get("status") == "released":
-        note = (
-            f"- 训练程序记录 {d['proof']['checkpoints']} 次检查点提交，Linux 收到 {host['snapshot_count']} 份增量快照。"
-            f"重建云端实例 {host['restored']} 次。"
-        )
-        if host.get("local_reconnections"):
-            note += f"Linux 接收进程重新连接 {host['local_reconnections']} 次，重新连接本身不触发重训。"
-        put(note)
     readings = d["resource"]["all"]
     if "gpu_pct" in readings:
         samples = readings["gpu_pct"]

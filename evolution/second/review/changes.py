@@ -100,11 +100,9 @@ def addition(d, results, put, header, table, pct, pp):
         put()
         put("## 上轮到本轮的配对变化")
         put()
-        put("上轮权重和新候选在同一批新角色、种子与场景上重跑。新候选是开发集评分最高且权重区别于上轮的模型。"
-            "正式提交还须通过开发集回归检查，每个专精只有一次提交。盲测中的新候选只作诊断，不能事后替换提交。")
+        put("同一角色、种子与场景下比较三组权重。新候选为开发集得分最高的新权重，正式提交另须通过回归检查。")
         put()
-        put("后三个收益列均以原版为基准。差值按同一场景的两组伤害均值之差除以原版均值，单位为百分点。"
-            "CPU 占比只统计训练阶段的 SimC 进程时间，包含对照、筛选和回归。")
+        put("相对变化以原版 DPS 为分母，跨代差值以百分点计。CPU 占比按训练阶段 SimC 进程耗时计算。")
         header("专精", "训练 CPU", "训练配置", "提交来源", "上轮", "新候选", "正式提交", "提交减上轮", "新候选减上轮")
         for s in results:
             table(s["name"], f"{s['cpu_share']:.2%}", s["configs"]["train_configs"],
@@ -114,16 +112,16 @@ def addition(d, results, put, header, table, pct, pp):
     if not any("mechanisms" in s for s in results):
         return
     put()
-    put("## 三个重点专精的实际事件")
+    put("## 专精机制与资源利用率")
     put()
-    put("同一批主盲测按实际战斗数汇总。被动和资源事件含中途接管前缀，决策帧只计模型可以选招的时刻。"
-        "覆盖率按决策时可见的目标槽计数，不能等同于持续时间覆盖率。事件频率变化本身无法证明伤害变化的原因。")
+    put("资源事件包含接管前的战斗。覆盖率按自主决策时的可见目标数计算。")
     rogue = d["specs"].get(ROGUE)
     if rogue:
         part = rogue["mechanisms"]["all"]["v2"]
-        put()
-        put(f"刺杀共 {part['fights']:,} 场，战前上毒记录 {part['totals']['apply_poison']:,.0f} 次，"
-            f"{part['both_triggered_fights']:,} 场同时观察到致命毒药和增效毒药的实际触发。")
+        missing = part["fights"] - part["both_triggered_fights"]
+        if missing:
+            put()
+            put(f"奇袭潜行者有 {missing:,} 场未观察到两种毒药均触发。")
     header("专精", "指标", "分母", "每组场数", "上轮", "新候选", "提交")
     for s, _, label, unit, denominator, n, vals in compare(results):
         table(s["name"], label, denominator, n, *(formatted(vals.get(arm), unit) for arm in ARMS))
@@ -131,8 +129,7 @@ def addition(d, results, put, header, table, pct, pp):
     put()
     put("### 直接施法与切换目标")
     put()
-    put("选择当前技能的合法目标和切换主目标分别计数。下表只统计本轮保留的监督样本。"
-        "目标纠正表示 DAgger 记录中技能相同、教师和模型所选敌人不同。")
+    put("下表统计保留的监督样本。“仅目标不同”表示教师与模型选择相同技能，但施法对象不同。")
     header("专精", "教师副目标", "教师切主目标", "DAgger 副目标", "仅目标不同", "提交启用定向的技能数")
     for s in results:
         t = s["supervision"]

@@ -1,45 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 322" width="920" height="322" role="img" aria-labelledby="title desc">
-<title id="title">单步决策与环境反馈</title>
-<desc id="desc">模拟器提供观测和合法性约束。基础网络与残差网络计算动作分数，策略先选动作，再确定目标，模拟器执行并更新状态。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 488" width="920" height="488" role="img" aria-labelledby="title desc">
+<title id="title">Relay 的单步决策流程</title>
+<desc id="desc">每个专精加载一份策略。模型从合法动作中选一个，再按技能可用目标和训练状态确定目标槽。模拟器执行并更新下一帧。</desc>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
 <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#425970"/></marker></defs>
-<text x="24.00" y="34.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">01</text>
-<text x="54.00" y="34.00" text-anchor="start" font-size="18" font-weight="700" fill="#172e44">环境观测</text>
-<text x="246.00" y="34.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">02</text>
-<text x="276.00" y="34.00" text-anchor="start" font-size="18" font-weight="700" fill="#172e44">专精策略</text>
-<text x="504.00" y="34.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">03</text>
-<text x="534.00" y="34.00" text-anchor="start" font-size="18" font-weight="700" fill="#172e44">动作选择</text>
-<text x="724.00" y="34.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">04</text>
-<text x="754.00" y="34.00" text-anchor="start" font-size="18" font-weight="700" fill="#172e44">目标选择</text>
-<line x1="24.00" y1="49.00" x2="896.00" y2="49.00" stroke="#dce4ec" stroke-width="1"/>
-<rect x="24" y="72" width="175" height="170" fill="#f3f6fa" stroke="#c5d0db" rx="5"/>
-<text x="111.00" y="107.00" text-anchor="middle" font-size="17" font-weight="400" fill="#172e44">角色与技能状态</text>
-<text x="111.00" y="144.00" text-anchor="middle" font-size="17" font-weight="400" fill="#172e44">天赋与装备配置</text>
-<text x="111.00" y="181.00" text-anchor="middle" font-size="17" font-weight="400" fill="#172e44">近期动作与机制</text>
-<text x="111.00" y="218.00" text-anchor="middle" font-size="17" font-weight="400" fill="#172e44">合法动作和目标</text>
-<rect x="246" y="64" width="204" height="74" fill="#eef5fc" stroke="#b8d0e7" rx="5"/>
-<text x="348.00" y="93.00" text-anchor="middle" font-size="18" font-weight="700" fill="#215b95">冻结基础网络</text>
-<text x="348.00" y="119.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">计算各动作基础分</text>
-<rect x="246" y="177" width="204" height="74" fill="#eef5fc" stroke="#b8d0e7" rx="5"/>
-<text x="348.00" y="206.00" text-anchor="middle" font-size="18" font-weight="700" fill="#215b95">残差网络</text>
-<text x="348.00" y="232.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">估计各动作修正量</text>
-<path d="M199 101H242" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
-<path d="M199 214H242" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
-<path d="M348 138V173" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
-<path d="M450 101H476V132H500" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
-<path d="M450 214H476V185H500" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
-<rect x="504" y="96" width="172" height="123" fill="#edf7f4" stroke="#a9cec2" rx="5"/>
-<text x="590.00" y="129.00" text-anchor="middle" font-size="18" font-weight="700" fill="#006b60">合并分数</text>
-<text x="590.00" y="161.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">排除不可用动作</text>
-<text x="590.00" y="193.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">取最高分动作</text>
-<rect x="724" y="96" width="172" height="123" fill="#edf7f4" stroke="#a9cec2" rx="5"/>
-<text x="810.00" y="129.00" text-anchor="middle" font-size="18" font-weight="700" fill="#006b60">确定目标</text>
-<text x="810.00" y="161.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">仅比较合法目标</text>
-<text x="810.00" y="193.00" text-anchor="middle" font-size="16" font-weight="400" fill="#172e44">返回动作与槽号</text>
-<path d="M676 158H720" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
-<path d="M810 219V287H111V246" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
-<rect x="278" y="267" width="364" height="40" fill="#ffffff" stroke="none" rx="0"/>
-<text x="460.00" y="293.00" text-anchor="middle" font-size="17" font-weight="400" fill="#425970">模拟器执行动作，更新状态并推进战斗时间</text>
+<text x="22.00" y="32.00" text-anchor="start" font-size="22" font-weight="700" fill="#172e44">决策流程</text>
+<text x="896.00" y="31.00" text-anchor="end" font-size="16" font-weight="400" fill="#425970">一次调用返回一个动作和一个目标槽</text>
+<line x1="22.00" y1="49.00" x2="898.00" y2="49.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="53.00" y="79.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">01   构造输入</text>
+<text x="360.00" y="79.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">02   选择动作</text>
+<text x="660.00" y="79.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">03   检查目标</text>
+<rect x="53" y="96" width="240" height="72" fill="#f5f7fa" stroke="#c8d2de" rx="6"/>
+<text x="173.00" y="127.00" text-anchor="middle" font-size="17.5" font-weight="700" fill="#172e44">当前战斗状态</text>
+<text x="173.00" y="151.00" text-anchor="middle" font-size="15.5" font-weight="400" fill="#172e44">角色配置、观测、12 步历史</text>
+<rect x="360" y="96" width="240" height="72" fill="#edf4fc" stroke="#abc6e0" rx="6"/>
+<text x="480.00" y="127.00" text-anchor="middle" font-size="17.5" font-weight="700" fill="#215b95">运行当前专精的策略</text>
+<text x="480.00" y="151.00" text-anchor="middle" font-size="15.5" font-weight="400" fill="#172e44">仅在合法动作中取最高分</text>
+<rect x="660" y="96" width="236" height="72" fill="#f5f7fa" stroke="#c8d2de" rx="6"/>
+<text x="778.00" y="127.00" text-anchor="middle" font-size="17.5" font-weight="700" fill="#172e44">读取所选动作的目标掩码</text>
+<text x="778.00" y="151.00" text-anchor="middle" font-size="15.5" font-weight="400" fill="#172e44">合法槽位范围为 0 至 7</text>
+<path d="M293 132H356" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M600 132H656" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<line x1="778.00" y1="168.00" x2="778.00" y2="198.00" stroke="#425970" stroke-width="1.7"/>
+<line x1="173.00" y1="198.00" x2="778.00" y2="198.00" stroke="#425970" stroke-width="1.7"/>
+<path d="M173 198V221" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M480 198V221" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M778 198V221" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="53" y="225" width="240" height="80" fill="#f5f7fa" stroke="#c8d2de" rx="6"/>
+<text x="173.00" y="260.00" text-anchor="middle" font-size="17.5" font-weight="700" fill="#172e44">无需敌方目标</text>
+<text x="173.00" y="284.00" text-anchor="middle" font-size="15.5" font-weight="400" fill="#172e44">返回 −1</text>
+<rect x="360" y="225" width="240" height="80" fill="#f5f7fa" stroke="#c8d2de" rx="6"/>
+<text x="480.00" y="260.00" text-anchor="middle" font-size="17.5" font-weight="700" fill="#172e44">单目标或未启用目标评分</text>
+<text x="480.00" y="284.00" text-anchor="middle" font-size="15.5" font-weight="400" fill="#172e44">优先当前合法目标，再取最小槽</text>
+<rect x="660" y="225" width="236" height="80" fill="#eaf7f3" stroke="#9fcabc" rx="6"/>
+<text x="778.00" y="260.00" text-anchor="middle" font-size="17.5" font-weight="700" fill="#006b60">多目标且已启用评分</text>
+<text x="778.00" y="284.00" text-anchor="middle" font-size="15.5" font-weight="400" fill="#172e44">返回得分最高的合法槽</text>
+<line x1="173.00" y1="305.00" x2="173.00" y2="331.00" stroke="#425970" stroke-width="1.7"/>
+<line x1="480.00" y1="305.00" x2="480.00" y2="331.00" stroke="#425970" stroke-width="1.7"/>
+<line x1="778.00" y1="305.00" x2="778.00" y2="331.00" stroke="#425970" stroke-width="1.7"/>
+<line x1="173.00" y1="331.00" x2="778.00" y2="331.00" stroke="#425970" stroke-width="1.7"/>
+<path d="M480 331V353" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="164" y="357" width="632" height="54" fill="#eaf7f3" stroke="#9fcabc" rx="6"/>
+<text x="480.00" y="390.00" text-anchor="middle" font-size="18" font-weight="700" fill="#006b60">模拟器执行所选动作，更新目标列表、冷却、资源和决策历史</text>
+<path d="M164 384H23V132H49" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<text x="37.00" y="377.00" text-anchor="start" font-size="16" font-weight="700" fill="#425970">下一帧</text>
+<line x1="22.00" y1="435.00" x2="898.00" y2="435.00" stroke="#dce4ec" stroke-width="1"/>
+<text x="22.00" y="467.00" text-anchor="start" font-size="16" font-weight="700" fill="#215b95">回放示例</text>
+<text x="121.00" y="467.00" text-anchor="start" font-size="16" font-weight="400" fill="#172e44">野性德鲁伊  ·  10 个合法动作  →  割裂  →  3 个可选敌人  →  对槽 2 施法，主目标仍为槽 0</text>
 </g>
 </svg>

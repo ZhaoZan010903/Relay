@@ -1,6 +1,11 @@
-"""Regenerate the three README figures with Python 3.10+ and no extra packages."""
+"""Regenerate the four README figures with Python 3.10+ and no extra packages."""
 import argparse
 import csv
+import json
+from hashlib import sha256
+from io import BytesIO
+from struct import unpack_from
+from zipfile import ZipFile
 from html import escape
 from pathlib import Path
 from statistics import fmean, quantiles
@@ -52,39 +57,120 @@ class SVG:
         return "\n".join(self.items + ["</g>", "</svg>", ""])
 
 
-def architecture():
-    g = SVG(322, "单步决策与环境反馈", "模拟器提供观测和合法性约束。基础网络与残差网络计算动作分数，"
-            "策略先选动作，再确定目标，模拟器执行并更新状态。")
+def arrows(g):
     g.items.append('<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" '
                    'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
                    f'<path d="M0 0L10 5L0 10Z" fill="{MUTED}"/></marker></defs>')
-    for x, count, title in [(24,"01","环境观测"),(246,"02","专精策略"),(504,"03","动作选择"),(724,"04","目标选择")]:
-        g.text(x, 34, count, 16, BLUE, True)
-        g.text(x+30, 34, title, 18, INK, True)
-    g.line(24, 49, 896, 49)
-    g.box(24, 72, 175, 170, "#f3f6fa", "#c5d0db", 5)
-    for i, label in enumerate(["角色与技能状态", "天赋与装备配置", "近期动作与机制", "合法动作和目标"]):
-        g.text(111, 107+i*37, label, 17, INK, False, "middle")
-    g.box(246, 64, 204, 74, "#eef5fc", "#b8d0e7", 5)
-    g.text(348, 93, "冻结基础网络", 18, BLUE, True, "middle")
-    g.text(348, 119, "计算各动作基础分", 16, INK, False, "middle")
-    g.box(246, 177, 204, 74, "#eef5fc", "#b8d0e7", 5)
-    g.text(348, 206, "残差网络", 18, BLUE, True, "middle")
-    g.text(348, 232, "估计各动作修正量", 16, INK, False, "middle")
-    g.arrow("M199 101H242")
-    g.arrow("M199 214H242")
-    g.arrow("M348 138V173")
-    g.arrow("M450 101H476V132H500")
-    g.arrow("M450 214H476V185H500")
-    for x, lines in [(504, ["合并分数","排除不可用动作","取最高分动作"]),
-                     (724, ["确定目标","仅比较合法目标","返回动作与槽号"])]:
-        g.box(x, 96, 172, 123, "#edf7f4", "#a9cec2", 5)
-        for i, label in enumerate(lines):
-            g.text(x+86, 129+i*32, label, 18 if i==0 else 16, TEAL if i==0 else INK, i==0, "middle")
-    g.arrow("M676 158H720")
-    g.arrow("M810 219V287H111V246")
-    g.box(278, 267, 364, 40, "#ffffff")
-    g.text(460, 293, "模拟器执行动作，更新状态并推进战斗时间", 17, MUTED, False, "middle")
+
+
+def node(g, x, y, width, title, detail, tone=INK, height=72):
+    palette = {INK: ("#f5f7fa", "#c8d2de"), BLUE: ("#edf4fc", "#abc6e0"),
+               TEAL: ("#eaf7f3", "#9fcabc")}
+    g.box(x, y, width, height, *palette[tone], 6)
+    g.text(x+width/2, y+height/2-5, title, 17.5, tone, True, "middle")
+    g.text(x+width/2, y+height/2+19, detail, 15.5, INK, False, "middle")
+
+
+def decision():
+    g = SVG(488, "Relay 的单步决策流程", "每个专精加载一份策略。模型从合法动作中选一个，"
+            "再按技能可用目标和训练状态确定目标槽。模拟器执行并更新下一帧。")
+    arrows(g)
+    g.text(22, 32, "决策流程", 22, INK, True)
+    g.text(896, 31, "一次调用返回一个动作和一个目标槽", 16, MUTED, False, "end")
+    g.line(22, 49, 898, 49)
+    g.text(53, 79, "01   构造输入", 16, BLUE, True)
+    g.text(360, 79, "02   选择动作", 16, BLUE, True)
+    g.text(660, 79, "03   检查目标", 16, BLUE, True)
+    node(g, 53, 96, 240, "当前战斗状态", "角色配置、观测、12 步历史")
+    node(g, 360, 96, 240, "运行当前专精的策略", "仅在合法动作中取最高分", BLUE)
+    node(g, 660, 96, 236, "读取所选动作的目标掩码", "合法槽位范围为 0 至 7")
+    g.arrow("M293 132H356")
+    g.arrow("M600 132H656")
+    g.line(778, 168, 778, 198, MUTED, 1.7)
+    g.line(173, 198, 778, 198, MUTED, 1.7)
+    for x in (173, 480, 778):
+        g.arrow(f"M{x} 198V221")
+    node(g, 53, 225, 240, "无需敌方目标", "返回 −1", INK, 80)
+    node(g, 360, 225, 240, "单目标或未启用目标评分", "优先当前合法目标，再取最小槽", INK, 80)
+    node(g, 660, 225, 236, "多目标且已启用评分", "返回得分最高的合法槽", TEAL, 80)
+    for x in (173, 480, 778):
+        g.line(x, 305, x, 331, MUTED, 1.7)
+    g.line(173, 331, 778, 331, MUTED, 1.7)
+    g.arrow("M480 331V353")
+    g.box(164, 357, 632, 54, "#eaf7f3", "#9fcabc", 6)
+    g.text(480, 390, "模拟器执行所选动作，更新目标列表、冷却、资源和决策历史", 18, TEAL, True, "middle")
+    g.arrow("M164 384H23V132H49")
+    g.text(37, 377, "下一帧", 16, MUTED, True)
+    g.line(22, 435, 898, 435)
+    g.text(22, 467, "回放示例", 16, BLUE, True)
+    g.text(121, 467, "野性德鲁伊  ·  10 个合法动作  →  割裂  →  3 个可选敌人  →  对槽 2 施法，主目标仍为槽 0", 16)
+    return g.render()
+
+
+def network():
+    """Read widths from the released actor and check the matching head and schema."""
+    key = "druid_feral"
+    path = "actors/" + key + ".relay"
+    root = OUT.parent
+    actor = (root / path).read_bytes()
+    meta = json.loads((root / "index.json").read_bytes())["models"][key]
+    assert sha256(actor).hexdigest() == meta["files"][path]
+    with ZipFile(BytesIO(actor)) as archive:
+        base, head = (archive.read(name) for name in ("v1.rly", "v2.head"))
+    assert base[:8] == b"RLYACT01" and head[:8] == b"RLYV3R01"
+    n, h1, h2, count, tag, mode = unpack_from("<6I", base, 8)
+    width, actions, config, schema, flags, crc = unpack_from("<6I", head, 8)
+    assert (n, count, tag) == (width, actions, schema)
+    assert (n, count, tag) == (meta["features"], meta["actions"], meta["schema_id"])
+    assert mode == 0 and flags == 23 and crc == unpack_from("<I", base, len(base)-4)[0]
+    assert "rip" in meta["direct_skills"]
+    g = SVG(662, "野性德鲁伊的冻结基础网络与残差网络",
+            "两层冻结感知机输出基础分数。五路特征拼接为 112 维，融合为 48 维状态。"
+            "策略使用动作修正、技能局部修正和条件目标评分，并输出辅助价值。")
+    arrows(g)
+    g.text(22, 33, "野性德鲁伊的网络结构", 22, INK, True)
+    g.text(898, 32, "单帧前向计算  ·  数字表示向量维度", 16, MUTED, False, "end")
+    g.line(22, 49, 898, 49)
+    g.text(22, 78, "A    冻结基础网络", 17, BLUE, True)
+    g.text(898, 78, "v1.rly", 16, MUTED, False, "end")
+    for i,(title, dim) in enumerate((("角色状态",f"x  ·  {n}"),("全连接 + ReLU",f"{n} → {h1}"),
+                                    ("全连接 + ReLU",f"{h1} → {h2}"),("动作基础分",f"{h2} → {count}"))):
+        x = 22 + i*231
+        node(g, x, 94, 183, title, dim, BLUE)
+        if i:
+            g.arrow(f"M{x-48} 130H{x-4}")
+    g.text(22, 207, "B    残差特征编码与融合", 17, BLUE, True)
+    g.text(898, 207, "v2.head  ·  RLYV3R01", 16, MUTED, False, "end")
+    encoders = (("角色状态 x",f"{n} → 32"),("合法性与基础分差",f"{2*count} → 16"),
+                ("静态配置",f"{config} → 24"),("动态机制 z","256 → 24"),("历史编码","132 → 16"))
+    for i, (label, dimensions) in enumerate(encoders):
+        y = 225 + i*43
+        g.box(22, y, 274, 36, "#f2f6fa", "none", 4)
+        g.text(34, y+24, label)
+        g.text(281, y+24, dimensions, 16, BLUE, True, "end")
+        g.line(296, y+18, 320, y+18, MUTED, 1.5)
+    g.line(320, 243, 320, 415, MUTED, 1.5)
+    g.arrow("M320 329H342")
+    node(g, 346, 293, 146, "拼接 + ReLU", "112 维", BLUE)
+    g.arrow("M492 329H521")
+    node(g, 525, 293, 155, "全连接 + ReLU", "112 → 64", BLUE)
+    g.arrow("M680 329H710")
+    node(g, 714, 293, 184, "线性投影", "64 → 48", BLUE)
+    node(g, 346, 391, 220, "专精与目标扩展 m", "128 → 48", INK)
+    g.arrow("M566 427H710")
+    g.arrow("M806 365V387")
+    node(g, 714, 391, 184, "相加 + ReLU", "48 维状态", TEAL)
+    g.text(22, 503, "C    输出分支", 17, TEAL, True)
+    g.line(806, 463, 806, 508, MUTED, 1.7)
+    g.line(158, 508, 806, 508, MUTED, 1.7)
+    for x in (158, 460, 762):
+        g.arrow(f"M{x} 508V528")
+    node(g, 22, 532, 272, "动作修正与价值", f"48 → {count} 个修正值 + 1 个价值", TEAL)
+    node(g, 324, 532, 272, "技能局部修正", "48 → 4，与技能特征做内积", TEAL)
+    node(g, 626, 532, 272, "条件目标评分", "48 → 24，与候选目标特征匹配", TEAL)
+    g.text(22, 640, "最终动作分", 16, BLUE, True)
+    g.text(134, 640, "=  基础分  +  4 ×（动作修正 + 技能局部修正）", 17)
+    g.text(898, 640, "价值只用于训练", 16, MUTED, False, "end")
     return g.render()
 
 
@@ -194,7 +280,8 @@ def main():
         studies.append((r["专精"], mu, lo, hi))
     assert len(studies) == 26 and len(rows) == 624
     studies.sort(key=lambda row: -row[1])
-    for name, svg in (("decision", architecture()), ("specializations", forest(studies)),
+    for name, svg in (("decision", decision()), ("network", network()),
+                      ("specializations", forest(studies)),
                       ("distribution", ranges(rows))):
         path = OUT / (name + ".svg")
         if args.check:
@@ -202,7 +289,7 @@ def main():
                 raise SystemExit(f"Figure differs: {name}")
         else:
             path.write_bytes(svg.encode("utf-8"))
-    print("Verified 624 individual scenarios, 26 specialization means and 3 figures.")
+    print("Verified 624 individual scenarios, 26 specialization means and 4 figures.")
 
 
 if __name__ == "__main__":
