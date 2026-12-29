@@ -88,7 +88,7 @@ print(mask.bit_count(), action, name, round(scores[action], 3), slot)
 对合法动作 $\mathrm{a}$，基础分数记为 $\mathrm{b_a}$，两项修正之和记为 $\mathrm{\Delta_a}$。推理时的动作分数为
 
 $$
-\mathrm{q_t(a)} = \mathrm{b_a(x_t)} + 4\,\mathrm{\Delta_a(s_t)}.
+\mathrm{q_t(a)} = \mathrm{b_a(x_t)} + 4 \times \mathrm{\Delta_a(s_t)}.
 $$
 
 分数最高的合法动作入选，同分时取较小的动作编号。13 个专精至少有一个技能启用目标评分。未启用评分的技能优先选择当前合法主目标，其次选择最小合法槽号。
@@ -132,7 +132,7 @@ print(sum(p.numel() for p in head.parameters()))  # 60533
 在相同权重、配置和随机种子下，分别运行探索策略与贪心策略。记两者整场得分为 $\mathrm{D_e}$ 和 $\mathrm{D_g}$。将相对增益除以 0.05，再将回报限制在 $[-5,5]$ 内。
 
 $$
-\mathrm{u} = \frac{\mathrm{D_e-D_g}}{0.05\,\max(\mathrm{D_g},1)}, \qquad \mathrm{R} = \min(5,\max(-5,\mathrm{u})).
+\mathrm{u} = \frac{\mathrm{D_e-D_g}}{0.05 \times \max(\mathrm{D_g},1)}, \qquad \mathrm{R} = \min(5,\max(-5,\mathrm{u})).
 $$
 
 **示例 3　配对回报。** 下列数值仅用于演示公式。贪心策略得分为 100,000 时，探索策略提高 2% 对应回报 0.4。
