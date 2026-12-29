@@ -2,6 +2,8 @@
 
 **27 个输出专精的技能选择、目标分配与配对评估**
 
+[系统总图](docs/system.png) · [训练与推理](docs/pipeline.png) · [网络结构](docs/network.png)
+
 [运行手册](docs/running.md) · [C++20 接口](evolution/second/inference/README.md) · [训练方法](docs/training.md) · [数据与复算](results/README.md) · [完整实验报告](results/Relay-Gen3.md)
 
 ## 摘要
@@ -16,13 +18,17 @@
 
 **关键词**　残差策略学习 · 模仿学习 · 近端策略优化 · 配对模拟 · 分布外泛化
 
-## 1　研究问题
+## 1　研究问题与系统范围
 
 动作优先级列表按预先编写的条件依次检查技能。神经网络策略则对当前可选动作评分。两者的单步选择可能不同，且一个动作会改变后续的资源、冷却和合法动作集合。因此，本研究以配对模拟的整场输出为主要评价指标，另行检验实现一致性与计算开销。
 
 1. **输出性能**　估计第三代策略分别相对原版 APL 和上轮封存策略的整场输出变化。
 2. **配置泛化**　比较仅更换天赋、仅更换装备、同时更换两者以及低装等外推时的场景分布。
 3. **决策机制**　固定已训练参数，逐一屏蔽目标选择、动态机制、动作历史与角色配置分支，测量输出变化。
+
+![视觉感知、副本知识与长期记忆形成统一战斗状态。预测与宏观决策指导输出、生存、打断和走位。动作经仲裁后执行，环境反馈进入下一轮感知。第三代发布范围为微观输出。](docs/system.png)
+
+**图 1　战斗系统总体架构。** 绿色实线框表示第三代已发布的微观输出策略。虚线框表示规划中的模块。本文实验由外部 SimC 提供战斗状态并执行所选技能，评估范围限于技能与目标选择。[矢量图](docs/system.svg)
 
 ## 2　方法
 
@@ -32,9 +38,9 @@ Relay Gen 3 是一组**按专精独立训练的前馈残差策略网络**。调�
 
 模拟器提供当前状态、合法动作和每个动作可用的目标。策略先选择动作，再确定施法目标。固定准备步骤、技能可用性判断和战斗时间推进由模拟器负责。
 
-![策略从当前合法动作中选择一个动作，再根据目标数量和目标分支的启用状态决定目标槽。模拟器执行并更新下一帧。](docs/decision.svg)
+![策略从当前合法动作中选择一个动作，再根据目标数量和目标分支的启用状态决定目标槽。模拟器执行并更新下一帧。](docs/decision.png)
 
-**图 1　单步决策流程。** 返回值 `action` 是专精内动作编号，`cast` 是本帧的目标槽。`cast = -1` 表示无需敌方目标。对副目标施法保留主目标，显式切换主目标使用独立动作。
+**图 2　单步决策流程。** 返回值 `action` 是专精内动作编号，`cast` 是本帧的目标槽。`cast = -1` 表示无需敌方目标。对副目标施法保留主目标，显式切换主目标使用独立动作。
 
 **示例 1　多目标施法。** [野性德鲁伊样本 0](examples/druid_feral.frame) 记录战斗第 9.600 秒的状态。10 个合法动作中，割裂得分最高（29.840）。该技能的 3 个合法目标按条件分数再次排序。
 
@@ -50,10 +56,14 @@ Relay Gen 3 是一组**按专精独立训练的前馈残差策略网络**。调�
 from pathlib import Path
 from inspect_relay import replay
 
-row = next(replay(Path("build"), "druid_feral", 1))
-_, action, slot, scores, schema, _, _, mask = row
-name = schema["actions"][action]
-print(mask.bit_count(), action, name, round(scores[action], 3), slot)
+spec = "druid_feral"
+frames = replay(Path("build"), spec, 1)
+_, a, slot, scores, schema, _, _, mask = (
+    next(frames)
+)
+name = schema["actions"][a]
+score = round(scores[a], 3)
+print(mask.bit_count(), a, name, score, slot)
 # 10 11 rip 29.84 2
 ```
 
@@ -75,43 +85,59 @@ print(mask.bit_count(), action, name, round(scores[action], 3), slot)
 
 ### 2.2　神经网络结构
 
-图 2 以野性德鲁伊为例。冻结基础网络含 **91,728** 个权重与偏置，残差网络含 **60,533** 个可学习参数。两者合计 **152,261** 个参数，不含归一化常量和目标启用标记。基础网络的输入宽度、隐藏层宽度及动作数随专精变化。
+图 3 以野性德鲁伊为例。冻结基础网络含 **91,728** 个权重与偏置，残差网络含 **60,533** 个可学习参数。两者合计 **152,261** 个参数，不含归一化常量和目标启用标记。基础网络的输入宽度、隐藏层宽度及动作数随专精变化。
 
-![野性德鲁伊基础网络为 495、144、120、24 维。残差网络将五路编码拼接为 112 维，经 64 维隐藏层得到 48 维状态，再计算动作修正、辅助价值和目标分数。](docs/network.svg)
+![野性德鲁伊基础网络为 495、144、120、24 维。残差网络将五路编码拼接为 112 维，经 64 维隐藏层得到 48 维状态，再计算动作修正、辅助价值和目标分数。](docs/network.png)
 
-**图 2　野性德鲁伊策略的前向计算。** 图中 A 为冻结网络，B 为五路编码与扩展特征融合，C 为输出分支。`v2.head` 是沿用的文件名，实际格式由文件头标识。23 份本轮权重使用 `RLYV3R01`，4 份保留上轮结构。
+**图 3　野性德鲁伊策略的前向计算。** 图中 A 为冻结网络，B 为五路编码与扩展特征融合，C 为输出分支。`v2.head` 是沿用的文件名，实际格式由文件头标识。23 份本轮权重使用 `RLYV3R01`，4 份保留上轮结构。
 
 - **输入编码。** 24 个动作各有一个合法标记和一个相对最佳合法动作的分差，合计 48 维。每条历史中的动作编号映射为 4 维向量，与其余 7 个字段拼接，12 条历史展开为 132 维。
 - **状态融合。** 五路编码拼接为 112 维，经 64 维隐藏层投影至 48 维。第三代网络将 `m` 的 48 维投影与其相加，再经 ReLU 激活。
-- **动作与目标。** 动作修正量由全局修正和技能局部修正相加得到。目标分支结合技能参数与每个候选目标的 24 维特征评分。辅助价值只参与训练。
+- **动作与目标。** 目标分支结合技能参数与每个候选目标的 24 维特征评分。辅助价值只参与训练。
 
-对合法动作 $\mathrm{a}$，基础分数记为 $\mathrm{b_a}$，两项修正之和记为 $\mathrm{\Delta_a}$。推理时的动作分数为
+对每个合法动作，冻结网络计算基础分数，残差网络提供两项修正。
 
-$$
-\mathrm{q_t(a)} = \mathrm{b_a(x_t)} + 4 \times \mathrm{\Delta_a(s_t)}.
-$$
+> **总修正量** = 全局修正 + 技能局部修正
+>
+> **动作分数** = 基础分数 + 4 × 总修正量
 
 分数最高的合法动作入选，同分时取较小的动作编号。13 个专精至少有一个技能启用目标评分。未启用评分的技能优先选择当前合法主目标，其次选择最小合法槽号。
 
-**示例 2　从权重核对网络结构。** 在[训练环境](docs/training.md)中读取与图 2 对应的权重，检查基础层宽和残差参数量。
+**示例 2　从权重核对网络结构。** 在[训练环境](docs/training.md)中读取与图 3 对应的权重，检查基础层宽和残差参数量。
 
 ```python
 from zipfile import ZipFile
-from evolution.second.learner.model import Residual, base_actor
+from evolution.second.learner import model
 
-with ZipFile("actors/druid_feral.relay") as bundle:
-    base, _ = base_actor(bundle.read("v1.rly"), "cpu")
-    head = Residual.load(bundle.read("v2.head"))
+path = "actors/druid_feral.relay"
+with ZipFile(path) as z:
+    raw = z.read("v1.rly")
+    base, _ = model.base_actor(raw, "cpu")
+    head_bytes = z.read("v2.head")
+    head = model.Residual.load(head_bytes)
 
-print(base.l1.in_features, base.l1.out_features, base.l2.out_features,
-      base.head.out_features)  # 495 144 120 24
-print(sum(p.numel() for p in base.parameters()))  # 91728
-print(sum(p.numel() for p in head.parameters()))  # 60533
+def size(net):
+    return sum(
+        p.numel() for p in net.parameters()
+    )
+
+print(
+    base.l1.in_features,
+    base.l1.out_features,
+    base.l2.out_features,
+    base.head.out_features,
+)  # 495 144 120 24
+print(size(base))  # 91728
+print(size(head))  # 60533
 ```
 
 [PyTorch 前向计算](evolution/second/learner/model.py) · [C++20 策略入口](evolution/second/inference/policy.hpp) · [目标与动作评分](evolution/second/learner/policy.hpp) · [权重索引](index.json)
 
 ### 2.3　训练与模型选择
+
+![外部 SimC 生成动作示范和策略轨迹，经模仿学习、强化学习与进化搜索产生候选。开发集选定 27 份权重，分别用于盲测与离线推理。](docs/pipeline.png)
+
+**图 4　第三代策略的训练、评估与推理流程。** 训练通过外部仿真器采集轨迹。开发集确定各专精的权重后，盲测使用相同种子配对比较策略，C++20 推理程序可独立回放已保存的观测。[矢量图](docs/pipeline.svg)
 
 **表 2　训练阶段及监督信号**
 
@@ -129,25 +155,30 @@ print(sum(p.numel() for p in head.parameters()))  # 60533
 
 行为克隆与 DAgger 使用动作交叉熵。目标交叉熵仅计入有有效标签且有多个合法目标的样本。监督更新时，以 0.20 的概率将整组静态配置置零。PPO 更新与推理使用完整配置。
 
-在相同权重、配置和随机种子下，分别运行探索策略与贪心策略。记两者整场得分为 $\mathrm{D_e}$ 和 $\mathrm{D_g}$。将相对增益除以 0.05，再将回报限制在 $[-5,5]$ 内。
+固定权重、角色配置与随机种子，分别运行探索策略和贪心策略。用 *E* 表示探索策略的整场得分，*G* 表示贪心策略的整场得分。
 
-$$
-\mathrm{u} = \frac{\mathrm{D_e-D_g}}{0.05 \times \max(\mathrm{D_g},1)}, \qquad \mathrm{R} = \min(5,\max(-5,\mathrm{u})).
-$$
+> **相对增益** r = (E − G) ÷ max(G, 1)
+>
+> **整场回报** R = min(5, max(−5, r ÷ 0.05))
 
 **示例 3　配对回报。** 下列数值仅用于演示公式。贪心策略得分为 100,000 时，探索策略提高 2% 对应回报 0.4。
 
 ```python
-def episode_return(explored, greedy):
-    gain = (explored - greedy) / max(greedy, 1.0)
-    return min(5.0, max(-5.0, gain / 0.05))
+def episode_return(e, g):
+    gain = (e - g) / max(g, 1.0)
+    return min(5, max(-5, gain / 0.05))
 
-for score in (102_000, 100_000, 98_000, 140_000, 60_000):
-    print(f"{episode_return(score, 100_000):.1f}")
+scores = (
+    102_000, 100_000, 98_000,
+    140_000, 60_000,
+)
+for score in scores:
+    r = episode_return(score, 100_000)
+    print(f"{r:.1f}")
 # 依次输出 0.4、0.0、-0.4、5.0、-5.0
 ```
 
-训练按每场决策步数的倒数为各步加权。PPO 使用动作概率与条件目标概率的乘积，概率比裁剪区间为 $[0.86,1.14]$。联合 KL 散度与价值损失的系数分别为 1.1 和 0.18。训练对照为同一模型的贪心策略，盲测基准为原版 APL。
+训练按每场决策步数的倒数为各步加权。PPO 使用动作概率与条件目标概率的乘积，概率比裁剪区间为 0.86 至 1.14。联合 KL 散度与价值损失的系数分别为 1.1 和 0.18。训练对照为同一模型的贪心策略，盲测基准为原版 APL。
 
 [回报与权重计算](evolution/second/learner/batch.py) · [损失函数与 AdamW 更新](evolution/second/learner/train.py)
 
@@ -172,20 +203,21 @@ for score in (102_000, 100_000, 98_000, 140_000, 60_000):
 
 ### 3.2　效应量
 
-对场景 $\mathrm{c}$，令 $\mathrm{\bar D_{R,c}}$ 和 $\mathrm{\bar D_{APL,c}}$ 分别为模型与原版的平均 DPS。先计算场景内两组均值的相对变化，再对 $\mathrm{N}$ 个场景等权平均。报告单位为百分比。
+在每个场景内，使用同一组随机种子，分别计算模型与原版 APL 的平均 DPS。先取两组均值之比，再对各场景的相对变化等权平均。
 
-$$
-\mathrm{g_c} = 100\left(\frac{\mathrm{\bar D_{R,c}}}{\mathrm{\bar D_{APL,c}}}-1\right), \qquad
-\mathrm{\bar g} = \frac{1}{\mathrm{N}}\sum_{\mathrm{c}=1}^{\mathrm{N}}\mathrm{g_c}.
-$$
+> **输出比** = 模型平均 DPS ÷ 原版平均 DPS
+>
+> **场景增益** =（输出比 − 1）× 100%
+>
+> **总体增益** = 场景增益之和 ÷ 场景数
 
-各场景的模拟配对数不同，按场景等权可以防止种子数较多的配置主导总体结果。跨代变化使用相同的原版分母，计算两代 $\mathrm{g_c}$ 之差，以百分点报告。增辉唤魔师以固定五人队总 DPS 计分，单列报告。
+各场景的模拟配对数不同，按场景等权可以防止种子数较多的配置主导总体结果。跨代变化使用相同的原版分母，计算两代场景增益之差，以百分点报告。增辉唤魔师以固定五人队总 DPS 计分，单列报告。
 
 ### 3.3　正式检验与描述性统计
 
 各场景的样本量依据开发集方差和计算预算预先分配。先覆盖全部场景，再分配达到计划功效所需的额外种子。因此，满足正式检验条件的场景并非从 648 个场景中等概率抽取。[样本量分配](evolution/second/evaluation.py)
 
-正式检验要求 3 批独立种子，每批至少 200 对，并达到预设的 90% 检验功效。对同一种子的两组原始 DPS 求差，使用单侧配对 $\mathrm{t}$ 检验。对 648 个场景作 Bonferroni 校正，控制整体第一类错误率为 0.05。每个场景须同时满足以下三项条件。
+正式检验要求 3 批独立种子，每批至少 200 对，并达到预设的 90% 检验功效。对同一种子的两组原始 DPS 求差，使用单侧配对 *t* 检验。对 648 个场景作 Bonferroni 校正，控制整体第一类错误率为 0.05。每个场景须同时满足以下三项条件。
 
 1. 三批的平均相对变化均大于 0。
 2. 合并后的相对提升至少为 0.5%。
@@ -212,17 +244,17 @@ $$
 
 个人计分场景的平均变化为 −0.742%，中位数为 −0.379%。其中 409 个场景低于原版，215 个高于原版。相对降幅超过 10% 的场景有 20 个，相对增幅超过 10% 的场景有 14 个。极端场景对于算术平均值的影响大于对中位数的影响。
 
-![四类配置的第 10 百分位数、中位数和第 90 百分位数。全部个人场景的三项数值依次为负 4.02%、负 0.38% 和正 1.74%。](docs/distribution.svg)
+![四类配置的第 10 百分位数、中位数和第 90 百分位数。全部个人场景的三项数值依次为负 4.02%、负 0.38% 和正 1.74%。](docs/distribution.png)
 
-**图 3　四类配置下的场景间差异。** 各组包含 26 个专精，每个专精 6 个场景。分位数按排序位置 $\mathrm{(n-1)p}$ 做线性插值。未见天赋与未见装备两组的均值均约为 −0.60%，但前者的第 10 百分位为 −4.57%，后者为 −2.91%。
+**图 5　四类配置下的场景间差异。** 各组包含 26 个专精，每个专精 6 个场景。对排好序的 n 个场景，从 0 开始编号，在位置 (n − 1) × p 处线性插值得到分位数，p 取 0.10、0.50 和 0.90。未见天赋与未见装备两组的均值均约为 −0.60%，但前者的第 10 百分位为 −4.57%，后者为 −2.91%。
 
 [逐场数据](results/blind.csv) · [复算表 4](results/README.md) · [图表生成代码](docs/render_figures.py)
 
 ### 4.2　专精差异与跨代比较
 
-![26 个专精相对原版的个人 DPS 均值和固定场景 95% 描述区间，按均值降序排列。狂暴战士最高，湮灭唤魔师最低。](docs/specializations.svg)
+![26 个专精相对原版的个人 DPS 均值和固定场景 95% 描述区间，按均值降序排列。狂暴战士最高，湮灭唤魔师最低。](docs/specializations.png)
 
-**图 4　按专精汇总的输出变化。** 每个点代表同一专精 24 个场景的等权平均，横线表示固定场景下的 95% 描述区间。颜色只表示相对变化方向。增辉唤魔师使用团队指标，未纳入排序。[专精汇总数据](results/Relay-Gen3.csv)
+**图 6　按专精汇总的输出变化。** 每个点代表同一专精 24 个场景的等权平均，横线表示固定场景下的 95% 描述区间。颜色只表示相对变化方向。增辉唤魔师使用团队指标，未纳入排序。[专精汇总数据](results/Relay-Gen3.csv)
 
 狂暴战士相对原版平均提升 3.29%，湮灭唤魔师平均下降 7.50%。按相同场景比较，上轮的平均变化为 −1.158%，本轮为 −0.742%。26 个专精中有 18 个较上轮改善，4 个持平，4 个下降。专精间的改善幅度中位数为 +0.138 个百分点。
 
@@ -272,7 +304,7 @@ $$
 ### 5.2　研究限制
 
 1. **样本覆盖。** “未见”仅针对本轮划分。最低训练平均装等为 300。部分装备来自合成配置，未逐件证明线上可获得性。结论限于指定仿真版本、专精映射和测试场景。
-2. **训练分配。** 不同专精的训练配置数、模拟场数与计算预算不同。图 4 中的排序不能直接解释为专精本身的学习难度。
+2. **训练分配。** 不同专精的训练配置数、模拟场数与计算预算不同。图 6 中的排序不能直接解释为专精本身的学习难度。
 3. **信息与动作范围。** 模型仅在模拟器给出的合法动作集合内决策。12 步显式历史不能表示完整副本路线。模拟实验未评估屏幕识别、实际键鼠操作或在线团队配合。
 4. **统计外推。** 正式检验受计算预算限制。固定场景的描述区间不包含新副本、新人物或后续补丁产生的分布变化。
 
@@ -296,11 +328,15 @@ $$
 ```bash
 git clone https://github.com/ZhaoZan010903/Relay.git
 cd Relay
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 1
 ctest --test-dir build --output-on-failure
 spec=shaman_enhancement
-./build/relay_demo "build/models/$spec" "examples/$spec.frame" "schema/$spec.txt"
+./build/relay_demo \
+  "build/models/$spec" \
+  "examples/$spec.frame" \
+  "schema/$spec.txt"
 ```
 
 预期结果为 27 项测试通过，随后输出 8 行增强萨满样本。样本从 0 编号，各自携带独立历史。下列记录对应第 3 行。
@@ -316,7 +352,8 @@ shaman_enhancement    2    8    lightning_bolt    4    0
 在同一目录运行下列命令。脚本使用 Python 标准库调用已编译的 C++ 推理程序。
 
 ```bash
-python3 inspect_relay.py --spec shaman_enhancement --row 2
+python3 inspect_relay.py \
+  --spec shaman_enhancement --row 2
 ```
 
 **表 A1　增强萨满样本 2 的合法动作排序**  
@@ -352,7 +389,7 @@ shaman_enhancement  teacher_frames=48  updates=4  loss=0.0648  weights_changed=y
 
 ### A.4　结果与图表核验
 
-以下命令仅使用本地文件。`--check` 核对示例模型的权重标识并读取两个结果表，重新计算 26 个专精的均值与场景分位数，并与仓库内四张图逐字节核对。增强萨满专项实验来自训练集中的固定人物，其结果不计入主盲测。
+以下命令仅使用本地文件。`--check` 核对示例模型的权重标识并读取两个结果表，重新计算 26 个专精的均值与场景分位数，并逐字节核对六张 SVG 图。`sha256sum` 校验 README 中显示的六张 PNG 图及其他发布文件。增强萨满专项实验来自训练集中的固定人物，其结果不计入主盲测。
 
 ```bash
 python3 docs/render_figures.py --check

@@ -1,4 +1,4 @@
-"""Regenerate the four README figures with Python 3.10+ and no extra packages."""
+"""Build the six SVG figures with Python 3.10+. Optional PNG export uses Playwright."""
 import argparse
 import csv
 import json
@@ -22,10 +22,10 @@ def signed(x):
 
 
 class SVG:
-    def __init__(self, height, title, description):
+    def __init__(self, height, title, description, width=920):
         self.items = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 {height}" '
-            f'width="920" height="{height}" role="img" aria-labelledby="title desc">',
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+            f'width="{width}" height="{height}" role="img" aria-labelledby="title desc">',
             f'<title id="title">{escape(title)}</title>',
             f'<desc id="desc">{escape(description)}</desc>',
             '<rect width="100%" height="100%" fill="#ffffff"/>',
@@ -69,6 +69,106 @@ def node(g, x, y, width, title, detail, tone=INK, height=72):
     g.box(x, y, width, height, *palette[tone], 6)
     g.text(x+width/2, y+height/2-5, title, 17.5, tone, True, "middle")
     g.text(x+width/2, y+height/2+19, detail, 15.5, INK, False, "middle")
+
+
+def panel(g, x, y, w, h, title, detail="", tone=INK, planned=False, size=22):
+    fill, border = {
+        INK: ("#f5f7fa", "#8195a8"),
+        BLUE: ("#edf4fc", "#7298c0"),
+        TEAL: ("#e3f5ef", "#00796b"),
+    }[tone]
+    dash = ' stroke-dasharray="6 4"' if planned else ""
+    g.items.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" '
+                   f'fill="{fill}" stroke="{border}" stroke-width="1.6"{dash}/>')
+    mid = x+w/2
+    g.text(mid, y+h/2+7-(13 if detail else 0), title, size, tone, True, "middle")
+    if detail:
+        g.text(mid, y+h/2+21, detail, 19, INK, False, "middle")
+
+
+def system_overview():
+    """Conceptual integration boundary. Only the micro policy is in this release."""
+    g = SVG(824, "Relay 战斗系统总览", "规划中的决策系统由感知、知识与记忆构建战斗状态。"
+            "预测与宏观决策为各动作分支提供依据，仲裁后执行。当前发布的是微观输出策略。",
+            width=520)
+    arrows(g)
+    g.text(22, 36, "战斗系统总览", 27, INK, True)
+    g.box(23, 56, 22, 15, "#e3f5ef", TEAL, 2)
+    g.text(54, 71, "已发布的策略", 19, TEAL, True)
+    g.items.append('<rect x="259" y="56" width="22" height="15" rx="2" fill="#f5f7fa" '
+                   'stroke="#657f98" stroke-width="1.8" stroke-dasharray="5 3"/>')
+    g.text(291, 71, "规划中的模块", 19, MUTED)
+    g.line(22, 88, 498, 88)
+    for x, label in ((38, "视觉感知"), (196, "副本知识库"), (354, "长期记忆")):
+        panel(g, x, 108, 145, 55, label, planned=True, size=21)
+        g.arrow(f"M{x+72.5} 163V190")
+    panel(g, 38, 194, 461, 75, "数据中台 · 统一战斗状态",
+          "角色、目标、冷却、队友和副本阶段", planned=True)
+    for x in (141, 396):
+        g.arrow(f"M{x} 269V300")
+    panel(g, 38, 304, 206, 76, "战斗预测", "伤害与增援时机", BLUE, True)
+    panel(g, 293, 304, 206, 76, "宏观决策", "爆发与资源分配", BLUE, True)
+    g.arrow("M244 342H289")
+    g.line(141, 380, 141, 397, MUTED, 1.7)
+    g.line(141, 397, 396, 397, MUTED, 1.7)
+    g.line(396, 380, 396, 397, MUTED, 1.7)
+    g.arrow("M268 397V415")
+    g.box(38, 419, 461, 196, "#f8fafc", "#b8c9d8", 7)
+    g.text(268, 447, "并行生成候选动作", 19, MUTED, True, "middle")
+    panel(g, 49, 459, 214, 68, "微观输出", "技能与施法目标", TEAL)
+    panel(g, 274, 459, 214, 68, "生存决策", "减伤与自疗", planned=True)
+    panel(g, 49, 535, 214, 68, "打断与控制", "读条与控制优先级", planned=True)
+    panel(g, 274, 535, 214, 68, "走位规避", "危险区与移动方向", planned=True)
+    g.arrow("M268 615V644")
+    panel(g, 38, 648, 461, 74, "动作仲裁", "检查可用性，按时限与优先级处理冲突", BLUE, True)
+    g.arrow("M268 722V751")
+    panel(g, 38, 755, 461, 49, "键鼠执行与环境反馈", planned=True)
+    g.arrow("M38 780H13V136H34")
+    return g.render()
+
+
+def pipeline():
+    g = SVG(724, "第三代训练、封存与推理", "通过外部 SimC 获取原版示范和策略轨迹，"
+            "监督学习和策略优化产生候选。开发集选定每个专精一份权重，盲测与离线回放均只读取封存权重。",
+            width=520)
+    arrows(g)
+    g.text(22, 36, "第三代模型全流程", 27, INK, True)
+    g.text(497, 35, "Relay Gen 3", 19, BLUE, True, "end")
+    g.line(22, 53, 498, 53)
+    panel(g, 21, 72, 478, 73, "训练配置与场景采样", "天赋、装备、目标数量、增援与起手状态")
+    g.arrow("M260 145V169")
+    panel(g, 21, 173, 478, 73, "外部 SimulationCraft 仿真", "原版动作示范、策略轨迹和整场得分", BLUE)
+    for x in (135, 385):
+        g.arrow(f"M{x} 246V271")
+    panel(g, 21, 275, 228, 78, "模仿学习", "行为克隆与 DAgger", BLUE)
+    panel(g, 271, 275, 228, 78, "强化学习", "配对整场回报与 PPO", BLUE)
+    g.line(135, 353, 135, 368, MUTED, 1.7)
+    g.line(385, 353, 385, 368, MUTED, 1.7)
+    g.line(135, 368, 385, 368, MUTED, 1.7)
+    g.arrow("M260 368V385")
+    panel(g, 21, 389, 478, 73, "进化搜索与候选筛选", "参数交叉、扰动与复测", BLUE)
+    g.arrow("M260 462V485")
+    panel(g, 21, 489, 478, 73, "开发集选模与权重封存", "27 个专精，每个专精保留一份策略", TEAL)
+    for x in (135, 385):
+        g.arrow(f"M{x} 562V590")
+    panel(g, 21, 594, 228, 79, "盲测评估", "648 个配对场景", INK)
+    panel(g, 271, 594, 228, 79, "C++20 离线推理", "返回动作与目标槽", TEAL, size=21)
+    g.text(260, 706, "盲测与推理读取相同权重，盲测结果不参与选模。", 18.5, MUTED, False, "middle")
+    return g.render()
+
+
+def write_pngs(graphs):
+    """Optional publication step. Browser fonts may differ across operating systems."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 960, "height": 1000}, device_scale_factor=1.5)
+        for name, svg in graphs:
+            page.set_content('<!doctype html><html lang="zh-CN"><meta charset="UTF-8">'
+                             '<body style="margin:0">' + svg + '</body></html>')
+            page.evaluate("document.fonts.ready")
+            page.locator("svg").screenshot(path=OUT / (name + ".png"))
+        browser.close()
 
 
 def decision():
@@ -264,7 +364,10 @@ def load(name):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify files without writing")
+    parser.add_argument("--png", action="store_true", help="also render GitHub mobile images with Chromium")
     args = parser.parse_args()
+    if args.png and args.check:
+        parser.error("--check is read-only and cannot be combined with --png")
     rows = [(r["spec"], r["kind"], 100*(float(r["relay_dps"])/float(r["native_dps"])-1))
             for r in load("blind.csv") if r["metric"]=="actor_dps"]
     studies = []
@@ -280,16 +383,18 @@ def main():
         studies.append((r["专精"], mu, lo, hi))
     assert len(studies) == 26 and len(rows) == 624
     studies.sort(key=lambda row: -row[1])
-    for name, svg in (("decision", decision()), ("network", network()),
-                      ("specializations", forest(studies)),
-                      ("distribution", ranges(rows))):
+    graphs = [("system", system_overview()), ("decision", decision()), ("network", network()),
+              ("pipeline", pipeline()), ("specializations", forest(studies)), ("distribution", ranges(rows))]
+    for name, svg in graphs:
         path = OUT / (name + ".svg")
         if args.check:
             if path.read_bytes() != svg.encode("utf-8"):
                 raise SystemExit(f"Figure differs: {name}")
         else:
             path.write_bytes(svg.encode("utf-8"))
-    print("Verified 624 individual scenarios, 26 specialization means and 4 figures.")
+    if args.png:
+        write_pngs(graphs)
+    print(f"Verified 624 individual scenarios, 26 specialization means and {len(graphs)} figures.")
 
 
 if __name__ == "__main__":

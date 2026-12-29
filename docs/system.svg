@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 824" width="520" height="824" role="img" aria-labelledby="title desc">
+<title id="title">Relay 战斗系统总览</title>
+<desc id="desc">规划中的决策系统由感知、知识与记忆构建战斗状态。预测与宏观决策为各动作分支提供依据，仲裁后执行。当前发布的是微观输出策略。</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#425970"/></marker></defs>
+<text x="22.00" y="36.00" text-anchor="start" font-size="27" font-weight="700" fill="#172e44">战斗系统总览</text>
+<rect x="23" y="56" width="22" height="15" fill="#e3f5ef" stroke="#006b60" rx="2"/>
+<text x="54.00" y="71.00" text-anchor="start" font-size="19" font-weight="700" fill="#006b60">已发布的策略</text>
+<rect x="259" y="56" width="22" height="15" rx="2" fill="#f5f7fa" stroke="#657f98" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="291.00" y="71.00" text-anchor="start" font-size="19" font-weight="400" fill="#425970">规划中的模块</text>
+<line x1="22.00" y1="88.00" x2="498.00" y2="88.00" stroke="#dce4ec" stroke-width="1"/>
+<rect x="38" y="108" width="145" height="55" rx="7" fill="#f5f7fa" stroke="#8195a8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="110.50" y="142.50" text-anchor="middle" font-size="21" font-weight="700" fill="#172e44">视觉感知</text>
+<path d="M110.5 163V190" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="196" y="108" width="145" height="55" rx="7" fill="#f5f7fa" stroke="#8195a8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="268.50" y="142.50" text-anchor="middle" font-size="21" font-weight="700" fill="#172e44">副本知识库</text>
+<path d="M268.5 163V190" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="354" y="108" width="145" height="55" rx="7" fill="#f5f7fa" stroke="#8195a8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="426.50" y="142.50" text-anchor="middle" font-size="21" font-weight="700" fill="#172e44">长期记忆</text>
+<path d="M426.5 163V190" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="38" y="194" width="461" height="75" rx="7" fill="#f5f7fa" stroke="#8195a8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="268.50" y="225.50" text-anchor="middle" font-size="22" font-weight="700" fill="#172e44">数据中台 · 统一战斗状态</text>
+<text x="268.50" y="252.50" text-anchor="middle" font-size="19" font-weight="400" fill="#172e44">角色、目标、冷却、队友和副本阶段</text>
+<path d="M141 269V300" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<path d="M396 269V300" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="38" y="304" width="206" height="76" rx="7" fill="#edf4fc" stroke="#7298c0" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="141.00" y="336.00" text-anchor="middle" font-size="22" font-weight="700" fill="#215b95">战斗预测</text>
+<text x="141.00" y="363.00" text-anchor="middle" font-size="19" font-weight="400" fill="#172e44">伤害与增援时机</text>
+<rect x="293" y="304" width="206" height="76" rx="7" fill="#edf4fc" stroke="#7298c0" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="396.00" y="336.00" text-anchor="middle" font-size="22" font-weight="700" fill="#215b95">宏观决策</text>
+<text x="396.00" y="363.00" text-anchor="middle" font-size="19" font-weight="400" fill="#172e44">爆发与资源分配</text>
+<path d="M244 342H289" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<line x1="141.00" y1="380.00" x2="141.00" y2="397.00" stroke="#425970" stroke-width="1.7"/>
+<line x1="141.00" y1="397.00" x2="396.00" y2="397.00" stroke="#425970" stroke-width="1.7"/>
+<line x1="396.00" y1="380.00" x2="396.00" y2="397.00" stroke="#425970" stroke-width="1.7"/>
+<path d="M268 397V415" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="38" y="419" width="461" height="196" fill="#f8fafc" stroke="#b8c9d8" rx="7"/>
+<text x="268.00" y="447.00" text-anchor="middle" font-size="19" font-weight="700" fill="#425970">并行生成候选动作</text>
+<rect x="49" y="459" width="214" height="68" rx="7" fill="#e3f5ef" stroke="#00796b" stroke-width="1.6"/>
+<text x="156.00" y="487.00" text-anchor="middle" font-size="22" font-weight="700" fill="#006b60">微观输出</text>
+<text x="156.00" y="514.00" text-anchor="middle" font-size="19" font-weight="400" fill="#172e44">技能与施法目标</text>
+<rect x="274" y="459" width="214" height="68" rx="7" fill="#f5f7fa" stroke="#8195a8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="381.00" y="487.00" text-anchor="middle" font-size="22" font-weight="700" fill="#172e44">生存决策</text>
+<text x="381.00" y="514.00" text-anchor="middle" font-size="19" font-weight="400" fill="#172e44">减伤与自疗</text>
+<rect x="49" y="535" width="214" height="68" rx="7" fill="#f5f7fa" stroke="#8195a8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="156.00" y="563.00" text-anchor="middle" font-size="22" font-weight="700" fill="#172e44">打断与控制</text>
+<text x="156.00" y="590.00" text-anchor="middle" font-size="19" font-weight="400" fill="#172e44">读条与控制优先级</text>
+<rect x="274" y="535" width="214" height="68" rx="7" fill="#f5f7fa" stroke="#8195a8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="381.00" y="563.00" text-anchor="middle" font-size="22" font-weight="700" fill="#172e44">走位规避</text>
+<text x="381.00" y="590.00" text-anchor="middle" font-size="19" font-weight="400" fill="#172e44">危险区与移动方向</text>
+<path d="M268 615V644" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="38" y="648" width="461" height="74" rx="7" fill="#edf4fc" stroke="#7298c0" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="268.50" y="679.00" text-anchor="middle" font-size="22" font-weight="700" fill="#215b95">动作仲裁</text>
+<text x="268.50" y="706.00" text-anchor="middle" font-size="19" font-weight="400" fill="#172e44">检查可用性，按时限与优先级处理冲突</text>
+<path d="M268 722V751" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="38" y="755" width="461" height="49" rx="7" fill="#f5f7fa" stroke="#8195a8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="268.50" y="786.50" text-anchor="middle" font-size="22" font-weight="700" fill="#172e44">键鼠执行与环境反馈</text>
+<path d="M38 780H13V136H34" fill="none" stroke="#425970" stroke-width="1.7" marker-end="url(#tip)"/>
+</g>
+</svg>

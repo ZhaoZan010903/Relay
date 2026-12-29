@@ -74,11 +74,16 @@ pass 12 fail 31 unrated 605
 
 ## 图表复核
 
-`python3 docs/render_figures.py --check` 从场景的两列平均 DPS 重算相对变化，核对 26 个个人计分专精的均值，随后逐字节核对四张 SVG。去掉 `--check` 可在本地重新生成图表。
+`python3 docs/render_figures.py --check` 从场景的两列平均 DPS 重算相对变化，核对 26 个个人计分专精的均值，随后逐字节核对六张 SVG。去掉 `--check` 可使用 Python 标准库重新生成矢量图。
 
-- 图 1 描述策略决策流程。图 2 从野性德鲁伊的 `v1.rly` 和 `v2.head` 读取基础网络宽度，并核对权重摘要及模式标识。
-- 图 3 在每个配置分组中分别计算第 10、50、90 百分位，使用线性插值。它显示的是不同场景的离散程度。
-- 图 4 逐专精汇总 24 个场景。区间上下限直接取自 [Relay-Gen3.csv](Relay-Gen3.csv)，只反映固定场景下的模拟抽样误差。脚本验证文件一致性，不从聚合表重新估计区间。
+首页采用 PNG，保留对应的 SVG 源图。执行 `sha256sum -c results/SHA256SUMS` 可校验发布的两种格式。若需重新导出 PNG，请在已安装 Python Playwright、Chromium 和 Noto Sans CJK SC 字体的环境中执行 `python3 docs/render_figures.py --png`。浏览器和字体版本会影响 PNG 的像素与文件摘要。
+
+- [图 1](../docs/system.svg) 标示完整系统设计与第三代策略的边界。虚线框中的模块未参与实验。
+
+- [图 2](../docs/decision.svg) 描述单步决策流程。[图 3](../docs/network.svg) 从野性德鲁伊的 `v1.rly` 和 `v2.head` 读取基础网络宽度，并核对权重摘要及模式标识。
+- [图 4](../docs/pipeline.svg) 说明外部模拟、训练、开发集选模、封存与评估的关系。
+- [图 5](../docs/distribution.svg) 在每个配置分组中分别计算第 10、50、90 百分位，使用线性插值。它显示的是不同场景的离散程度。
+- [图 6](../docs/specializations.svg) 逐专精汇总 24 个场景。区间上下限直接取自 [Relay-Gen3.csv](Relay-Gen3.csv)，只反映固定场景下的模拟抽样误差。脚本验证文件一致性，不从聚合表重新估计区间。
 - 场景内的方差使用配对均值之比的一阶近似。若场景内有 `n` 对模拟，令 `r = mean(Relay) / mean(APL)`，以 `Var(Relay − r × APL) / (n × mean(APL)²)` 估计该比值的方差。跨场景等权平均后，按各场景方差之和除以场景数的平方估计均值方差。计算细节见 [scores.py](../evolution/second/scores.py)。
 
 ## 数据文件
